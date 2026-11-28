@@ -1094,7 +1094,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=30;
+var VERSION=31;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1243,7 +1243,14 @@ var BASELINE={
     {id:'e63',date:'2026-11-28',type:'설문',name:'한국건설기술연구원(KICT) 대표 홈페이지 만족도 조사',prize:'투썸플레이스 아메리카노R (100명)',announce:'공지 미기재',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfPkJsLURUiVGBKSwQ43w6-yhtTsLZGnqZxOLOfI9rBANm2Pw/viewform'},
     {id:'e64',date:'2026-11-28',type:'설문',name:'행정안전부 착한가격업소·누리집 이용자 만족도 조사',prize:'편의점 5,000원 (100명)·우수 의견 3명 아이스크림 1만원',announce:'12월 중 공지',status:'응모 완료',url:'https://forms.gle/ZUA4nJT8RPz4Vvo28'},
     {id:'e65',date:'2026-11-28',type:'설문',name:'산림청 2026 I LOVE WOOD 캠페인 대국민 설문조사',prize:'GS25 모바일 상품권 5,000원 (100명)',announce:'2026-12-07',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfnA50_Nh-aSNdCfmfQ_J2md7cVMFyYAxxNvfCrZLANJHIVZQ/viewform'},
-    {id:'e66',date:'2026-11-28',type:'설문',name:'옥천군 관광브랜드 개발 의견 수렴 설문',prize:'아메리카노 교환권 (200명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/5rcc0UvbIhV'}
+    {id:'e66',date:'2026-11-28',type:'설문',name:'옥천군 관광브랜드 개발 의견 수렴 설문',prize:'아메리카노 교환권 (200명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/5rcc0UvbIhV'},
+    {id:'e67',date:'2026-11-29',type:'설문',name:'대한민국 정부 <청년정책무비> 설문 이벤트 (청년정책 홍보 캠페인)',prize:'모바일 문화상품권 1만원 10명·아이스크림 20명·생활용품점 3,000원 95명 (총 125명)',announce:'2026-12-04',status:'응모 완료',url:'https://form.naver.com/response/F8z2vM2m7yF'},
+    {id:'e68',date:'2026-11-29',type:'설문',name:'한국가스안전공사 2026 수소안전 국민의식수준 조사',prize:'커피 쿠폰 (40명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/JqNwTociKd9'},
+    {id:'e69',date:'2026-11-29',type:'설문',name:'부산 영도구 2026 SNS 만족도 설문 조사',prize:'배달의민족 2만원권 (20명)·우수 의견 네이버페이 3만원 (2명)',announce:'2026-12-04',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSet7I1zkhbNFEVvQ7IguMATvpcQOePqbcX6XsjjAFRcHe3Nzw/viewform'},
+    {id:'e70',date:'2026-11-29',type:'설문',name:'산림청 개청 60주년 기념 캐치프레이즈 설문조사',prize:'쿠폰 3만원 상당 (50명)',announce:'12월 셋째 주',status:'응모 완료',url:'https://form.naver.com/response/14VjklO69Hq'},
+    {id:'e71',date:'2026-11-29',type:'퀴즈',name:'충청북도청소년활동진흥센터 퀴즈 이벤트 5차 (정답 주체적 참여·O)',prize:'편의점 상품권 5,000원 (인원 미공지)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/8semjCIivVV'},
+    {id:'e72',date:'2026-11-29',type:'퀴즈',name:'한국소비자원 참가격 소망이의 똑똑한 장보기 OX 퀴즈 (정답 O)',prize:'온누리상품권 1만원 40명·5천원 160명 (총 200명)',announce:'2026-12-04',status:'응모 완료',url:'https://form.naver.com/response/Fp4tXFhQRsa'},
+    {id:'e73',date:'2026-11-29',type:'퀴즈',name:'포천시 포천웹툰 53화〈포천의 마법사〉영상 퀴즈 (정답 ②)',prize:'올리브영 모바일상품권 1만원 (100명)',announce:'2026-12-01',status:'응모 완료',url:'https://form.naver.com/response/HmeExWyX7g4'}
   ]
 };
 
@@ -1622,6 +1629,13 @@ function migrate(s){
      e64 행안부 착한가격업소 만족도·e65 산림청 I LOVE WOOD 설문·e66 옥천 관광브랜드 의견) 병합 — 2026-11-28 제출.
      신규 6건 모두 '응모 완료'(발표 대기)이고, 기존 상태(e6 당첨 포함)·수익 달력·삭제한 부업은 그대로 둔다. */
   if(v<29){
+    if(!Array.isArray(s.events))s.events=[];
+  }
+  /* v31: 새 응모 기록(e67 청년정책무비 설문·e68 가스안전공사 수소안전 국민의식·e69 영도구 SNS 만족도·
+     e70 산림청 개청 60주년 캐치프레이즈·e71 충북청소년활동진흥센터 퀴즈 5차·e72 소비자원 참가격 장보기 OX 퀴즈·
+     e73 포천웹툰 53화 영상 퀴즈) 병합 — 2026-11-29 제출. 신규 7건 모두 '응모 완료'(발표 대기)이고,
+     기존 상태(e6 당첨·e30 미당첨 포함)와 수익 달력은 그대로 둔다. */
+  if(v<31){
     if(!Array.isArray(s.events))s.events=[];
   }
   /* v30: 2026-11-28 발표분 — 무신사 아웃도어 프로덕츠 반팔 티셔츠 체험단(e30) 미당첨 확정
