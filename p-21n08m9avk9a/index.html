@@ -1094,7 +1094,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=32;
+var VERSION=33;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1252,7 +1252,8 @@ var BASELINE={
     {id:'e72',date:'2026-11-29',type:'퀴즈',name:'한국소비자원 참가격 소망이의 똑똑한 장보기 OX 퀴즈 (정답 O)',prize:'온누리상품권 1만원 40명·5천원 160명 (총 200명)',announce:'2026-12-04',status:'응모 완료',url:'https://form.naver.com/response/Fp4tXFhQRsa'},
     {id:'e73',date:'2026-11-29',type:'퀴즈',name:'포천시 포천웹툰 53화〈포천의 마법사〉영상 퀴즈 (정답 ②)',prize:'올리브영 모바일상품권 1만원 (100명)',announce:'2026-12-01',status:'응모 완료',url:'https://form.naver.com/response/HmeExWyX7g4'},
     {id:'e74',date:'2026-11-30',type:'퀴즈',name:'한국쌀산업연합회 2026 쌀력고사 듣기평가 (정답 ②·④·④·한국쌀산업연합회)',prize:'네이버페이 포인트 5,000원 (1,000명)',announce:'2026-12-17',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform'},
-    {id:'e75',date:'2026-11-30',type:'설문',name:'한국콘텐츠진흥원 2026 공공데이터 수요조사',prize:'배달의민족 모바일상품권 1만원 (200명)',announce:'2026-12-03',status:'응모 완료',url:'https://form.naver.com/response/9P7CNgQ1QWl'}
+    {id:'e75',date:'2026-11-30',type:'설문',name:'한국콘텐츠진흥원 2026 공공데이터 수요조사',prize:'배달의민족 모바일상품권 1만원 (200명)',announce:'2026-12-03',status:'응모 완료',url:'https://form.naver.com/response/9P7CNgQ1QWl'},
+    {id:'e76',date:'2026-11-30',type:'설문',name:'국립해양박물관 2026 하반기 SNS 만족도 설문조사',prize:'커피 기프티콘 (100명)',announce:'공지 미기재',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeKubMiPyOxp5IuHZ34MgHrk9Ll3_OfPcGmegdemxCMGgWGNg/viewform'}
   ]
 };
 
@@ -1644,6 +1645,10 @@ function migrate(s){
      병합 — 2026-11-30 제출. 신규 2건 모두 '응모 완료'(발표 대기)이고, 기존 상태(e6 당첨·미당첨 14건 포함)와
      수익 달력·삭제한 부업은 그대로 둔다. */
   if(v<32){
+    if(!Array.isArray(s.events))s.events=[];
+  }
+  /* v33: 국립해양박물관 2026 하반기 SNS 만족도 설문(e76) 병합 — 2026-11-30 제출, '응모 완료'(발표 대기). */
+  if(v<33){
     if(!Array.isArray(s.events))s.events=[];
   }
   /* v30: 2026-11-28 발표분 — 무신사 아웃도어 프로덕츠 반팔 티셔츠 체험단(e30) 미당첨 확정
