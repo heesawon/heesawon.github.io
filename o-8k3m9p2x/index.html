@@ -137,7 +137,7 @@
     font-size:clamp(17px, 4.9vw, 20px); font-weight:800; letter-spacing:-.7px; line-height:1.18;
     font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap;
   }
-  .stat .big small{font-size:.62em; font-weight:800; letter-spacing:-.2px; color:var(--ink2); margin-left:1px;}
+  .stat .big small{font-size:.62em; font-weight:800; letter-spacing:-.2px; color:var(--ink2); margin-left:3px;}
   .stat .sub{font-size:10.5px; color:var(--ink3); letter-spacing:-.2px; line-height:1.45;}
   .stat .sub b{color:var(--sky-d); font-weight:700;}
   .stat .sub .pos{color:var(--run); font-weight:800;}
@@ -367,7 +367,7 @@
   <!-- 히어로 -->
   <div class="hero fade">
     <div class="hero-img">
-      <img src="huchu-office.jpg" alt="후추의 아이소메트릭 비서실" width="1100" height="880" fetchpriority="high">
+      <img src="huchu-office.jpg" alt="햄스터 후추의 아이소메트릭 비서실" width="1100" height="880" fetchpriority="high">
     </div>
     <div class="bubble">
       <b id="bubbleTitle">안녕하세요, 사장님! 🐾</b>
@@ -486,8 +486,8 @@
       "label": "주식 자동매매",
       "big": "995,832",
       "unit": "원",
-      "sub": "오늘 실현 <span class='pos'>+1,050원</span> · 초공격형 v2.2",
-      "sub2": "보유 삼성중공업 · 한화시스템 · 대덕전자",
+      "sub": "오늘 실현 <span class='pos'>+1,050원</span> · v2.2",
+      "sub2": "보유 삼성중공업·한화시스템·대덕전자",
       "href": "https://heesawon.github.io/q-5k8m3p7x/",
       "linkLabel": "매매일지 열기"
     },
@@ -643,7 +643,7 @@ window.SIDE_HUSTLES = [
     if (DATA.bubble.text) document.getElementById("bubbleText").textContent = DATA.bubble.text;
   }
   document.getElementById("briefLine").innerHTML = DATA.briefing || "";
-  document.getElementById("brandSub").textContent = upd ? (upd + " 기준 · 매일 06:15 갱신") : "오늘도 조용히 챙기는 중";
+  document.getElementById("brandSub").textContent = upd ? (upd + (DATA.updated_time ? " " + DATA.updated_time : "") + " 기준") : "오늘도 조용히 챙기는 중";
 
   /* ---------- 현황 카드 ---------- */
   var grid = document.getElementById("statGrid");
