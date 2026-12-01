@@ -1094,7 +1094,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=37;
+var VERSION=38;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1148,11 +1148,22 @@ var BASELINE={
     {id:'c7',name:'쓰레드/인스타',bg:'#E0F0F2',fg:'#1F6470'},
     {id:'c8',name:'기타',bg:'#EDEDED',fg:'#5A5A5E'},
     {id:'c9',name:'인스타툰',bg:'#F3E8F7',fg:'#7A3F8F'},
-    {id:'c10',name:'AI 플레이리스트',bg:'#E4F3E8',fg:'#2F6B4F'}
+    {id:'c10',name:'AI 플레이리스트',bg:'#E4F3E8',fg:'#2F6B4F'},
+    /* v38: 고정수익(월세·이자) 2곳 + 신규 부업 1곳 */
+    {id:'c11',name:'방화동 아파트 월세',bg:'#F0E7D6',fg:'#7A5C2E',fixedKind:'rent'},
+    {id:'c12',name:'가족 대여 이자',bg:'#E3ECF7',fg:'#2F4F73',fixedKind:'interest'},
+    {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'}
   ],
+  /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
+     rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
+  fixed:{
+    c11:{monthly:950000,principal:0,rate:0,start:'',memo:'임대 현금흐름 · 입금 예정'},
+    c12:{monthly:0,principal:20000000,rate:5,start:'',memo:'가족에게 빌려준 원금 · 연 5%'}
+  },
   /* 부업별 초기 투자금: {catId:{initial,memo,start,startSrc}} · 회수금은 수익 기록에서 자동 합산
      start 'YYYY-MM-DD' · startSrc 'user'(직접 입력) / 'est'(기록에서 추정) / 'none'(지움) / ''(미입력) */
-  invest:{c5:{initial:0,memo:'',start:'2026-11-19',startSrc:'est'}},
+  invest:{c5:{initial:0,memo:'',start:'2026-11-19',startSrc:'est'},
+    c13:{initial:0,memo:'준비중 · 재료·소품 소싱부터',start:'',startSrc:''}},
   ledger:[],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1702,6 +1713,26 @@ function migrate(s){
       });
     }
   }
+  /* v38: 부업·투자 3건 추가 — 방화동 아파트 월세(월 95만)·가족 대여 이자(2,000만 연 5%)·인형·풍선 꽃다발.
+     기존 10곳 목록·수익 기록·삭제한 부업은 그대로 두고, 없는 항목만 채운다. */
+  if(v<38){
+    if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
+    deep(BASELINE).categories.slice(10).forEach(function(d){
+      if(catDeleted(s,d.id,d.name))return;   /* 사용자가 삭제한 부업은 다시 넣지 않는다 */
+      var has=false;
+      s.categories.forEach(function(c){if(c&&(c.id===d.id||c.name===d.name))has=true;});
+      if(!has)s.categories.push(deep(d));
+    });
+    if(!s.fixed||typeof s.fixed!=='object'||Array.isArray(s.fixed))s.fixed=deep(BASELINE.fixed);
+    else{
+      Object.keys(BASELINE.fixed).forEach(function(id){
+        if(!s.fixed[id]||typeof s.fixed[id]!=='object')s.fixed[id]=deep(BASELINE.fixed[id]);
+        else if(typeof s.fixed[id].memo!=='string')s.fixed[id].memo='';
+      });
+    }
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest=deep(BASELINE.invest);
+    else if(!s.invest.c13)s.invest.c13=deep(BASELINE.invest.c13);
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -1780,6 +1811,39 @@ function invOf(cid){
   if(!r.start&&r.startSrc!=='none')r.startSrc='';
   else if(r.start&&r.startSrc!=='est')r.startSrc='user';
   return r;
+}
+/* ==================== v38: 고정수익 (월세·이자) ==================== */
+function isFixedCat(c){return !!(c&&c.fixedKind);}
+function fixedOf(cid){
+  if(!state.fixed||typeof state.fixed!=='object'||Array.isArray(state.fixed))state.fixed={};
+  var f=state.fixed[cid];
+  if(!f||typeof f!=='object'){f={};state.fixed[cid]=f;}
+  f.monthly=Math.max(0,Math.round(n(f.monthly)));
+  f.principal=Math.max(0,Math.round(n(f.principal)));
+  f.rate=Math.max(0,Math.min(100,Number(f.rate)||0));
+  f.start=invDateStr(f.start);
+  f.memo=String(f.memo||'');
+  return f;
+}
+/* 월·연 금액 계산 — rent=월세 직접 입력, interest=원금×연이율 */
+function fixedCalc(cid){
+  var c=cat(cid),f=fixedOf(cid),monthly=0,yearly=0;
+  if(c.fixedKind==='interest'){
+    monthly=Math.round(f.principal*f.rate/100/12);
+    yearly=Math.round(f.principal*f.rate/100);
+  }else{
+    monthly=f.monthly;
+    yearly=f.monthly*12;
+  }
+  var got=0;
+  (state.ledger||[]).forEach(function(e){
+    if(e.cat===cid&&monthOf(e)===curMonth())got+=n(e.revenue)-n(e.expense);
+  });
+  return {cid:cid,name:c.name,bg:c.bg,fg:c.fg,kind:c.fixedKind,f:f,monthly:monthly,yearly:yearly,got:got,
+    filled:monthly>0,label:(c.fixedKind==='interest'?'연 '+trimNum(f.rate)+'%':'월세')};
+}
+function fixedList(){
+  return (state.categories||[]).filter(isFixedCat).map(function(c){return fixedCalc(c.id);});
 }
 /* 부업 시작일 · 경과일 · 효율 헬퍼 */
 function invDateStr(v){
@@ -1860,11 +1924,13 @@ function invStats(cid){
   return {cid:cid,name:c.name,bg:c.bg,fg:c.fg,initial:initial,recovered:recovered,net:net,
     ledgerRec:led,ledgerN:ledN,threadRec:thRev,memo:r.memo,roi:roi,rate:rate,
     status:status,remaining:Math.max(0,initial-recovered),
+    pin:!!c.pin,prep:c.status==='prep',
     start:start,startSrc:startSrc,days:days,span:span,netPerDay:span?(net/span):0};
 }
 function invTotals(){
   var T={initial:0,recovered:0,done:0,progress:0,free:0,places:0,roi:null};
   state.categories.forEach(function(c){
+    if(isFixedCat(c))return;   /* v38: 월세·이자는 부업 투자금·효율에서 제외 */
     var s=invStats(c.id);
     var active=s.initial>0||s.recovered>0;
     T.initial+=s.initial;T.recovered+=s.recovered;
@@ -2056,7 +2122,7 @@ function weekStrip(){
 
 function investRow(s){
   var has=s.initial>0;
-  var pill=has?(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>'):'<span class="pill free">무자본</span>';
+  var pill=has?(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>'):(s.prep?'<span class="pill free">준비중</span>':'<span class="pill free">무자본</span>');
   var bar=(has&&s.rate>0)?'<span class="inv-bar"><i style="width:'+Math.min(100,s.rate)+'%;background:'+(s.status==='done'?'var(--up)':'var(--accent)')+'"></i></span>':'';
   var foot='<span class="inv-foot"><span>수익 기록 <b>'+s.ledgerN+'건</b></span>';
   if(s.span)foot+='<i></i><span>하루</span><b class="'+(s.netPerDay>0?'up':'')+'">'+signedWon(Math.round(s.netPerDay))+'</b>';
@@ -2092,8 +2158,8 @@ function investSorted(list){
 
 function investSection(){
   var T=invTotals();
-  var all=investSorted(state.categories.map(function(c){return invStats(c.id);}));
-  var live=all.filter(function(s){return s.initial>0||s.recovered>0;});
+  var all=investSorted(state.categories.filter(function(c){return !isFixedCat(c);}).map(function(c){return invStats(c.id);}));
+  var live=all.filter(function(s){return s.initial>0||s.recovered>0||s.pin;});
   var shown=(invShowAll||!live.length)?all:live;
   var hidden=all.length-shown.length;
   var mode=state.invSort||'roi';
@@ -2122,6 +2188,44 @@ function investSection(){
     '<button class="btn-line solid" data-act="add-invest">＋ 부업 추가</button>'+
   '</div>';
   html+='</section>';
+  return html;
+}
+
+/* ---------- v38: 고정수익 (월세·이자) ---------- */
+function fixedRow(s){
+  var pill=s.filled?('<span class="pill free">'+esc(s.label)+'</span>'):'<span class="pill free">미입력</span>';
+  var when=(s.f.start?'<b>시작 '+esc(shortDate(s.f.start))+'</b><em>D+'+Math.max(0,dayDiff(s.f.start))+'일</em>':'<em class="miss">시작일 미입력</em>');
+  if(s.f.memo)when+='<i></i><span>'+esc(s.f.memo)+'</span>';
+  var base=(s.kind==='interest'?'<i>원금</i>':'<i>보증금</i>')+
+    '<b'+(s.f.principal?'':' class="zero"')+'>'+(s.f.principal?won(s.f.principal):'미입력')+'</b>';
+  return '<button class="inv" data-act="edit-fixed" data-id="'+esc(s.cid)+'" aria-label="'+esc(s.name)+' 고정수익 수정">'+
+    '<span class="inv-top"><span class="inv-n"><i style="background:'+esc(s.fg)+'"></i>'+esc(s.name)+'</span>'+pill+'</span>'+
+    '<span class="inv-when">'+when+'</span>'+
+    '<span class="inv-grid">'+
+      '<span><i>월 수익</i><b class="'+(s.filled?'up':'zero')+'">'+(s.filled?won(s.monthly):'미입력')+'</b></span>'+
+      '<span><i>연 수익</i><b class="'+(s.filled?'up':'zero')+'">'+(s.filled?won(s.yearly):'미입력')+'</b></span>'+
+      '<span><i>이번 달 기록</i><b class="'+(s.got?'up':'zero')+'">'+(s.got?signedWon(s.got):'0')+'</b></span>'+
+      '<span>'+base+'</span>'+
+    '</span></button>';
+}
+function fixedSection(){
+  var list=fixedList();
+  if(!list.length)return '';
+  var tm=0,ty=0,tg=0,tp=0;
+  list.forEach(function(s){tm+=s.monthly;ty+=s.yearly;tg+=s.got;tp+=s.f.principal;});
+  var html='<section class="sec">'+
+    '<div class="sec-head"><div class="sh-l"><span class="sh-no">FIXED INCOME</span>'+
+    '<div class="sh-t">고정수익 · 월세·이자</div></div>'+
+    '<div class="sh-meta"><b>월 '+won(tm)+'</b></div></div>'+
+    '<div class="inv-sum">'+
+      '<div><span>월 예정 수익</span><b class="'+(tm?'up':'')+'">'+won(tm)+'</b></div>'+
+      '<div><span>연 예정 수익</span><b class="'+(ty?'up':'')+'">'+won(ty)+'</b></div>'+
+      '<div><span>이번 달 실제 기록</span><b class="'+(tg?'up':'')+'">'+(tg?signedWon(tg):'0')+'</b></div>'+
+      '<div><span>원금 · 보증금</span><b class="'+(tp?'':'zero')+'">'+(tp?won(tp):'미입력')+'</b></div>'+
+    '</div>'+
+    '<div class="list">'+list.map(fixedRow).join('')+'</div>'+
+    '<p class="hint-line">월세·이자는 사입이 없는 현금흐름이라 <b>부업 투자금·효율에서는 빼고</b> 따로 보여 줘요. 「수익·지출」에 기록하면 누적 수익·이달 수익에는 그대로 잡힙니다. 카드를 탭하면 금액을 바꿀 수 있어요.</p>'+
+  '</section>';
   return html;
 }
 
@@ -2213,6 +2317,9 @@ function viewHome(){
 
   /* ---------- 01 부업 투자 · 회수 ---------- */
   html+=investSection();
+
+  /* ---------- 01-B 고정수익 (월세·이자) ---------- */
+  html+=fixedSection();
 
   /* ---------- 02 오늘의 퀘스트 ---------- */
   html+='<section class="sec">'+
@@ -3482,6 +3589,70 @@ function saveInvest(keepOpen){
   return true;
 }
 
+/* ---------- v38: 고정수익 수정 시트 ---------- */
+function openFixedSheet(cid){
+  var s=fixedCalc(cid);
+  sheetCtx={type:'fixed',id:cid};
+  var isInt=(s.kind==='interest');
+  var body='';
+  body+='<div class="inv-sum" style="margin-bottom:12px">'+
+    '<div><span>월 수익</span><b class="'+(s.filled?'up':'zero')+'">'+(s.filled?won(s.monthly):'미입력')+'</b></div>'+
+    '<div><span>연 수익</span><b class="'+(s.filled?'up':'zero')+'">'+(s.filled?won(s.yearly):'미입력')+'</b></div>'+
+  '</div>';
+  body+='<div class="flabel-block">'+(isInt?'원금 · 이율':'월세')+'</div>'+
+    '<div class="form-card">';
+  if(isInt){
+    body+='<div class="field"><label for="f-fxprin">빌려준 원금 (원)</label>'+
+      '<div class="amt-wrap"><input type="text" inputmode="numeric" id="f-fxprin" placeholder="20000000" value="'+(s.f.principal?fmt(s.f.principal):'')+'"><span class="cur">원</span></div>'+
+      '<div class="amt-hint">입력한 원금의 수익·회수에는 넣지 않고 이자만 고정수익으로 계산해요</div></div>'+
+      '<div class="field"><label for="f-fxrate">연 이율 (%)</label>'+
+      '<div class="amt-wrap"><input type="text" inputmode="decimal" id="f-fxrate" placeholder="5" value="'+(s.f.rate?trimNum(s.f.rate):'')+'"><span class="cur">%</span></div>'+
+      '<div class="amt-hint">원금 × 연이율 ÷ 12 로 월 수익을 계산해요 (2,000만 × 5% → 연 100만 · 월 약 8.3만)</div></div>';
+  }else{
+    body+='<div class="field"><label for="f-fxmonth">한 달 월세 (원)</label>'+
+      '<div class="amt-wrap"><input type="text" inputmode="numeric" id="f-fxmonth" placeholder="950000" value="'+(s.f.monthly?fmt(s.f.monthly):'')+'"><span class="cur">원</span></div>'+
+      '<div class="amt-hint">입금되는 달마다 「수익·지출」에 기록하면 이번 달 실적이 같이 보여요</div></div>'+
+      '<div class="field"><label for="f-fxprin">보증금 (원 · 선택)</label>'+
+      '<div class="amt-wrap"><input type="text" inputmode="numeric" id="f-fxprin" placeholder="0" value="'+(s.f.principal?fmt(s.f.principal):'')+'"><span class="cur">원</span></div>'+
+      '<div class="amt-hint">보증금은 수익률 계산에 넣지 않아요. 비워 두어도 돼요</div></div>';
+  }
+  body+='</div>';
+  body+='<div class="flabel-block">시작 · 메모</div>'+
+    '<div class="form-card">'+
+      '<div class="field"><label for="f-fxstart">입금 시작일 (선택)</label>'+
+        '<input type="date" id="f-fxstart" value="'+esc(s.f.start||'')+'">'+
+        '<div class="amt-hint">'+(s.f.start?('경과 '+daysText(s.f.start)):'아직 입금 전이면 비워 두세요')+'</div></div>'+
+      '<div class="field"><label for="f-fxmemo">메모</label>'+
+        '<input type="text" id="f-fxmemo" placeholder="예: 입주·계약 정리 후 입금" value="'+esc(s.f.memo)+'" maxlength="40"></div>'+
+    '</div>'+
+    '<p class="hint-line" style="padding-top:0">고정수익은 부업 투자금·효율 계산에서 빼고 따로 보여 줘요.</p>'+
+    '<button class="btn-line solid" style="width:100%" data-act="fixed-add-record">＋ 이번 달 입금 기록 추가</button>';
+  openSheet({
+    title:s.name+' · 고정수익',
+    body:body,
+    focus:(isInt?'#f-fxprin':'#f-fxmonth'),
+    act:'save-fixed',
+    foot:'<button class="btn-primary" data-act="save-fixed">저장하기</button>'
+  });
+}
+function saveFixed(keepOpen){
+  var cid=sheetCtx.id;
+  if(!cid)return false;
+  var f=fixedOf(cid);
+  if($('#f-fxmonth'))f.monthly=Math.max(0,Math.round(Number(((($('#f-fxmonth')||{}).value)||'').replace(/[^\d]/g,''))||0));
+  if($('#f-fxprin'))f.principal=Math.max(0,Math.round(Number(((($('#f-fxprin')||{}).value)||'').replace(/[^\d]/g,''))||0));
+  if($('#f-fxrate'))f.rate=Math.max(0,Math.min(100,Number(((($('#f-fxrate')||{}).value)||'').replace(/[^\d.]/g,''))||0));
+  if($('#f-fxstart'))f.start=invDateStr(((($('#f-fxstart')||{}).value)||'').trim());
+  if($('#f-fxmemo'))f.memo=String(((($('#f-fxmemo')||{}).value)||'').trim()).slice(0,40);
+  f.updatedAt=new Date().toISOString();
+  save();
+  if(keepOpen)return true;
+  closeSheet();render(true);
+  var s=fixedCalc(cid);
+  toast(s.filled?('「'+s.name+'」 월 '+won(s.monthly)+' · 연 '+won(s.yearly)):'「'+s.name+'」 저장했어요 · 금액은 나중에 적어도 돼요');
+  return true;
+}
+
 /* ---------- 부업 삭제 (v17) ---------- */
 function confirmDelInvest(id){
   if(!id)return;
@@ -3619,6 +3790,24 @@ function buildSummary(){
     L.push('· 최근 기록 없음');
   }
   L.push('');
+
+  /* 고정수익 (v38) — 월세·이자는 부업 투자금 계산과 따로 적는다 */
+  var fx=fixedList();
+  if(fx.length){
+    var fmSum=0,fySum=0;
+    fx.forEach(function(s){fmSum+=s.monthly;fySum+=s.yearly;});
+    L.push('■ 고정수익 (투자금 계산과 따로)');
+    fx.forEach(function(s){
+      var line='· '+s.name+' · ';
+      if(!s.filled)line+='금액 미입력';
+      else if(s.kind==='interest')line+='원금 '+fmt(s.f.principal)+'원 · 연 '+trimNum(s.f.rate)+'% → 월 '+fmt(s.monthly)+'원 · 연 '+fmt(s.yearly)+'원';
+      else line+='월 '+fmt(s.monthly)+'원 · 연 '+fmt(s.yearly)+'원';
+      if(s.got)line+=' · 이번 달 기록 '+signed(s.got)+'원';
+      L.push(line);
+    });
+    L.push('· 고정수익 합계 · 월 '+fmt(fmSum)+'원 · 연 '+fmt(fySum)+'원');
+    L.push('');
+  }
 
   /* 체크리스트 */
   var ctotal=state.checklist.length;
@@ -3874,6 +4063,11 @@ function exportInvest(){
   });
   rows.push(['합계','','',n(T.initial),n(T.recovered),n(T.net),T.roi===null?'무자본':T.roi.toFixed(1),'회수 완료 '+T.done+'/'+T.places+'곳','','','','']);
   rows.push([]);
+  rows.push(['고정수익 (별도)','','','구분','','월 수익','연 수익','','원금·보증금','이번 달 기록','','']);
+  fixedList().forEach(function(f){
+    rows.push([f.name,'','',f.kind==='interest'?(f.f.rate?('연 '+trimNum(f.f.rate)+'%'):''):'월세','',n(f.monthly),n(f.yearly),'',n(f.f.principal),n(f.got),'','']);
+  });
+  rows.push([]);
   rows.push(['주식용 계좌 (별도)','','',n(state.seed),'','','','자동매매 전용 · 부업 투자금에 미포함','','','','']);
   downloadFile('부업투자수익률_'+stamp()+'.csv',csv(rows),'text/csv;charset=utf-8');
 }
@@ -4036,6 +4230,12 @@ document.addEventListener('click',function(ev){
     case 'edit-invest':openInvestSheet(id);break;
     case 'add-invest':openInvestSheet(null);break;
     case 'save-invest':saveInvest();break;
+    case 'edit-fixed':openFixedSheet(id);break;
+    case 'save-fixed':saveFixed();break;
+    case 'fixed-add-record':
+      var fxCid=sheetCtx.id;
+      if(saveFixed(true))openRecordSheet(null,{cat:fxCid});
+      break;
     case 'toggle-inv-all':invShowAll=!invShowAll;render(true);break;
     case 'sort-inv':
       state.invSort=el.getAttribute('data-sort')||'roi';
