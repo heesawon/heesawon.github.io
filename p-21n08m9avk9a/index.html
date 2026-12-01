@@ -2215,8 +2215,7 @@ function fixedSection(){
   list.forEach(function(s){tm+=s.monthly;ty+=s.yearly;tg+=s.got;tp+=s.f.principal;});
   var html='<section class="sec">'+
     '<div class="sec-head"><div class="sh-l"><span class="sh-no">FIXED INCOME</span>'+
-    '<div class="sh-t">고정수익 · 월세·이자</div></div>'+
-    '<div class="sh-meta"><b>월 '+won(tm)+'</b></div></div>'+
+    '<div class="sh-t">고정수익 · 월세·이자</div></div></div>'+
     '<div class="inv-sum">'+
       '<div><span>월 예정 수익</span><b class="'+(tm?'up':'')+'">'+won(tm)+'</b></div>'+
       '<div><span>연 예정 수익</span><b class="'+(ty?'up':'')+'">'+won(ty)+'</b></div>'+
