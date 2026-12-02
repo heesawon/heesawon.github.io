@@ -1313,7 +1313,9 @@ window.SIDE_HUSTLES = [
     got.innerHTML = fiWon(t.sum) + "원" + (t.unknownDone ? " <small class='none'>+ 미정</small>" : "");
     got.className = t.sum ? "" : "zero";
     document.getElementById("fiCount").textContent = t.done + " / " + FI_ITEMS.length;
-    document.getElementById("fiBar").style.width = t.known ? Math.round(Math.min(1, t.sum / t.known) * 100) + "%" : "0%";
+    var pct = t.unknown ? (t.done / FI_ITEMS.length * 100)
+      : (t.known ? Math.min(1, t.sum / t.known) * 100 : 0);
+    document.getElementById("fiBar").style.width = Math.round(pct) + "%";
     document.getElementById("fiHeadRight").textContent = t.done + " / " + FI_ITEMS.length + " 완료";
 
     var parts = [];
