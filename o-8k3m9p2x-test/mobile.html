@@ -13,6 +13,10 @@
 </style>
 </head>
 <body>
-<iframe src="../o-8k3m9p2x/" title="후추 비서실 390px 미리보기"></iframe>
+<iframe id="frame" src="../o-8k3m9p2x/" title="후추 비서실 390px 미리보기"></iframe>
+<script>
+  var v = new URLSearchParams(location.search).get('v');
+  if (v) document.getElementById('frame').src = '../o-8k3m9p2x/?v=' + encodeURIComponent(v);
+</script>
 </body>
 </html>
