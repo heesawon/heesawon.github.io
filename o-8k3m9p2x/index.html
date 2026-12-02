@@ -279,6 +279,100 @@
     background:var(--card); border:1px dashed var(--line2); border-radius:var(--r);}
   .addhint{margin:8px 2px 0; font-size:9.5px; color:var(--ink3); line-height:1.5; letter-spacing:-.1px;}
 
+  /* ---------- 월별 고정수입 수금 체크 ---------- */
+  .fincome{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    box-shadow:var(--shadow-s); overflow:hidden;}
+  .fi-month{display:flex; align-items:center; gap:7px; padding:9px 10px;
+    background:linear-gradient(180deg,#FFFDF8,#FDF6EA); border-bottom:1px solid #F4EAD9;}
+  .fi-nav{flex:0 0 auto; width:34px; height:34px; border-radius:11px;
+    border:1px solid var(--line2); background:#fff; color:var(--ink2);
+    font-family:inherit; font-size:18px; font-weight:800; line-height:1;
+    display:grid; place-items:center; cursor:pointer; padding:0;}
+  .fi-nav:active{background:var(--sky-s); border-color:var(--sky-line); color:var(--sky-d);}
+  .fi-cur{flex:1 1 auto; min-width:0; text-align:center; border:0; background:none;
+    font-family:inherit; color:inherit; padding:3px 2px; cursor:pointer; border-radius:10px;}
+  .fi-cur:active{background:#FFF6E7;}
+  .fi-cur b{display:block; font-size:14px; font-weight:800; letter-spacing:-.45px;
+    font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .fi-cur span{display:block; font-size:10px; color:var(--ink3); letter-spacing:-.1px; margin-top:1px;}
+
+  .fi-sum{padding:11px 13px 11px; border-bottom:1px dashed #F0E5D4;}
+  .fi-sum .l1{display:flex; align-items:baseline; gap:6px;}
+  .fi-sum .l1 span{flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--ink2); letter-spacing:-.2px;}
+  .fi-sum .l1 b{margin-left:auto; font-size:18px; font-weight:800; letter-spacing:-.6px;
+    font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink);}
+  .fi-sum .l1 b small{font-size:.6em; font-weight:800; letter-spacing:-.2px; color:var(--ink2); margin-left:2px;}
+  .fi-sum .l1 b small.none{color:var(--prep); margin-left:4px; font-size:.52em;}
+  .fi-sum .l2{display:flex; align-items:center; gap:5px; margin-top:3px;
+    font-size:10.5px; color:var(--ink3); letter-spacing:-.15px;}
+  .fi-sum .l2 b{color:var(--run); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .fi-sum .l2 b.zero{color:var(--ink3);}
+  .fi-sum .l2 b small{font-size:.92em; font-weight:800; color:var(--prep); margin-left:2px;}
+  .fi-sum .l2 .cnt{margin-left:auto; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .fi-sum .bar{margin-top:6px;}
+  .fi-sum .bar i{background:linear-gradient(90deg,#8FD6BB,#3E9C7A); width:0; transition:width .25s ease;}
+
+  .fi-item{display:flex; gap:10px; padding:12px 13px 13px; border-top:1px solid #F4EAD9; min-width:0;}
+  .fi-item:first-child{border-top:0;}
+  .fi-check{flex:0 0 auto; width:24px; height:24px; margin-top:1px; padding:0; border-radius:50%;
+    border:1.8px solid var(--line2); background:#fff; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;}
+  .fi-check svg{width:13px; height:13px; opacity:0; transform:scale(.6);
+    transition:opacity .15s ease, transform .15s ease;}
+  .fi-item.done .fi-check{background:var(--run); border-color:var(--run);}
+  .fi-item.done .fi-check svg{opacity:1; transform:scale(1);}
+  .fi-body{flex:1 1 auto; min-width:0;}
+  .fi-top{display:flex; align-items:baseline; gap:8px; min-width:0;}
+  .fi-top b{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:800; letter-spacing:-.35px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .fi-amt{flex:0 0 auto; font-size:13.5px; font-weight:800; letter-spacing:-.45px;
+    font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink);}
+  button.fi-amt{border:0; background:none; font-family:inherit; padding:2px 0; cursor:pointer;
+    display:inline-flex; align-items:center; gap:3px; border-radius:8px;}
+  button.fi-amt:active{background:#FFF3E2;}
+  button.fi-amt .pen{font-style:normal; font-size:10px; color:var(--ink3); font-weight:700;}
+  button.fi-amt.unknown{font-size:11px; color:var(--prep); background:var(--prep-bg);
+    border:1px dashed #F3DCC0; border-radius:8px; padding:3px 7px; letter-spacing:-.15px;}
+  button.fi-amt.unknown:active{background:#FBE6CE;}
+  .fi-item.done .fi-amt{color:var(--run);}
+  .fi-item.done button.fi-amt.unknown{color:var(--prep); background:var(--prep-bg);}
+
+  .fi-sub{font-size:10px; color:var(--ink3); letter-spacing:-.15px; margin-top:2px; line-height:1.45;}
+  .fi-date{display:flex; align-items:center; gap:6px; margin-top:8px; min-width:0;}
+  .fi-date .dl{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--ink3); letter-spacing:-.1px;}
+  .fi-date input{flex:0 0 auto; width:126px; font-family:inherit; font-size:11.5px; font-weight:700;
+    color:var(--ink); background:#fff; border:1px solid var(--line2); border-radius:9px;
+    padding:4px 6px; letter-spacing:-.1px; font-variant-numeric:tabular-nums;}
+  .fi-date input:focus{outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(111,185,224,.16);}
+  .fi-badge{margin-left:auto; flex:0 0 auto; font-size:9.5px; font-weight:800; letter-spacing:-.15px;
+    border-radius:999px; padding:3px 7px; border:1px solid var(--line2);
+    background:var(--wait-bg); color:var(--wait); white-space:nowrap;}
+  .fi-item.done .fi-badge{background:var(--run-bg); border-color:#CDEADD; color:var(--run);}
+  .fi-foot{margin:0; padding:9px 13px 11px; border-top:1px solid #F4EAD9; background:#FEFAF2;
+    font-size:9.5px; color:var(--ink3); letter-spacing:-.1px; line-height:1.55;}
+  .fi-foot b{color:var(--ink2); font-weight:800; font-variant-numeric:tabular-nums;}
+
+  .fi-edit{margin-top:8px; padding:9px 10px 10px; background:#FFFDF6;
+    border:1px solid var(--line); border-radius:11px;}
+  .fi-edit .er{display:flex; align-items:center; gap:6px; min-width:0;}
+  .fi-edit .er + .er{margin-top:6px;}
+  .fi-edit .lb{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--ink3); letter-spacing:-.1px;}
+  .fi-edit input{flex:1 1 auto; min-width:0; width:100%; font-family:inherit; font-size:12.5px;
+    font-weight:700; color:var(--ink); background:#fff; border:1px solid var(--line2);
+    border-radius:8px; padding:6px 8px; font-variant-numeric:tabular-nums;}
+  .fi-edit input:focus{outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(111,185,224,.16);}
+  .fi-edit .unit{flex:0 0 auto; font-size:10.5px; font-weight:700; color:var(--ink3);}
+  .fi-edit .calc{flex:0 0 auto; font-family:inherit; font-size:10.5px; font-weight:800;
+    color:var(--sky-d); background:var(--sky-s); border:1px solid var(--sky-line);
+    border-radius:8px; padding:6px 8px; cursor:pointer; letter-spacing:-.1px;}
+  .fi-edit .calc:active{background:#D9EEFB;}
+  .fi-edit .ea{display:flex; gap:6px; margin-top:8px;}
+  .fi-edit .ea button{flex:1; font-family:inherit; font-size:11.5px; font-weight:800; letter-spacing:-.2px;
+    border-radius:9px; padding:7px; cursor:pointer; border:1px solid var(--line2); background:#fff; color:var(--ink2);}
+  .fi-edit .ea .sv{background:var(--sky-d); border-color:var(--sky-d); color:#fff;}
+  .fi-edit .ea .sv:active{background:#2A76A3;}
+  .fi-note{margin:6px 0 0; font-size:9.5px; color:var(--ink3); letter-spacing:-.1px; line-height:1.45;}
+
   /* ---------- 앱 링크 ---------- */
   .apps{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-s);}
   .app{
@@ -423,6 +517,32 @@
   <section class="fade">
     <div class="sec-head"><h2>핵심 현황</h2><span>4가지</span></div>
     <div class="grid" id="statGrid"></div>
+  </section>
+
+  <!-- 월별 고정수입 수금 체크 -->
+  <section class="fade">
+    <div class="sec-head">
+      <h2>💰 월별 고정수입 수금 체크</h2>
+      <span>월세 · 원리금</span>
+      <span class="right" id="fiHeadRight"></span>
+    </div>
+    <div class="fincome">
+      <div class="fi-month">
+        <button class="fi-nav" id="fiPrev" type="button" aria-label="이전 달">‹</button>
+        <button class="fi-cur" id="fiToday" type="button" aria-label="이번 달로 이동">
+          <b id="fiMonthLabel">2026년 12월</b>
+          <span id="fiMonthState">이번 달</span>
+        </button>
+        <button class="fi-nav" id="fiNext" type="button" aria-label="다음 달">›</button>
+      </div>
+      <div class="fi-sum">
+        <div class="l1"><span>받을 금액</span><b id="fiExpect">950,000<small>원</small></b></div>
+        <div class="l2"><span>입금 확인</span><b id="fiReceived" class="zero">0원</b><span class="cnt" id="fiCount">0 / 2</span></div>
+        <div class="bar"><i id="fiBar"></i></div>
+      </div>
+      <div class="fi-list" id="fiList"></div>
+      <p class="fi-foot" id="fiFoot"></p>
+    </div>
   </section>
 
   <!-- 부업 & 프로젝트 보드 -->
@@ -594,10 +714,10 @@ window.SIDE_HUSTLES = [
     note:"계약 정리 후 입금 예정 · 부업 투자금 계산과 별도",
     next:"첫 입금일 확인해 수익으로 기록" },
 
-  { id:"loan-interest", name:"2,000만 원 연 5% 이자", emoji:"💵", tone:"mint", status:"running",
-    platform:"가족 대여 · 고정수익", metric:"연 100만 원", metricLabel:"2,000만 × 5% · 월 약 8.3만",
-    note:"원금 2,000만 원 · 월 이자 약 83,333원",
-    next:"이번 달 이자 들어오면 기록" },
+  { id:"loan-interest", name:"2,000만 원 연 5% 원리금 상환", emoji:"💵", tone:"mint", status:"running",
+    platform:"가족 대여 · 고정수익", metric:"연 이자 100만 원", metricLabel:"2,000만 × 5% · 원리금 상환",
+    note:"원금 2,000만 원 · 상환 기간 확인 중 (월 수령액 미정)",
+    next:"상환 기간 확인되면 월 수령액 입력" },
 
   { id:"event-challenge", name:"1,000만 원 퀴즈·체험단", emoji:"💰", tone:"peach", status:"running",
     platform:"이벤트·체험단 응모 자동화", metric:"86건", metricLabel:"응모 · 대기 68 · 당첨 1",
@@ -1037,6 +1157,252 @@ window.SIDE_HUSTLES = [
   function syncFoot(){ foot.querySelector(".pct").textContent = doneCount()+" / "+todos.length; }
   paintCounter();
 
+  /* ================= 월별 고정수입 수금 체크 ================= */
+  var FI_KEY = "huchu-office-fixed-income-v1";
+  var FI_ITEMS = [
+    { id:"rent-banghwa", emoji:"🏠", short:"월세", name:"방화동 아파트 월세",
+      amount:950000, sub:"매월 950,000원 · 임대료" },
+    { id:"loan-interest", emoji:"💸", short:"원리금", name:"동생 대여 원리금",
+      amount:null, principal:20000000, rate:0.05,
+      sub:"2,000만 원 · 연 5% 원리금 상환 · 상환 기간 확인 중" }
+  ];
+
+  var fiStore = readJSON(FI_KEY, {});
+  if (!fiStore || typeof fiStore !== "object" || Array.isArray(fiStore)) fiStore = {};
+  if (!fiStore.amounts || typeof fiStore.amounts !== "object" || Array.isArray(fiStore.amounts)) fiStore.amounts = {};
+  var fiAmounts = fiStore.amounts;
+  var fiEditing = null;
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function ymd(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function thisMonth(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1); }
+  var fiMonth = thisMonth();
+
+  function monthText(m){
+    var p = String(m).split("-");
+    return p[0] + "년 " + Number(p[1]) + "월";
+  }
+  function monthShift(m, delta){
+    var p = String(m).split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1 + delta, 1);
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+  }
+  function monthDiff(m){
+    var p = String(m).split("-"), c = thisMonth().split("-");
+    return (Number(p[0]) - Number(c[0])) * 12 + (Number(p[1]) - Number(c[1]));
+  }
+  function fiSave(){ writeJSON(FI_KEY, fiStore); }
+
+  /* 금액 : 항목 기본값(월세 950,000)보다 이 기기에서 직접 넣은 금액을 먼저 씁니다.
+     null 이면 '금액 미정' — 동생 원리금은 상환 기간을 확인한 뒤 채웁니다. */
+  function amountOf(it){
+    if (Object.prototype.hasOwnProperty.call(fiAmounts, it.id)){
+      var v = fiAmounts[it.id];
+      if (typeof v === "number" && isFinite(v) && v >= 0) return v;
+    }
+    return (typeof it.amount === "number") ? it.amount : null;
+  }
+  function fiRec(m, id){
+    var rec = fiStore[m];
+    if (!rec || typeof rec !== "object") return {};
+    var r = rec[id];
+    return (r && typeof r === "object") ? r : {};
+  }
+  function fiSet(m, id, patch){
+    var rec = fiStore[m];
+    if (!rec || typeof rec !== "object" || Array.isArray(rec)){ rec = {}; fiStore[m] = rec; }
+    var r = rec[id];
+    if (!r || typeof r !== "object" || Array.isArray(r)){ r = {}; rec[id] = r; }
+    for (var k in patch){ if (Object.prototype.hasOwnProperty.call(patch, k)) r[k] = patch[k]; }
+    fiSave();
+  }
+  function fiTotals(m){
+    var t = { sum:0, done:0, known:0, unknown:0, unknownDone:0 };
+    FI_ITEMS.forEach(function(it){
+      var amt = amountOf(it);
+      if (amt == null) t.unknown++; else t.known += amt;
+      if (fiRec(m, it.id).done){
+        t.done++;
+        if (amt == null) t.unknownDone++; else t.sum += amt;
+      }
+    });
+    return t;
+  }
+  function fiWon(n){
+    try { return Number(n).toLocaleString("ko-KR"); } catch(e){ return String(n); }
+  }
+  /* 원리금균등 월 상환액 */
+  function fiMonthly(P, rate, n){
+    if (!n || n <= 0 || !P) return null;
+    var i = rate / 12;
+    if (!i) return Math.round(P / n);
+    var m = P * i / (1 - Math.pow(1 + i, -n));
+    return isFinite(m) ? Math.round(m) : null;
+  }
+
+  var fiList = document.getElementById("fiList");
+
+  function fiEditor(it){
+    var box = el("div", "fi-edit");
+    var amt = amountOf(it);
+
+    var r1 = el("div", "er");
+    r1.appendChild(el("span", "lb", "월 수령액"));
+    var ai = document.createElement("input");
+    ai.type = "number"; ai.min = "0"; ai.step = "1000";
+    ai.setAttribute("inputmode", "numeric");
+    ai.value = (amt == null ? "" : String(amt));
+    ai.placeholder = "금액 입력";
+    ai.setAttribute("aria-label", it.name + " 월 수령액");
+    r1.appendChild(ai);
+    r1.appendChild(el("span", "unit", "원"));
+    box.appendChild(r1);
+
+    var mi = null;
+    if (it.principal){
+      var r2 = el("div", "er");
+      r2.appendChild(el("span", "lb", "상환 개월"));
+      mi = document.createElement("input");
+      mi.type = "number"; mi.min = "1"; mi.step = "1";
+      mi.setAttribute("inputmode", "numeric");
+      mi.value = "12";
+      mi.setAttribute("aria-label", it.name + " 상환 기간(개월)");
+      r2.appendChild(mi);
+      var calc = el("button", "calc", "계산");
+      calc.type = "button";
+      calc.addEventListener("click", function(){
+        var n = Math.floor(Number(mi.value));
+        var m = fiMonthly(it.principal, it.rate, n);
+        if (m != null) ai.value = String(m);
+      });
+      r2.appendChild(calc);
+      box.appendChild(r2);
+      box.appendChild(el("p", "fi-note",
+        "연 5% 원리금균등 상환 기준 · 개월 수를 넣고 계산을 누르면 위 금액이 채워져요."));
+    }
+
+    var ea = el("div", "ea");
+    var cancel = el("button", "", "취소"); cancel.type = "button";
+    var save = el("button", "sv", "저장"); save.type = "button";
+    cancel.addEventListener("click", function(){ fiEditing = null; renderFI(); });
+    save.addEventListener("click", function(){
+      var raw = (ai.value || "").replace(/[^0-9]/g, "");
+      if (raw === "") delete fiAmounts[it.id];
+      else fiAmounts[it.id] = Math.min(99999999, Math.floor(Number(raw)));
+      fiSave();
+      fiEditing = null;
+      renderFI();
+    });
+    ai.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); save.click(); } });
+    ea.appendChild(cancel);
+    ea.appendChild(save);
+    box.appendChild(ea);
+    return box;
+  }
+
+  function renderFI(){
+    var t = fiTotals(fiMonth);
+    document.getElementById("fiMonthLabel").textContent = monthText(fiMonth);
+    var d = monthDiff(fiMonth);
+    document.getElementById("fiMonthState").textContent =
+      d === 0 ? "이번 달" : (d === -1 ? "지난 달" : (d === 1 ? "다음 달" : (d < 0 ? Math.abs(d) + "개월 전" : d + "개월 후")));
+
+    document.getElementById("fiExpect").innerHTML =
+      fiWon(t.known) + "<small>원</small>" + (t.unknown ? " <small class='none'>+ 미정</small>" : "");
+    var got = document.getElementById("fiReceived");
+    got.innerHTML = fiWon(t.sum) + "원" + (t.unknownDone ? " <small class='none'>+ 미정</small>" : "");
+    got.className = t.sum ? "" : "zero";
+    document.getElementById("fiCount").textContent = t.done + " / " + FI_ITEMS.length;
+    document.getElementById("fiBar").style.width = t.known ? Math.round(Math.min(1, t.sum / t.known) * 100) + "%" : "0%";
+    document.getElementById("fiHeadRight").textContent = t.done + " / " + FI_ITEMS.length + " 완료";
+
+    var parts = [];
+    FI_ITEMS.forEach(function(it){
+      var a = amountOf(it);
+      parts.push(esc(it.short) + " " + (a == null ? "<b>미정</b>" : "<b>" + fiWon(a) + "원</b>"));
+    });
+    document.getElementById("fiFoot").innerHTML =
+      parts.join(" + ") + " = " + (t.unknown ? "<b>금액 확인 전</b>" : "<b>" + fiWon(t.known) + "원</b>") +
+      " · 원리금 상환액은 상환 기간을 확인해 금액을 넣으면 합계에 바로 반영돼요. 체크·입금일은 이 아이폰에만 저장되고 ↻ 새로고침해도 그대로예요.";
+
+    fiList.innerHTML = "";
+    FI_ITEMS.forEach(function(it){
+      var r = fiRec(fiMonth, it.id);
+      var done = !!r.done;
+      var amt = amountOf(it);
+      var row = el("div", "fi-item" + (done ? " done" : ""));
+
+      var chk = el("button", "fi-check",
+        "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+      chk.type = "button";
+      chk.setAttribute("aria-pressed", done ? "true" : "false");
+      chk.setAttribute("aria-label", monthText(fiMonth) + " " + it.name + " 입금 완료 체크");
+      chk.addEventListener("click", function(){
+        var cur = fiRec(fiMonth, it.id);
+        if (cur.done){
+          fiSet(fiMonth, it.id, { done: false });
+        } else {
+          fiSet(fiMonth, it.id, { done: true, date: cur.date || ymd(new Date()) });
+        }
+        renderFI();
+      });
+      row.appendChild(chk);
+
+      var body = el("div", "fi-body");
+      var top = el("div", "fi-top");
+      top.appendChild(el("b", null, esc(it.emoji + " " + it.name)));
+
+      var amtBtn = document.createElement("button");
+      amtBtn.type = "button";
+      amtBtn.className = "fi-amt" + (amt == null ? " unknown" : "");
+      if (amt == null) amtBtn.textContent = "＋ 금액 설정";
+      else amtBtn.innerHTML = fiWon(amt) + "원<span class='pen'>✎</span>";
+      amtBtn.setAttribute("aria-label", it.name + (amt == null ? " 월 수령액 설정" : " 월 수령액 수정"));
+      amtBtn.addEventListener("click", function(){
+        fiEditing = (fiEditing === it.id) ? null : it.id;
+        renderFI();
+      });
+      top.appendChild(amtBtn);
+      body.appendChild(top);
+      body.appendChild(el("div", "fi-sub", esc(it.sub)));
+
+      var dr = el("div", "fi-date");
+      dr.appendChild(el("span", "dl", "입금일"));
+      var inp = document.createElement("input");
+      inp.type = "date";
+      inp.value = r.date || "";
+      inp.setAttribute("aria-label", it.name + " 입금날짜");
+      inp.addEventListener("change", function(){
+        fiSet(fiMonth, it.id, { date: inp.value || "" });
+        renderFI();
+      });
+      dr.appendChild(inp);
+      dr.appendChild(el("span", "fi-badge", done ? "입금 완료" : "미입금"));
+      body.appendChild(dr);
+
+      if (fiEditing === it.id) body.appendChild(fiEditor(it));
+
+      row.appendChild(body);
+      fiList.appendChild(row);
+    });
+
+    if (fiEditing){
+      var f = fiList.querySelector(".fi-edit input");
+      if (f){ try { f.focus(); if (f.select) f.select(); } catch(e){} }
+    }
+  }
+
+  document.getElementById("fiPrev").addEventListener("click", function(){
+    fiMonth = monthShift(fiMonth, -1); fiEditing = null; renderFI();
+  });
+  document.getElementById("fiNext").addEventListener("click", function(){
+    fiMonth = monthShift(fiMonth, 1); fiEditing = null; renderFI();
+  });
+  document.getElementById("fiToday").addEventListener("click", function(){
+    fiMonth = thisMonth(); fiEditing = null; renderFI();
+  });
+  renderFI();
+
   /* ---------- 데이터 영역 ---------- */
   var jsonText = JSON.stringify(DATA, null, 2);
   document.getElementById("jsonView").textContent = jsonText;
@@ -1051,7 +1417,8 @@ window.SIDE_HUSTLES = [
     ["쓰레드 팔로워", "95 / 200"],
     ["자동 루틴", "7개"],
     ["부업·프로젝트", allItems().length + "개 (가동중 " + countOf(allItems(),"running") + ")"],
-    ["열린 할 일", todos.length + "개"]
+    ["열린 할 일", todos.length + "개"],
+    ["월 고정수입 (월세+원리금)", fiWon(fiTotals(thisMonth()).known) + "원 (받음 " + fiWon(fiTotals(thisMonth()).sum) + "원)"]
   ];
   rows.forEach(function(r){
     var d = el("div");
