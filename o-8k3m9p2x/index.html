@@ -373,6 +373,28 @@
   .fi-edit .ea .sv:active{background:#2A76A3;}
   .fi-note{margin:6px 0 0; font-size:9.5px; color:var(--ink3); letter-spacing:-.1px; line-height:1.45;}
 
+  /* ---------- 원리금 상환표 ---------- */
+  .fi-sched{margin-top:9px; padding-top:2px; border-top:1px dashed #F0E5D4;}
+  .fi-sched summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px;
+    padding:7px 0 3px; font-size:10.5px; font-weight:800; color:var(--sky-d); letter-spacing:-.15px;}
+  .fi-sched summary::-webkit-details-marker{display:none;}
+  .fi-sched summary .tal{margin-left:auto; font-size:11px; color:var(--ink3); transition:transform .2s ease;}
+  .fi-sched[open] summary .tal{transform:rotate(180deg);}
+  .fi-sched-info{margin:3px 0 7px; font-size:9.5px; color:var(--ink3); line-height:1.6; letter-spacing:-.1px;}
+  .fi-sched-info b{color:var(--ink2); font-weight:800; font-variant-numeric:tabular-nums;}
+  .fi-tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line);
+    border-radius:9px; background:#fff;}
+  .fi-tbl{width:100%; min-width:326px; border-collapse:collapse; font-size:9px;
+    font-variant-numeric:tabular-nums; letter-spacing:-.2px;}
+  .fi-tbl th{background:#FDF6EA; color:var(--ink3); font-weight:800; font-size:8.5px;
+    padding:5px 3px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:right;}
+  .fi-tbl td{padding:4px 3px; border-bottom:1px solid #F7EFE1; text-align:right;
+    white-space:nowrap; color:var(--ink2);}
+  .fi-tbl th:first-child, .fi-tbl td:first-child{text-align:center; color:var(--ink3);}
+  .fi-tbl tr.paid td{color:#B6A791;}
+  .fi-tbl tr.cur td{background:#FFF8E8; color:var(--ink); font-weight:800;}
+  .fi-tbl tfoot td{background:#FEFAF2; font-weight:800; color:var(--ink2); border-bottom:0;}
+
   /* ---------- 앱 링크 ---------- */
   .apps{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-s);}
   .app{
@@ -536,7 +558,7 @@
         <button class="fi-nav" id="fiNext" type="button" aria-label="다음 달">›</button>
       </div>
       <div class="fi-sum">
-        <div class="l1"><span>받을 금액</span><b id="fiExpect">950,000<small>원</small></b></div>
+        <div class="l1"><span>받을 금액</span><b id="fiExpect">1,549,418<small>원</small></b></div>
         <div class="l2"><span>입금 확인</span><b id="fiReceived" class="zero">0원</b><span class="cnt" id="fiCount">0 / 2</span></div>
         <div class="bar"><i id="fiBar"></i></div>
       </div>
@@ -715,9 +737,9 @@ window.SIDE_HUSTLES = [
     next:"첫 입금일 확인해 수익으로 기록" },
 
   { id:"loan-interest", name:"2,000만 원 연 5% 원리금 상환", emoji:"💵", tone:"mint", status:"running",
-    platform:"가족 대여 · 고정수익", metric:"연 이자 100만 원", metricLabel:"2,000만 × 5% · 원리금 상환",
-    note:"원금 2,000만 원 · 상환 기간 확인 중 (월 수령액 미정)",
-    next:"상환 기간 확인되면 월 수령액 입력" },
+    platform:"가족 대여 · 고정수익", metric:"월 599,418원", metricLabel:"36개월 원리금균등 · 1월 2일 시작",
+    note:"원금 2,000만 원 · 총이자 1,579,048원 · 36회차",
+    next:"1월 2일 1회차 입금 확인" },
 
   { id:"event-challenge", name:"1,000만 원 퀴즈·체험단", emoji:"💰", tone:"peach", status:"running",
     platform:"이벤트·체험단 응모 자동화", metric:"86건", metricLabel:"응모 · 대기 68 · 당첨 1",
@@ -1163,8 +1185,8 @@ window.SIDE_HUSTLES = [
     { id:"rent-banghwa", emoji:"🏠", short:"월세", name:"방화동 아파트 월세",
       amount:950000, sub:"매월 950,000원 · 임대료" },
     { id:"loan-interest", emoji:"💸", short:"원리금", name:"동생 대여 원리금",
-      amount:null, principal:20000000, rate:0.05,
-      sub:"2,000만 원 · 연 5% 원리금 상환 · 상환 기간 확인 중" }
+      amount:599418, principal:20000000, rate:0.05, term:36, start:"2027-01-02",
+      sub:"2,000만 원 · 연 5% · 36개월 원리금균등 · 1월 2일 시작" }
   ];
 
   var fiStore = readJSON(FI_KEY, {});
@@ -1172,6 +1194,7 @@ window.SIDE_HUSTLES = [
   if (!fiStore.amounts || typeof fiStore.amounts !== "object" || Array.isArray(fiStore.amounts)) fiStore.amounts = {};
   var fiAmounts = fiStore.amounts;
   var fiEditing = null;
+  var fiSchedOpen = false;
 
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function ymd(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
@@ -1193,8 +1216,7 @@ window.SIDE_HUSTLES = [
   }
   function fiSave(){ writeJSON(FI_KEY, fiStore); }
 
-  /* 금액 : 항목 기본값(월세 950,000)보다 이 기기에서 직접 넣은 금액을 먼저 씁니다.
-     null 이면 '금액 미정' — 동생 원리금은 상환 기간을 확인한 뒤 채웁니다. */
+  /* 금액 : 이 기기에서 직접 넣은 금액이 있으면 그것을, 없으면 카드 기본값을 씁니다. */
   function amountOf(it){
     if (Object.prototype.hasOwnProperty.call(fiAmounts, it.id)){
       var v = fiAmounts[it.id];
@@ -1239,6 +1261,42 @@ window.SIDE_HUSTLES = [
     var m = P * i / (1 - Math.pow(1 + i, -n));
     return isFinite(m) ? Math.round(m) : null;
   }
+  function fiParseYmd(s){
+    var p = String(s).split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fiYmdText(d){ return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()); }
+
+  /* 회차별 원금·이자·잔액 (매월 같은 날 납입, 마지막 회차는 잔액 정리) */
+  function fiSchedule(it){
+    var rows = [], bal = it.principal, i = it.rate / 12, totalInt = 0;
+    var pay = amountOf(it) || 0;
+    var d = fiParseYmd(it.start);
+    for (var n = 1; n <= it.term; n++){
+      var interest, principal;
+      if (n === it.term){
+        principal = bal;
+        interest = Math.max(0, pay - principal);
+      } else {
+        interest = Math.round(bal * i);
+        principal = pay - interest;
+        if (principal > bal) principal = bal;
+        if (principal < 0) principal = 0;
+      }
+      bal = bal - principal;
+      totalInt += interest;
+      rows.push({ n:n, d:new Date(d.getTime()), payment:principal + interest,
+        principal:principal, interest:interest, balance:bal });
+      d = new Date(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    }
+    return { rows:rows, totalInt:totalInt, total:totalInt + it.principal };
+  }
+  function fiPaidCount(sch){
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var c = 0;
+    sch.rows.forEach(function(r){ if (r.d <= t) c = r.n; });
+    return c;
+  }
 
   var fiList = document.getElementById("fiList");
 
@@ -1258,14 +1316,13 @@ window.SIDE_HUSTLES = [
     r1.appendChild(el("span", "unit", "원"));
     box.appendChild(r1);
 
-    var mi = null;
     if (it.principal){
       var r2 = el("div", "er");
       r2.appendChild(el("span", "lb", "상환 개월"));
-      mi = document.createElement("input");
+      var mi = document.createElement("input");
       mi.type = "number"; mi.min = "1"; mi.step = "1";
       mi.setAttribute("inputmode", "numeric");
-      mi.value = "12";
+      mi.value = String(it.term || 36);
       mi.setAttribute("aria-label", it.name + " 상환 기간(개월)");
       r2.appendChild(mi);
       var calc = el("button", "calc", "계산");
@@ -1278,7 +1335,7 @@ window.SIDE_HUSTLES = [
       r2.appendChild(calc);
       box.appendChild(r2);
       box.appendChild(el("p", "fi-note",
-        "연 5% 원리금균등 상환 기준 · 개월 수를 넣고 계산을 누르면 위 금액이 채워져요."));
+        "연 5% 원리금균등 기준 · 36개월이면 599,418원이에요. 개월 수를 바꿔 계산할 수도 있어요."));
     }
 
     var ea = el("div", "ea");
@@ -1298,6 +1355,57 @@ window.SIDE_HUSTLES = [
     ea.appendChild(save);
     box.appendChild(ea);
     return box;
+  }
+
+  function fiScheduleBox(it){
+    var sch = fiSchedule(it);
+    var paid = fiPaidCount(sch);
+    var rest = paid ? sch.rows[paid - 1].balance : it.principal;
+
+    var det = document.createElement("details");
+    det.className = "fi-sched";
+    det.open = fiSchedOpen;
+    det.addEventListener("toggle", function(){ fiSchedOpen = det.open; });
+
+    var sum = document.createElement("summary");
+    sum.innerHTML = "<span>📋 " + it.term + "회차 원금·이자 상환표</span><span class='tal'>⌄</span>";
+    det.appendChild(sum);
+
+    var info = el("div", "fi-sched-info");
+    info.innerHTML =
+      (paid ? ("현재 <b>" + paid + " / " + it.term + "회차</b>")
+            : ("아직 시작 전 · <b>1회차 " + fiYmdText(sch.rows[0].d) + "</b>")) +
+      " · 남은 원금 <b>" + fiWon(rest) + "원</b><br>" +
+      fiYmdText(sch.rows[0].d) + " 시작 · 총 상환 <b>" + fiWon(sch.total) + "원</b> (이자 <b>" +
+      fiWon(sch.totalInt) + "원</b>)";
+    det.appendChild(info);
+
+    var wrap = el("div", "fi-tblwrap");
+    var tbl = document.createElement("table");
+    tbl.className = "fi-tbl";
+    var thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>회차</th><th>납입일</th><th>상환액</th><th>원금</th><th>이자</th><th>잔액</th></tr>";
+    tbl.appendChild(thead);
+    var tb = document.createElement("tbody");
+    sch.rows.forEach(function(r){
+      var tr = document.createElement("tr");
+      if (r.n < paid) tr.className = "paid";
+      else if (r.n === paid) tr.className = "cur";
+      tr.innerHTML = "<td>" + r.n + "</td><td>" + fiYmdText(r.d) + "</td><td>" +
+        fiWon(r.payment) + "</td><td>" + fiWon(r.principal) + "</td><td>" +
+        fiWon(r.interest) + "</td><td>" + fiWon(r.balance) + "</td>";
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    var tfoot = document.createElement("tfoot");
+    tfoot.innerHTML = "<tr><td>—</td><td>합계</td><td>" + fiWon(sch.total) + "</td><td>" +
+      fiWon(it.principal) + "</td><td>" + fiWon(sch.totalInt) + "</td><td>0</td></tr>";
+    tbl.appendChild(tfoot);
+    wrap.appendChild(tbl);
+    det.appendChild(wrap);
+    det.appendChild(el("p", "fi-note",
+      "매월 2일 납입 예정표예요. 원금균등 상환보다 총이자가 약 37,385원 많아요."));
+    return det;
   }
 
   function renderFI(){
@@ -1325,7 +1433,7 @@ window.SIDE_HUSTLES = [
     });
     document.getElementById("fiFoot").innerHTML =
       parts.join(" + ") + " = " + (t.unknown ? "<b>금액 확인 전</b>" : "<b>" + fiWon(t.known) + "원</b>") +
-      " · 원리금 상환액은 상환 기간을 확인해 금액을 넣으면 합계에 바로 반영돼요. 체크·입금일은 이 아이폰에만 저장되고 ↻ 새로고침해도 그대로예요.";
+      " · 체크와 입금일은 이 아이폰에만 저장되고 ↻ 새로고침해도 그대로예요.";
 
     fiList.innerHTML = "";
     FI_ITEMS.forEach(function(it){
@@ -1383,6 +1491,7 @@ window.SIDE_HUSTLES = [
       body.appendChild(dr);
 
       if (fiEditing === it.id) body.appendChild(fiEditor(it));
+      if (it.principal) body.appendChild(fiScheduleBox(it));
 
       row.appendChild(body);
       fiList.appendChild(row);
