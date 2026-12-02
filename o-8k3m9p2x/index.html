@@ -646,23 +646,24 @@
 <!-- ▼▼▼ 아침 브리핑 자동 업데이트 영역 (이 JSON만 수정) ▼▼▼ -->
 <script type="application/json" id="briefing-data">
 {
-  "updated_at": "2026-12-02",
-  "updated_time": "06:22 KST",
-  "weekday": "수",
+  "updated_at": "2026-12-03",
+  "updated_time": "06:20",
+  "weekday": "목",
+  "speech": "오늘 출근길 이슬비! 우산 챙기시고, 09:05에 보유 6종목 시초가 체크해요 ☔",
   "bubble": {
-    "title": "좋은 아침이에요, 사장님! ☀️",
-    "text": "좋은 아침이에요! 밤사이 미국장 v2.2가 4전 3승으로 +2,461원 수익을 냈어요. 오늘 밤엔 비 소식이 있으니 우산 챙기시고, 9시 15분에 3종목 흐름 바로 볼게요!"
+    "title": "좋은 아침이에요, 사장님! ☔",
+    "text": "출근길엔 이슬비가 내려요, 우산 챙기세요! 간밤 미국장은 2전 2패 -2,197원, 어제 국내장은 대덕전자 +1,700원 익절이에요. 09:05에 보유 6종목 시초가 보고 매도가 같이 정할게요!"
   },
-  "briefing": "밤사이 미장 v2.2 <b>4전 3승</b> <b>+2,461원</b>(+0.49%) · 어제 국장 봇 0건, 수동 <b>+1,050원</b> · 총평가 <b>995,832원</b>. 오늘 09:15에 3종목 익절 재주문·대덕전자 판단, 밤 9시 이후 비 소식 있어요.",
+  "briefing": "출근길(07~08시) 이슬비, <b>우산</b> 챙기세요 · 간밤 미장 v2.2 <b>2전 2패</b> <b>-2,197원</b>(미장 누적 <b>+264원</b>) · 어제 국장 봇 0건, 수동 대덕전자 <b>+1,700원</b> 익절 · 총평가 <b>996,270원</b>(-0.37%) · 보유 6종목 <b>-6,215원</b> · 주문가능 <b>775,089원</b>. 09:05에 6종목 시초가 보고 익절 재접수해요.",
   "stats": [
     {
       "key": "stock",
       "emoji": "📈",
       "label": "주식 자동매매",
-      "big": "995,832",
+      "big": "996,270",
       "unit": "원",
-      "sub": "미장 <span class='pos'>+2,461원</span>(+0.49%) · 국장 <span class='pos'>+1,050원</span> · v2.2",
-      "sub2": "보유 삼성중공업·한화시스템·대덕전자",
+      "sub": "미장 <b>-2,197원</b>(2전 2패) · 국장 <span class='pos'>+1,700원</span> · v2.2",
+      "sub2": "보유 6종목 -6,215원 · 주문가능 775,089원",
       "href": "https://heesawon.github.io/q-5k8m3p7x/",
       "linkLabel": "매매일지 열기"
     },
@@ -670,10 +671,10 @@
       "key": "hustle",
       "emoji": "💰",
       "label": "부업 챌린지",
-      "big": "86",
+      "big": "96",
       "unit": "건",
-      "sub": "대기 <span class='pos'>68건</span> · 당첨 <b>1건</b>",
-      "sub2": "이벤트·체험단 v38",
+      "sub": "발표 대기 <span class='pos'>71건</span> · 미당첨 24건 · 당첨 <b>1건</b>",
+      "sub2": "이벤트·체험단 v40",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "linkLabel": "부업 보드 열기"
     },
@@ -701,18 +702,17 @@
     ]
   },
   "apps": [
-    { "name": "매매일지 · 자동매매", "desc": "q-5k8m3p7x · 보유 3종목 · 밤사이 미장 +2,461원", "href": "https://heesawon.github.io/q-5k8m3p7x/", "icon": "📈", "tone": "sky" },
-    { "name": "부업 챌린지 1,000만 원", "desc": "p-21n08m9avk9a · 응모 86건 · 당첨 1건", "href": "https://heesawon.github.io/p-21n08m9avk9a/", "icon": "💰", "tone": "peach" },
+    { "name": "매매일지 · 자동매매", "desc": "q-5k8m3p7x · 보유 6종목 · 간밤 미장 -2,197원", "href": "https://heesawon.github.io/q-5k8m3p7x/", "icon": "📈", "tone": "sky" },
+    { "name": "부업 챌린지 1,000만 원", "desc": "p-21n08m9avk9a · 응모 96건 · 당첨 1건", "href": "https://heesawon.github.io/p-21n08m9avk9a/", "icon": "💰", "tone": "peach" },
     { "name": "두들 플래너", "desc": "d-4k9m2x7p · 손글씨 데일리 플래너", "href": "https://heesawon.github.io/d-4k9m2x7p/", "icon": "✏️", "tone": "mint" },
     { "name": "부다차차 인스타툰 스튜디오", "desc": "s-9m4k7p2x · 에피소드 제작·발행", "href": "https://heesawon.github.io/s-9m4k7p2x/", "icon": "🎨", "tone": "rose" },
     { "name": "AI 플리 스튜디오 · ONE ROOM", "desc": "n-7t3v9q2k · 플레이리스트 4편", "href": "https://heesawon.github.io/n-7t3v9q2k/", "icon": "🎧", "tone": "sky" }
   ],
   "todos": [
-    { "id": "1202-1", "text": "09:15 삼성중공업·한화시스템·대덕전자 장초반 흐름 점검 & 대덕전자 추가매수 판단", "tag": "12/2 09:15", "warm": true },
-    { "id": "1202-2", "text": "3종목 +2% 익절 지정가 재접수 (16,660 / 64,800 / 88,800)", "tag": "12/2 09:00~09:05" },
-    { "id": "1202-3", "text": "@heeonly_ 운영 시작 — 복귀 첫 글 초안 1건 업로드", "tag": "오늘" },
-    { "id": "1202-4", "text": "캐스틱 프로필 사진·진행 영상·경력 준비 (12/4 마감 공고)", "tag": "준비" },
-    { "id": "1202-5", "text": "오늘 부업 기록 복사 전달", "tag": "오늘" }
+    { "id": "1203-1", "text": "09:05 보유 6종목 시초가·익절 매도 재접수 (빛과전자 목표가 포함)", "tag": "12/3 09:05", "warm": true },
+    { "id": "1203-2", "text": "퇴근 쓰레드 2번 숨겨진 댓글 확인 및 답글 승인", "tag": "퇴근 후" },
+    { "id": "1203-3", "text": "캐스틱 대표 사진(2:3)·진행 영상 준비", "tag": "12/4 마감" },
+    { "id": "1203-4", "text": "부업 웹앱 '피클에게 보낼 기록 복사' 전달", "tag": "오늘" }
   ]
 }
 </script>
@@ -727,9 +727,9 @@
 <script>
 window.SIDE_HUSTLES = [
   { id:"stock", name:"주식 자동매매", emoji:"📈", tone:"sky", status:"running",
-    platform:"한국투자증권 · 오라클 서버", metric:"995,832원", metricLabel:"총평가 · 밤사이 미장 +2,461원",
-    note:"초공격형 v2.2 · 보유 삼성중공업·한화시스템·대덕전자 3종목",
-    next:"09:00 익절 주문 재접수", href:"https://heesawon.github.io/q-5k8m3p7x/", linkLabel:"매매일지" },
+    platform:"한국투자증권 · 오라클 서버", metric:"996,270원", metricLabel:"총평가 · 간밤 미장 -2,197원",
+    note:"초공격형 v2.2 · 보유 6종목(삼성중공업·한화시스템·빛과전자·HPSP·삼화콘덴서·한온시스템)",
+    next:"09:05 6종목 시초가·익절 재접수", href:"https://heesawon.github.io/q-5k8m3p7x/", linkLabel:"매매일지" },
 
   { id:"rent-banghwa", name:"방화동 아파트 월세", emoji:"🏢", tone:"peach", status:"wait",
     platform:"임대 현금흐름 · 고정수익", metric:"95만 원", metricLabel:"월 임대료 (예정)",
@@ -742,8 +742,8 @@ window.SIDE_HUSTLES = [
     next:"1월 2일 1회차 입금 확인" },
 
   { id:"event-challenge", name:"1,000만 원 퀴즈·체험단", emoji:"💰", tone:"peach", status:"running",
-    platform:"이벤트·체험단 응모 자동화", metric:"86건", metricLabel:"응모 · 대기 68 · 당첨 1",
-    note:"v38 · 매일 08:00 시작 → 09:00 보고, 18:00 당첨 확인",
+    platform:"이벤트·체험단 응모 자동화", metric:"96건", metricLabel:"응모 · 대기 71 · 당첨 1",
+    note:"v40 · 매일 08:00 시작 → 09:00 보고, 18:00 당첨 확인",
     next:"오늘 기록 복사 전달", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
 
   { id:"threads", name:"쓰레드 @heesawon_", emoji:"🧵", tone:"mint", status:"running",
@@ -1521,10 +1521,10 @@ window.SIDE_HUSTLES = [
   var kv = document.getElementById("kvList");
   var rows = [
     ["업데이트", (DATA.updated_at||"-") + (DATA.updated_time ? " " + DATA.updated_time : "")],
-    ["주식 총평가", "995,832원"],
-    ["밤사이 미장 실현손익", "+2,461원"],
-    ["어제 국장 실현손익", "+1,050원"],
-    ["부업 응모 / 대기 / 당첨", "86 / 68 / 1"],
+    ["주식 총평가", "996,270원"],
+    ["밤사이 미장 실현손익", "-2,197원"],
+    ["어제 국장 실현손익", "+1,700원"],
+    ["부업 응모 / 대기 / 당첨", "96 / 71 / 1"],
     ["쓰레드 팔로워", "95 / 200"],
     ["자동 루틴", "7개"],
     ["부업·프로젝트", allItems().length + "개 (가동중 " + countOf(allItems(),"running") + ")"],
