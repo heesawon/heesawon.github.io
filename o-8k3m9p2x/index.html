@@ -198,6 +198,7 @@
   .pill.s-run{color:var(--run); background:var(--run-bg); border-color:#CDEADD;}
   .pill.s-prep{color:var(--prep); background:var(--prep-bg); border-color:#F3DCC0;}
   .pill.s-wait{color:var(--wait); background:var(--wait-bg); border-color:#E7DCC9;}
+  .pill.s-done{color:#5C6B63; background:#EDF2EE; border-color:#DCE6DF;}
   .pill.temp{color:var(--sky-d); background:var(--sky-s); border-color:var(--sky-line);}
 
   .hmetric{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:8px;}
@@ -674,7 +675,18 @@
       "big": "96",
       "unit": "건",
       "sub": "발표 대기 <span class='pos'>71건</span> · 미당첨 24건 · 당첨 <b>1건</b>",
-      "sub2": "이벤트·체험단 v43 · 웨딩사회 누적 +176만 원(순수익 +86만)",
+      "sub2": "이벤트·체험단 v44 · 웨딩 +86만 · 당근 +137만",
+      "href": "https://heesawon.github.io/p-21n08m9avk9a/",
+      "linkLabel": "부업 보드 열기"
+    },
+    {
+      "key": "hustle-total",
+      "emoji": "💼",
+      "label": "부업 총괄",
+      "big": "223만",
+      "unit": "원 순이익",
+      "sub": "총수입 383만 · 투자 160만 · 27년 예약 +65만",
+      "sub2": "웨딩 +86만 · 당근 위탁 +137만 · 목표 1,000만의 22.3%",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "linkLabel": "부업 보드 열기"
     },
@@ -756,6 +768,11 @@ window.SIDE_HUSTLES = [
     note:"27년 예약 3건 65만 원 예정 — 1/9 미령(수원) 20만 · 2/20 송이 20만 · 6/5 승비 25만",
     next:"1/9 수원 예식 — 대본·식순 2주 전 확정" },
 
+  { id:"danggeun-consign", name:"당근 위탁 판매", emoji:"🥕", tone:"peach", status:"done",
+    platform:"당근 · 위탁 판매 · 종료", metric:"207만 원", metricLabel:"총수입 · 투자 70만 원 · 이익 +137만",
+    note:"수업 투자 70만 원 → 수입 207만 원(55+30+65+38+12+7만) · 이익 137만 원",
+    next:"당근 정책상 중단한 부업 — 재개 계획 없음" },
+
   { id:"heeonly", name:"@heeonly_ 웨딩 콘텐츠", emoji:"📸", tone:"rose", status:"wait",
     platform:"Threads · Instagram", metric:"8,895회", metricLabel:"최근 조회 · 마지막 글 10/03",
     note:"화·목·토 10:00 후보 전달 · 업로드는 사장님 폰에서 직접",
@@ -809,13 +826,15 @@ window.SIDE_HUSTLES = [
   var STATUS = {
     running: { label: "가동중", cls: "s-run" },
     prep:    { label: "준비중", cls: "s-prep" },
-    wait:    { label: "대기",   cls: "s-wait" }
+    wait:    { label: "대기",   cls: "s-wait" },
+    done:    { label: "종료",   cls: "s-done" }
   };
   var FILTERS = [
     { key: "all", label: "전체" },
     { key: "running", label: "가동중" },
     { key: "prep", label: "준비중" },
-    { key: "wait", label: "대기" }
+    { key: "wait", label: "대기" },
+    { key: "done", label: "종료" }
   ];
 
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }

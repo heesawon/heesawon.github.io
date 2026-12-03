@@ -1105,7 +1105,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=43;
+var VERSION=44;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1163,7 +1163,9 @@ var BASELINE={
     /* v38: 고정수익(월세·이자) 2곳 + 신규 부업 1곳 */
     {id:'c11',name:'방화동 아파트 월세',bg:'#F0E7D6',fg:'#7A5C2E',fixedKind:'rent'},
     {id:'c12',name:'가족 대여 이자',bg:'#E3ECF7',fg:'#2F4F73',fixedKind:'interest'},
-    {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'}
+    {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'},
+    /* v44: 종료된 부업 — 당근 위탁 판매(수업 투자 70만 · 총수입 207만 · 이익 137만) */
+    {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1176,7 +1178,9 @@ var BASELINE={
   invest:{c5:{initial:0,memo:'',start:'2026-11-19',startSrc:'est'},
     c13:{initial:0,memo:'준비중 · 재료·소품 소싱부터',start:'',startSrc:''},
     /* v43: 결혼식 사회자 — 지금까지 쓴 투자금 90만 원(누적). 시작일은 사용자가 적기 전까지 미입력 */
-    c1:{initial:900000,memo:'의상·교육·소품 등 누적 투자',start:'',startSrc:'none'}},
+    c1:{initial:900000,memo:'의상·교육·소품 등 누적 투자',start:'',startSrc:'none'},
+    /* v44: 당근 위탁 판매 — 수업 투자 70만 원(종료된 부업) */
+    c14:{initial:700000,memo:'위탁 판매 수업 투자 · 종료',start:'',startSrc:'none'}},
   /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
   bookings:[
     {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
@@ -1185,7 +1189,9 @@ var BASELINE={
   ],
   ledger:[
     {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z'},
-    {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'}
+    {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'},
+    {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z'},
+    {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1817,6 +1823,34 @@ function migrate(s){
       });
     }
   }
+  /* v44: 당근 위탁 판매(종료) 실적 — 수업 투자 70만 원 → 총수입 207만 원 · 이익 137만 원.
+     이미 수입을 적어 둔 기록이 있으면 더하지 않고, 비어 있는 칸만 채운다. */
+  if(v<44){
+    if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
+    if(!catDeleted(s,'c14','당근 위탁 판매')){
+      var hasD44=false;
+      s.categories.forEach(function(c){if(c&&(c.id==='c14'||c.name==='당근 위탁 판매'))hasD44=true;});
+      if(!hasD44)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c14';})[0]);
+    }
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    var r44=s.invest.c14;
+    if(!r44||typeof r44!=='object'){r44={initial:0,memo:'',start:'',startSrc:''};s.invest.c14=r44;}
+    if(!n(r44.initial)){
+      r44.initial=700000;
+      if(!r44.memo)r44.memo='위탁 판매 수업 투자 · 종료';
+      if(!r44.start&&!r44.startSrc)r44.startSrc='none';
+    }
+    var danRev=0;
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    s.ledger.forEach(function(e){if(e&&e.cat==='c14'&&n(e.revenue)>0)danRev+=n(e.revenue);});
+    if(!danRev){
+      var haveD44={};
+      s.ledger.forEach(function(e){if(e&&e.id)haveD44[e.id]=1;});
+      deep(BASELINE).ledger.forEach(function(e){
+        if(e.cat==='c14'&&!haveD44[e.id])s.ledger.push(deep(e));
+      });
+    }
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2008,7 +2042,7 @@ function invStats(cid){
   return {cid:cid,name:c.name,bg:c.bg,fg:c.fg,initial:initial,recovered:recovered,net:net,
     ledgerRec:led,ledgerN:ledN,threadRec:thRev,memo:r.memo,roi:roi,rate:rate,
     status:status,remaining:Math.max(0,initial-recovered),
-    pin:!!c.pin,prep:c.status==='prep',
+    pin:!!c.pin,prep:c.status==='prep',ended:c.status==='ended',
     start:start,startSrc:startSrc,days:days,span:span,netPerDay:span?(net/span):0};
 }
 function invTotals(){
@@ -2206,11 +2240,12 @@ function weekStrip(){
 
 function investRow(s){
   var has=s.initial>0;
-  var pill=has?(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>'):(s.prep?'<span class="pill free">준비중</span>':'<span class="pill free">무자본</span>');
+  var pill=has?(s.ended?'<span class="pill done">종료</span>':(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>')):(s.prep?'<span class="pill free">준비중</span>':'<span class="pill free">무자본</span>');
   var bar=(has&&s.rate>0)?'<span class="inv-bar"><i style="width:'+Math.min(100,s.rate)+'%;background:'+(s.status==='done'?'var(--up)':'var(--accent)')+'"></i></span>':'';
   var foot='<span class="inv-foot"><span>수익 기록 <b>'+s.ledgerN+'건</b></span>';
   if(s.span)foot+='<i></i><span>하루</span><b class="'+(s.netPerDay>0?'up':'')+'">'+signedWon(Math.round(s.netPerDay))+'</b>';
   if(s.threadRec>0)foot+='<i></i><span>쓰레드 ₩'+money(s.threadRec)+'</span>';
+  if(s.ended)foot+='<i></i><span>종료된 부업</span>';
   foot+='</span>';
   return '<button class="inv" data-act="edit-invest" data-id="'+esc(s.cid)+'" aria-label="'+esc(s.name)+' 시작일·투자금 수정">'+
     '<span class="inv-top"><span class="inv-n"><i style="background:'+esc(s.fg)+'"></i>'+esc(s.name)+'</span>'+pill+'</span>'+
