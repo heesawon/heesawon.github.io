@@ -2097,7 +2097,7 @@ function isLumpEntry(e){
   if(!e)return true;
   if(e.lump===1||e.lump===true)return true;
   if(e.lump===0||e.lump===false)return false;
-  return /누적|일괄|총수입|정산/.test(String(e.desc||'')+' '+String(e.memo||''));
+  return /누적|일괄|총수입|정산|투자금/.test(String(e.desc||'')+' '+String(e.memo||''));
 }
 function monthLabelOf(mk){var p=String(mk||'').split('-');return p[0]&&p[1]?(p[0]+'. '+p[1]):'—';}
 function monthFullOf(mk){var p=String(mk||'').split('-');return p[0]&&p[1]?(p[0]+'년 '+Number(p[1])+'월'):String(mk||'—');}

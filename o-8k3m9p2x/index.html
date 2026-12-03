@@ -1750,7 +1750,7 @@ window.SIDE_HUSTLES = [
       var cname = names[e.cat] || "기타";
       if (/월세|이자|원리금/.test(cname)) return;   /* 고정수입 칸에서 따로 센다 */
       var flag = (e.lump === 1 || e.lump === 0) ? !!e.lump
-        : /누적|일괄|총수입|정산/.test(String(e.desc || "") + " " + String(e.memo || ""));
+        : /누적|일괄|총수입|정산|투자금/.test(String(e.desc || "") + " " + String(e.memo || ""));
       var mk = String(e.date || "").slice(0, 7);
       if (flag || !/^\d{4}-\d{2}$/.test(mk)){
         lump.rev += rev; lump.exp += exp; lump.n++;
