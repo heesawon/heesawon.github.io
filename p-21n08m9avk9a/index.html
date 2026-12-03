@@ -891,6 +891,17 @@ body.sheet-open{overflow:hidden}
 .irec+.irec{border-top:1px solid var(--line-2)}
 .irec>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .irec b{flex:0 0 auto;font-size:11.5px;font-weight:850;color:var(--up)}
+/* v43: 결혼식 사회자 예약 */
+.bk{display:flex;align-items:center;gap:9px;padding:10px 13px;min-width:0}
+.bk+.bk{border-top:1px solid var(--line-2)}
+.bk-d{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:33px}
+.bk-d b{font-size:12px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.bk-d span{font-size:8.5px;font-weight:850;color:var(--ink-3);line-height:1.2}
+.bk-m{flex:1;min-width:0}
+.bk-m b{display:block;font-size:11.5px;font-weight:850;letter-spacing:-.025em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-m span{display:block;margin-top:2px;font-size:9px;font-weight:750;color:var(--ink-3);letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-f{flex:0 0 auto;text-align:right;font-size:11.5px;font-weight:900;color:var(--up);letter-spacing:-.03em;line-height:1.25}
+.bk-f em{display:block;margin-top:2px;font-style:normal;font-size:8.5px;font-weight:850;color:var(--ink-3);letter-spacing:-.01em}
 
 /* ---------------- 수익 달력 (v17) ---------------- */
 .cal{
@@ -1094,7 +1105,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=42;
+var VERSION=43;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1163,8 +1174,19 @@ var BASELINE={
   /* 부업별 초기 투자금: {catId:{initial,memo,start,startSrc}} · 회수금은 수익 기록에서 자동 합산
      start 'YYYY-MM-DD' · startSrc 'user'(직접 입력) / 'est'(기록에서 추정) / 'none'(지움) / ''(미입력) */
   invest:{c5:{initial:0,memo:'',start:'2026-11-19',startSrc:'est'},
-    c13:{initial:0,memo:'준비중 · 재료·소품 소싱부터',start:'',startSrc:''}},
-  ledger:[],
+    c13:{initial:0,memo:'준비중 · 재료·소품 소싱부터',start:'',startSrc:''},
+    /* v43: 결혼식 사회자 — 지금까지 쓴 투자금 90만 원(누적). 시작일은 사용자가 적기 전까지 미입력 */
+    c1:{initial:900000,memo:'의상·교육·소품 등 누적 투자',start:'',startSrc:'none'}},
+  /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
+  bookings:[
+    {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
+    {id:'bk2',cat:'c1',date:'2027-02-20',name:'송이 신부님',place:'',fee:200000},
+    {id:'bk3',cat:'c1',date:'2027-06-05',name:'승비 신부님',place:'',fee:250000}
+  ],
+  ledger:[
+    {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z'},
+    {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'}
+  ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
     {id:'k2',group:'공통 셋팅',text:'주식용 계좌 100만 원은 자동매매 전용으로 따로 두기',memo:'부업 투자금·회수 기록과 섞이지 않게',done:false},
@@ -1767,6 +1789,34 @@ function migrate(s){
       if((e.id==='e9'||e.id==='e13'||e.id==='e14'||e.id==='e24'||e.id==='e25'||e.id==='e56'||e.id==='e59')&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v43: 결혼식 사회자 실적 — 투자금 90만 원 · 누적 수익 176만 원 · 2027 예약 3건(65만 원 예정).
+     사용자가 이미 적어 둔 금액·수익 기록이 있으면 덮어쓰지 않고 비어 있는 칸만 채운다. */
+  if(v<43){
+    if(!Array.isArray(s.bookings))s.bookings=[];
+    deep(BASELINE).bookings.forEach(function(b){
+      var has=false;
+      s.bookings.forEach(function(x){if(x&&(x.id===b.id||x.date===b.date))has=true;});
+      if(!has)s.bookings.push(deep(b));
+    });
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    var r43=s.invest.c1;
+    if(!r43||typeof r43!=='object'){r43={initial:0,memo:'',start:'',startSrc:''};s.invest.c1=r43;}
+    if(!n(r43.initial)){
+      r43.initial=900000;
+      if(!r43.memo)r43.memo='의상·교육·소품 등 누적 투자';
+      if(!r43.start&&!r43.startSrc)r43.startSrc='none';
+    }
+    var wedRev=0;
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    s.ledger.forEach(function(e){if(e&&e.cat==='c1'&&n(e.revenue)>0)wedRev+=n(e.revenue);});
+    if(!wedRev&&!catDeleted(s,'c1','결혼식 사회자')){
+      var haveW={};
+      s.ledger.forEach(function(e){if(e&&e.id)haveW[e.id]=1;});
+      deep(BASELINE).ledger.forEach(function(e){
+        if(!haveW[e.id])s.ledger.push(deep(e));
+      });
+    }
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2262,6 +2312,44 @@ function fixedSection(){
   return html;
 }
 
+/* ---------- v43: 예약(결혼식 사회자) — 날짜가 잡힌 예정 수익 ---------- */
+function bookingList(cid){
+  var arr=(state.bookings||[]).filter(function(b){return b&&b.date&&(!cid||b.cat===cid);});
+  arr.sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+  return arr;
+}
+function bookingTotal(list){var t=0;(list||[]).forEach(function(b){t+=n(b.fee);});return t;}
+function bookingDDay(iso){
+  var d=dayDiff(iso);
+  if(d===null)return '';
+  return d>=0?('D-'+d):('D+'+Math.abs(d));
+}
+function bookingSection(){
+  var list=bookingList('c1');
+  if(!list.length)return '';
+  var total=bookingTotal(list),next=list[0],nd=parseISO(next.date);
+  var html='<section class="sec">'+
+    '<div class="sec-head"><div class="sh-l"><span class="sh-no">BOOKED</span>'+
+    '<div class="sh-t">결혼식 사회자 예약</div></div>'+
+    '<div class="sh-meta"><b>'+list.length+'</b>건 · '+compact(total)+'원 예정</div></div>'+
+    '<div class="inv-sum">'+
+      '<div><span>예정 수익</span><b class="up">'+won(total)+'</b></div>'+
+      '<div><span>가장 가까운 예식</span><b>'+shortDate(next.date)+(nd?' '+WD[nd.getDay()]:'')+' · '+bookingDDay(next.date)+'</b></div>'+
+    '</div>'+
+    '<div class="list">'+list.map(function(b){
+      var d=parseISO(b.date);
+      var past=d?d<new Date(new Date().setHours(0,0,0,0)):false;
+      return '<div class="bk">'+
+        '<span class="bk-d"><b>'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+'</b><span>'+WD[d.getDay()]+'</span></span>'+
+        '<span class="bk-m"><b>'+esc(b.name)+'</b><span>'+(b.place?esc(b.place)+' · ':'')+'예식 예정</span></span>'+
+        '<span class="bk-f">+'+fmt(b.fee)+'<em>'+(past?'지난 예식':bookingDDay(b.date))+'</em></span>'+
+      '</div>';
+    }).join('')+'</div>'+
+    '<p class="hint-line">예약은 <b>예정</b> 수익이라 누적 수익·회수금에는 넣지 않아요. 예식이 끝나고 「수익·지출」에 기록하면 그 부업의 회수금으로 잡혀요.</p>'+
+  '</section>';
+  return html;
+}
+
 /* ---------- 작업실 바로가기 (전용 웹앱 3곳) ---------- */
 var PORTALS=[
   {e:'📈',t:'주식 자동매매',s:'계좌·룰 관리',url:'https://heesawon.github.io/q-5k8m3p7x/'},
@@ -2350,6 +2438,9 @@ function viewHome(){
 
   /* ---------- 01 부업 투자 · 회수 ---------- */
   html+=investSection();
+
+  /* ---------- 01-A 결혼식 사회자 예약 (v43) ---------- */
+  html+=bookingSection();
 
   /* ---------- 01-B 고정수익 (월세·이자) ---------- */
   html+=fixedSection();
@@ -3839,6 +3930,16 @@ function buildSummary(){
       L.push(line);
     });
     L.push('· 고정수익 합계 · 월 '+fmt(fmSum)+'원 · 연 '+fmt(fySum)+'원');
+    L.push('');
+  }
+
+  /* 결혼식 사회자 예약 (v43) */
+  var bks=bookingList('c1');
+  if(bks.length){
+    L.push('■ 결혼식 사회자 예약 '+bks.length+'건 · 합계 '+fmt(bookingTotal(bks))+'원 예정');
+    bks.forEach(function(b){
+      L.push('· '+longDate(b.date)+' '+b.name+(b.place?' ('+b.place+')':'')+' · '+fmt(b.fee)+'원 예정');
+    });
     L.push('');
   }
 
