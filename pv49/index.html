@@ -15,8 +15,12 @@
   var u = q.get('u') || 'o-8k3m9p2x';
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '1600', 10);
+  var y = parseInt(q.get('y') || '0', 10);
   var f = document.getElementById('f');
   f.width = w; f.height = h;
+  f.addEventListener('load', function(){
+    try { f.contentWindow.scrollTo(0, y); } catch(e){}
+  });
   f.src = 'https://heesawon.github.io/' + u + '/';
 })();
 </script>
