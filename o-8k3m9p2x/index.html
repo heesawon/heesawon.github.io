@@ -1231,7 +1231,8 @@ window.SIDE_HUSTLES = [
       document.getElementById("doneCount").textContent = doneN;
       dBtn.className = "donetoggle" + (showDone ? " on" : "");
       dBtn.setAttribute("aria-pressed", showDone ? "true" : "false");
-      dBtn.innerHTML = (showDone ? "완료된 부업 접기" : "완료된 부업 불러오기") + " <b id='doneCount'>" + doneN + "</b>건";
+      dBtn.innerHTML = (showDone ? "▴ 완료된 부업 접기" : "▾ 완료된 부업 불러오기") +
+        " <b id='doneCount'>" + doneN + "</b>건";
     }
   }
 
