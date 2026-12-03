@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=50;
+var VERSION=51;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1364,7 +1364,11 @@ var BASELINE={
     {id:'e104',date:'2026-12-03',type:'설문',name:'대한민국 정부 「모두의 카드」 영상 캠페인 설문조사',prize:'백화점 상품권 3만원 5명·치킨 10명·커피 85명',announce:'2026-12-18',status:'응모 완료',url:'https://form.naver.com/response/8dZF4fC3RY0'},
     {id:'e105',date:'2026-12-03',type:'퀴즈',name:'서울 중구청 충무로프렌즈 「순신의 동작에 한마디」 이벤트',prize:'투썸플레이스 아메리카노 (500명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/1LECB8YvJHR'},
     {id:'e106',date:'2026-12-03',type:'퀴즈',name:'서초구 2026년 12월호 통계 퀴즈 (정답 O·X)',prize:'커피 기프티콘 (인원 미공지)',announce:'2026-12-21',status:'응모 완료',url:'https://form.naver.com/response/85YnVNpouhk'},
-    {id:'e107',date:'2026-12-03',type:'퀴즈',name:'대덕구 「대덕라이프」 2026년 12월호(263호) 십자말풀이 (가로 눈꽃·연말정산·붕어빵·들말두레소리·곶감 / 세로 눈사람·좌석·어린이·보건소·감탄사)',prize:'기프티콘 (인원 미공지)',announce:'개별 문자',status:'응모 완료',url:'https://form.naver.com/response/6bPFs7yGQOI'}
+    {id:'e107',date:'2026-12-03',type:'퀴즈',name:'대덕구 「대덕라이프」 2026년 12월호(263호) 십자말풀이 (가로 눈꽃·연말정산·붕어빵·들말두레소리·곶감 / 세로 눈사람·좌석·어린이·보건소·감탄사)',prize:'기프티콘 (인원 미공지)',announce:'개별 문자',status:'응모 완료',url:'https://form.naver.com/response/6bPFs7yGQOI'},
+    {id:'e108',date:'2026-12-04',type:'설문',name:'지역문화진흥원 2026 누리집·뉴스레터 이용자 만족도 조사',prize:'커피 기프티콘 (500명)',announce:'2026-12-09',status:'응모 완료',url:'https://form.naver.com/response/E2wbUS1KLIg'},
+    {id:'e109',date:'2026-12-04',type:'설문',name:'부산관광공사 비짓부산 「올 겨울, 나에게 필요한 부산처방은?」 (야경 · 해운대 빛축제)',prize:'부산 온기 꾸러미 (150명)',announce:'2027-01-07',status:'응모 완료',url:'https://form.naver.com/response/1I1QjQVzdER'},
+    {id:'e110',date:'2026-12-04',type:'설문',name:'안양시 「시민이 뽑은 2026 안양시 10대 뉴스」 투표',prize:'메가커피 기프티콘 (50명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/E81AltezcIg'},
+    {id:'e111',date:'2026-12-04',type:'설문',name:'서울 중구청 「중구광장」 소식지 구민 만족도 조사',prize:'이디야 커피 모바일 쿠폰 (100명)',announce:'2027-01 중구광장 게시·개별 안내',status:'응모 완료',url:'https://form.naver.com/response/LAkb7Ymy3v9'}
   ]
 };
 
@@ -1768,6 +1772,9 @@ function migrate(s){
   if(v<34){
     if(!Array.isArray(s.events))s.events=[];
   }
+  /* v51: 새 응모 기록(e108 지역문화진흥원 누리집·뉴스레터 만족도·e109 부산관광공사 부산처방 이벤트·
+     e110 안양시 시민이 뽑은 10대 뉴스 투표·e111 서울 중구청 중구광장 만족도 조사) 병합 — 2026-12-04 제출.
+     신규 4건 모두 '응모 완료'(발표 대기)이고, 기존 상태(e6·e55 당첨 포함)·수익 달력·삭제한 부업은 그대로 둔다. */
   /* v37: 2026-12-01 발표분 — 한국원자력안전기술원 SNS 만족도 조사(e44)·원주시 「행복원주」 563호 독자퀴즈(e22)·
      포천시 포천웹툰 53화 영상 퀴즈(e73) 미당첨 확정.
      e44: KINS 공식블로그 「당첨자 발표」 글(2026-12-01 17:0x)의 당첨자 구글시트 135명(이름·연락처 뒷자리)에 8048 없음.
