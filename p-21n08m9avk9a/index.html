@@ -1004,6 +1004,33 @@ body.sheet-open{overflow:hidden}
 .yt-need.ok{background:rgba(14,107,65,.075);color:var(--up)}
 .yt-need.ok b{color:var(--up)}
 
+/* ---------------- v49: 월별 수익 결산 ---------------- */
+.mo{border-top:1px solid var(--line-2)}
+.mo:first-child{border-top:0}
+.mo-main{display:block;width:100%;text-align:left;background:transparent;border:0;padding:11px 13px;font-family:inherit;color:var(--ink);cursor:pointer}
+.mo-main:active{background:rgba(20,20,19,.035)}
+.mo-top{display:flex;align-items:center;gap:7px;min-width:0}
+.mo-top>b{font-size:12.5px;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
+.mo-top>em{flex:0 0 auto;font-style:normal;font-size:8.5px;font-weight:900;letter-spacing:-.01em;padding:2px 6px;border-radius:99px;background:rgba(20,20,19,.055);color:var(--ink-2);line-height:1.3}
+.mo-top>em.on{background:var(--accent-soft);color:var(--accent)}
+.mo-top>em.lump{background:rgba(184,147,74,.16);color:#8A6B2E}
+.mo-net{margin-left:auto;flex:0 0 auto;font-size:clamp(13px,3.9vw,14.5px);font-weight:850;letter-spacing:-.035em;white-space:nowrap}
+.mo-net.up{color:var(--up)} .mo-net.down{color:var(--down)} .mo-net.zero{color:var(--ink-3)}
+.mo-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;padding-top:7px;border-top:1px solid var(--line-2)}
+.mo-cols>span{min-width:0;padding:0 9px;border-left:1px solid var(--line-2)}
+.mo-cols>span:first-child{padding-left:0;border-left:0}
+.mo-cols i{display:block;font-style:normal;font-size:8px;font-weight:900;letter-spacing:.07em;color:var(--ink-3);line-height:1.2;white-space:nowrap}
+.mo-cols b{display:block;margin-top:3px;font-size:clamp(12px,3.7vw,13.5px);font-weight:850;letter-spacing:-.035em;white-space:nowrap}
+.mo-cols b.up{color:var(--up)} .mo-cols b.down{color:var(--down)} .mo-cols b.zero{color:var(--ink-3)}
+.mo-bar{display:block;margin-top:7px;height:3px;border-radius:99px;background:rgba(20,20,19,.07);overflow:hidden}
+.mo-bar>i{display:block;height:100%;border-radius:99px;background:var(--up);transition:width .45s cubic-bezier(.32,.72,0,1)}
+.mo-bar>i.down{background:var(--down)}
+.mo-body{border-top:1px solid var(--line-2);background:rgba(20,20,19,.018)}
+.mo-body .list{background:transparent}
+.mo-add{margin:9px 13px 11px}
+.mo-note{margin:0;padding:9px 13px 10px;font-size:10.5px;line-height:1.55;color:var(--ink-3);letter-spacing:-.01em;border-top:1px solid var(--line-2)}
+.mo-note b{color:var(--ink-2);font-weight:850}
+
 /* ---------------- toast ---------------- */
 .toast{
   position:fixed;left:50%;transform:translate(-50%,14px);
@@ -1105,7 +1132,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=48;
+var VERSION=49;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1195,14 +1222,16 @@ var BASELINE={
     {id:'st1',cat:'c3',name:'가브리엘 호보백',qty:2,cost:0,memo:'판매 대기'},
     {id:'st2',cat:'c3',name:'샤넬 백팩 (내장칩)',qty:1,cost:0,memo:'판매 대기'}
   ],
+  /* v49: lump:1 = 발생 월이 특정되지 않은 기존 누적 기록. 월별 결산에서 「기간 미지정」으로 따로 모은다.
+     날짜를 실제 발생 월로 바꾸면 saveRecord에서 이 표시가 풀린다. */
   ledger:[
-    {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z'},
-    {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'},
-    {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z'},
-    {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'},
-    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'샤넬백 등 누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'},
-    {id:'l46phrev',date:'2026-11-30',cat:'c3',desc:'필리핀건 리셀 정산 회수 (원금 300만 + 순이익 157만)',revenue:4570000,expense:0,memo:'원금 300만 회수 + 순이익 157만',createdAt:'2026-11-30T09:15:00.000Z'},
-    {id:'l47phin',date:'2026-11-30',cat:'c3',desc:'명품 리셀 초기 투자금 (샤넬·필리핀 소싱)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z'}
+    {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z',lump:1},
+    {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z',lump:1},
+    {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z',lump:1},
+    {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z',lump:1},
+    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'샤넬백 등 누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z',lump:1},
+    {id:'l46phrev',date:'2026-11-30',cat:'c3',desc:'필리핀건 리셀 정산 회수 (원금 300만 + 순이익 157만)',revenue:4570000,expense:0,memo:'원금 300만 회수 + 순이익 157만',createdAt:'2026-11-30T09:15:00.000Z',lump:1},
+    {id:'l47phin',date:'2026-11-30',cat:'c3',desc:'명품 리셀 초기 투자금 (샤넬·필리핀 소싱)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z',lump:1}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1467,6 +1496,8 @@ function showStoreNote(){
 var state=null;
 var uiTab='home';
 var invShowAll=false;
+var invShowEnded=false;   /* v49: 완료·종료된 부업은 기본 숨김 · 「완료된 부업 불러오기」로 펼침 */
+var moOpen='';           /* v49: 월별 결산에서 펼친 달 (YYYY-MM 또는 lump) */
 var filter={cat:'all',type:'all',scope:'month',thScope:'month',ledScope:'cal'};
 var calMonth='';        /* v17: 달력에서 보고 있는 달 (YYYY-MM) */
 var calSel='';          /* v17: 달력에서 고른 날짜 (YYYY-MM-DD) */
@@ -2001,6 +2032,17 @@ function migrate(s){
     s.categories=s.categories.filter(function(c){return !(c&&(c.id==='c15'||c.name==='필리핀 리셀 정산'));});
     if(!catDeleted(s,'c15','필리핀 리셀 정산'))s.deletedCats.push({id:'c15',name:'필리핀 리셀 정산',at:todayISO()});
   }
+  /* v49: 월별 결산 — 발생 월이 특정되지 않은 기존 누적 기록에 lump 표시를 붙인다 */
+  if(v<49){
+    var lumpIds={l43wedrev:1,l43wedinv:1,l44danrev:1,l44daninv:1,l45luxrev:1,l46phrev:1,l47phin:1};
+    (s.ledger||[]).forEach(function(e){
+      if(!e||typeof e!=='object')return;
+      if(e.lump===1||e.lump===0)return;
+      if(lumpIds[e.id]){e.lump=1;return;}
+      if(String(e.date||'').slice(0,10)==='2026-11-30'&&/누적|일괄|총수입|정산/.test(String(e.desc||''))){e.lump=1;return;}
+      e.lump=0;
+    });
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2041,6 +2083,47 @@ function monthTotals(mk){
   return totals(L);
 }
 function monthOf(e){return String(e&&e.date||'').slice(0,7);}
+/* ==================== v49: 완료(종료) 부업 · 월별 결산 ==================== */
+/* 완료·종료 상태 — 'ended'·'done'·'complete(d)'·'closed'·'finish(ed)' 와 한글 상태값을 모두 본다 */
+var ENDED_WORDS=['ended','done','complete','completed','closed','finish','finished','archive','archived'];
+function isEndedCat(c){
+  if(!c)return false;
+  var s=String(c.status||'').toLowerCase();
+  if(ENDED_WORDS.indexOf(s)>=0)return true;
+  return /종료|완료/.test(String(c.statusLabel||''));
+}
+/* 기간 미지정(기존 누적) 기록 — lump:1 이면 확정, lump:0 이면 일반, 값이 없으면 설명으로 추정 */
+function isLumpEntry(e){
+  if(!e)return true;
+  if(e.lump===1||e.lump===true)return true;
+  if(e.lump===0||e.lump===false)return false;
+  return /누적|일괄|총수입|정산/.test(String(e.desc||'')+' '+String(e.memo||''));
+}
+function monthLabelOf(mk){var p=String(mk||'').split('-');return p[0]&&p[1]?(p[0]+'. '+p[1]):'—';}
+function monthFullOf(mk){var p=String(mk||'').split('-');return p[0]&&p[1]?(p[0]+'년 '+Number(p[1])+'월'):String(mk||'—');}
+function monthlyAgg(){
+  var map={},lump={mk:'lump',rev:0,exp:0,n:0,items:[]};
+  (state.ledger||[]).forEach(function(e){
+    var rev=n(e.revenue),exp=n(e.expense);
+    var mk=String(e&&e.date||'').slice(0,7);
+    if(isLumpEntry(e)||!/^\d{4}-\d{2}$/.test(mk)){
+      lump.rev+=rev;lump.exp+=exp;lump.n++;lump.items.push(e);return;
+    }
+    if(!map[mk])map[mk]={mk:mk,rev:0,exp:0,n:0,items:[]};
+    map[mk].rev+=rev;map[mk].exp+=exp;map[mk].n++;map[mk].items.push(e);
+  });
+  var seeds=[curMonth(),String(state.challengeStart||CHALLENGE_START).slice(0,7)];
+  seeds.forEach(function(mk){
+    if(/^\d{4}-\d{2}$/.test(mk)&&!map[mk])map[mk]={mk:mk,rev:0,exp:0,n:0,items:[]};
+  });
+  var months=Object.keys(map).map(function(k){
+    var r=map[k];r.net=r.rev-r.exp;r.items.sort(sortLedger);return r;
+  });
+  months.sort(function(a,b){return a.mk<b.mk?1:(a.mk>b.mk?-1:0);});
+  lump.net=lump.rev-lump.exp;
+  lump.items.sort(sortLedger);
+  return {months:months,lump:lump,cur:curMonth()};
+}
 function sortLedger(a,b){
   var d=String(b.date||'').localeCompare(String(a.date||''));
   if(d)return d;
@@ -2192,7 +2275,7 @@ function invStats(cid){
   return {cid:cid,name:c.name,bg:c.bg,fg:c.fg,initial:initial,recovered:recovered,net:net,
     ledgerRec:led,ledgerN:ledN,threadRec:thRev,memo:r.memo,roi:roi,rate:rate,
     status:status,remaining:Math.max(0,initial-recovered),
-    pin:!!c.pin,prep:c.status==='prep',ended:c.status==='ended',settled:c.status==='settled',
+    pin:!!c.pin,prep:c.status==='prep',ended:isEndedCat(c),settled:c.status==='settled',
     start:start,startSrc:startSrc,days:days,span:span,netPerDay:span?(net/span):0};
 }
 function invTotals(){
@@ -2433,9 +2516,13 @@ function investSorted(list){
 function investSection(){
   var T=invTotals();
   var all=investSorted(state.categories.filter(function(c){return !isFixedCat(c);}).map(function(c){return invStats(c.id);}));
-  var live=all.filter(function(s){return s.initial>0||s.recovered>0||s.pin;});
-  var shown=(invShowAll||!live.length)?all:live;
-  var hidden=all.length-shown.length;
+  /* v49: 완료·종료된 부업은 기본으로 숨기고, 합계(T)에는 그대로 포함한다 */
+  var endedList=all.filter(function(s){return s.ended;});
+  var active=all.filter(function(s){return !s.ended;});
+  var live=active.filter(function(s){return s.initial>0||s.recovered>0||s.pin;});
+  var shown=(invShowAll||!live.length)?active:live;
+  if(invShowEnded&&endedList.length)shown=shown.concat(endedList);
+  var hidden=active.length-shown.length+(invShowEnded?0:endedList.length);
   var mode=state.invSort||'roi';
   var html='<section class="sec">'+
     '<div class="sec-head"><div class="sh-l"><span class="sh-no">01</span>'+
@@ -2451,6 +2538,7 @@ function investSection(){
   if(T.done)chips+='<span class="inv-chip done">회수 완료 '+T.done+'</span>';
   if(T.progress)chips+='<span class="inv-chip rec">회수 중 '+T.progress+'</span>';
   if(T.free)chips+='<span class="inv-chip">무자본 '+T.free+'</span>';
+  if(endedList.length)chips+='<span class="inv-chip">종료 '+endedList.length+'곳 '+(invShowEnded?'보는 중':'숨김')+'</span>';
   if(!chips)chips='<span class="inv-chip">아직 기록한 부업 0곳</span>';
   html+='<div class="inv-count">'+chips+'</div>';
   html+='<div class="inv-sort">'+[['roi','효율순'],['net','순수익순'],['day','하루순'],['start','최근 시작']].map(function(o){
@@ -2458,9 +2546,11 @@ function investSection(){
   }).join('')+'</div>';
   html+='<div class="list">'+shown.map(investRow).join('')+'</div>';
   html+='<div class="q-actions">'+
-    (hidden>0?'<button class="btn-line" data-act="toggle-inv-all">'+(invShowAll?'접기':'전체 부업 '+all.length+'개')+'</button>':'')+
+    (hidden>0?'<button class="btn-line" data-act="toggle-inv-all">'+(invShowAll?'접기':'전체 부업 '+active.length+'개')+'</button>':'')+
+    (endedList.length?'<button class="btn-line'+(invShowEnded?' solid':'')+'" data-act="toggle-ended" aria-pressed="'+(invShowEnded?'true':'false')+'">'+(invShowEnded?'완료된 부업 접기':'완료된 부업 불러오기 ('+endedList.length+'건)')+'</button>':'')+
     '<button class="btn-line solid" data-act="add-invest">＋ 부업 추가</button>'+
-  '</div>';
+  '</div>'+
+  (endedList.length?'<p class="hint-line">완료·종료된 부업은 목록에서 기본으로 숨겨요. '+(invShowEnded?'지금 펼쳐 둔 상태예요. ':'')+'<b>총 투자금·총 회수금·총 순수익 합계에는 그대로 들어 있어요.</b></p>':'');
   html+='</section>';
   return html;
 }
@@ -2500,6 +2590,76 @@ function fixedSection(){
     '<p class="hint-line">월세·이자는 사입이 없는 현금흐름이라 <b>부업 투자금·효율에서는 빼고</b> 따로 보여 줘요. 「수익·지출」에 기록하면 누적 수익·이달 수익에는 그대로 잡힙니다. 카드를 탭하면 금액을 바꿀 수 있어요.</p>'+
   '</section>';
   return html;
+}
+
+/* ---------- v49: 월별 수익 결산 (매달 얼마 벌었나) ---------- */
+function moAmt(v){
+  var x=n(v);
+  if(!x)return '0';
+  return (x>0?'+':'')+compact(x)+'원';
+}
+function moCls(v){return n(v)>0?'up':(n(v)<0?'down':'zero');}
+function moRowHtml(m,opt){
+  opt=opt||{};
+  var open=(moOpen===m.mk);
+  var barW=opt.maxAbs?Math.min(100,Math.max(2,Math.round(Math.abs(n(m.net))/opt.maxAbs*100))):0;
+  var html='<div class="mo">'+
+    '<button class="mo-main" data-act="mo-open" data-id="'+esc(m.mk)+'" aria-expanded="'+(open?'true':'false')+'" aria-label="'+esc(m.label+' 수익 결산 '+(open?'접기':'펼치기'))+'">'+
+      '<span class="mo-top"><b>'+esc(m.label)+'</b>'+
+        (m.tag?'<em'+(m.tagCls?' class="'+m.tagCls+'"':'')+'>'+esc(m.tag)+'</em>':'')+
+        '<span class="mo-net '+moCls(m.net)+'">'+signedWon(m.net)+'</span></span>'+
+      '<span class="mo-cols">'+
+        '<span><i>수익</i><b'+(m.rev?'':' class="zero"')+'>'+moAmt(m.rev)+'</b></span>'+
+        '<span><i>지출</i><b'+(m.exp?' class="down"':' class="zero"')+'>'+(m.exp?('−'+compact(m.exp)+'원'):'0')+'</b></span>'+
+        '<span><i>기록</i><b'+(m.n?'':' class="zero"')+'>'+String(m.n||0)+'건</b></span>'+
+      '</span>'+
+      (opt.maxAbs?'<span class="mo-bar"><i class="'+(n(m.net)<0?'down':'')+'" style="width:'+barW+'%"></i></span>':'')+
+    '</button>';
+  if(open){
+    html+='<div class="mo-body">';
+    if(m.items&&m.items.length){
+      html+='<div class="list">'+m.items.map(ledgerRow).join('')+'</div>';
+    }else{
+      html+='<p class="mo-note">이 달에 기록된 수익·지출이 아직 없어요.</p>';
+    }
+    html+='<button class="btn-line mo-add" data-act="mo-add" data-id="'+esc(m.mk)+'">＋ 이 달 기록 추가</button>';
+    html+='</div>';
+  }
+  return html+'</div>';
+}
+function monthlySection(){
+  var A=monthlyAgg();
+  var cur=null;
+  A.months.forEach(function(m){if(m.mk===A.cur)cur=m;});
+  var maxAbs=0;
+  A.months.forEach(function(m){maxAbs=Math.max(maxAbs,Math.abs(m.net));});
+  var ym=String(A.cur).slice(0,4);
+  var recM=0;A.months.forEach(function(m){if(m.n)recM++;});
+  var html='<section class="sec">'+
+    '<div class="sec-head"><div class="sh-l"><span class="sh-no">MONTHLY</span>'+
+    '<div class="sh-t">월별 수익 결산</div></div>'+
+    '<div class="sh-meta"><b>'+esc(ym)+'</b>년 · 기록 '+recM+'개월</div></div>';
+  html+='<div class="inv-sum">'+
+    '<div><span>이번 달 순수익</span><b class="'+moCls(cur?cur.net:0)+'">'+signedWon(cur?cur.net:0)+'</b></div>'+
+    '<div><span>이번 달 수익</span><b class="'+((cur&&cur.rev>0)?'up':'zero')+'">'+(cur?moAmt(cur.rev):'0')+'</b></div>'+
+    '<div><span>이번 달 지출</span><b class="'+((cur&&cur.exp>0)?'down':'zero')+'">'+(cur&&cur.exp?('−'+compact(cur.exp)):'0')+'</b></div>'+
+    '<div><span>이번 달 기록</span><b class="'+((cur&&cur.n>0)?'':'zero')+'">'+(cur?cur.n:0)+'건</b></div>'+
+  '</div>';
+  html+='<div class="list" style="background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden">'+
+    A.months.map(function(m){
+      return moRowHtml({mk:m.mk,label:monthFullOf(m.mk),net:m.net,rev:m.rev,exp:m.exp,n:m.n,items:m.items,
+        tag:(m.mk===A.cur?'이번 달':''),tagCls:(m.mk===A.cur?'on':'')}, {maxAbs:maxAbs});
+    }).join('')+'</div>';
+  if(A.lump.n){
+    html+='<div style="margin-top:9px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper-2);overflow:hidden">'+
+      moRowHtml({mk:'lump',label:'기간 미지정',tag:'기존 누적',tagCls:'lump',
+        net:A.lump.net,rev:A.lump.rev,exp:A.lump.exp,n:A.lump.n,items:A.lump.items},{maxAbs:maxAbs})+'</div>';
+  }
+  html+='<div class="q-actions"><button class="btn-line solid" data-act="mo-add" data-id="'+esc(A.cur)+'">＋ 이번 달 기록 추가</button></div>';
+  html+='<p class="hint-line">월별 결산은 「수익·지출」에 적힌 <b>날짜의 달</b>을 기준으로 모아요. '+
+    (A.lump.n?'<b>기간 미지정</b>은 시작일·발생월이 특정되지 않은 기존 누적 기록이에요 — 항목을 누르면 실제 발생 월로 날짜를 바꿀 수 있고, 그러면 그 달 결산으로 옮겨져요. ':'')+
+    '이번 달 기록은 「＋ 이 달 기록 추가」로 바로 남길 수 있어요.</p>';
+  return html+'</section>';
 }
 
 /* ---------- v43: 예약(결혼식 사회자) — 날짜가 잡힌 예정 수익 ---------- */
@@ -2671,6 +2831,9 @@ function viewHome(){
 
   /* ---------- 01-B 고정수익 (월세·이자) ---------- */
   html+=fixedSection();
+
+  /* ---------- 01-C 월별 수익 결산 (v49) ---------- */
+  html+=monthlySection();
 
   /* ---------- 02 오늘의 퀘스트 ---------- */
   html+='<section class="sec">'+
@@ -3305,6 +3468,7 @@ function openRecordSheet(id,preset){
   var p=preset||{};
   sheetCtx={type:'record',id:id||null,cat:e?e.cat:(p.cat||(state.categories[0]||{}).id),color:0};
   var body=''+
+    (e&&e.lump?'<p class="hint-line" style="padding:0 0 8px">기간 미지정(기존 누적) 기록이에요. 실제 발생 월로 <b>날짜</b>를 바꾸면 그 달 결산으로 옮겨져요.</p>':'')+
     '<div class="form-card"><div class="field"><label for="f-date">날짜</label>'+
       '<input type="date" id="f-date" value="'+esc(e?e.date:(p.date||todayISO()))+'"></div></div>'+
     '<div class="flabel-block">부업</div>'+
@@ -3350,12 +3514,14 @@ function saveRecord(){
   if(sheetCtx.id){
     state.ledger.forEach(function(x){
       if(x.id===sheetCtx.id){
+        var oldMk=String(x.date||'').slice(0,7);
+        if(x.lump&&oldMk!==String(date||'').slice(0,7))x.lump=0; /* v49: 실제 발생 월로 옮기면 기간 미지정 해제 */
         x.date=date;x.cat=sheetCtx.cat;x.desc=desc;x.revenue=rev;x.expense=exp;x.memo=memo;
         x.updatedAt=new Date().toISOString();
       }
     });
   }else{
-    state.ledger.push({id:'l'+Date.now(),date:date,cat:sheetCtx.cat,desc:desc,revenue:rev,expense:exp,memo:memo,createdAt:new Date().toISOString()});
+    state.ledger.push({id:'l'+Date.now(),date:date,cat:sheetCtx.cat,desc:desc,revenue:rev,expense:exp,memo:memo,lump:0,createdAt:new Date().toISOString()});
     anim.amount=-1; /* 새 기록은 0부터 올라가듯 보여 줌 */
   }
   if(uiTab==='ledger'&&filter.ledScope!=='list'&&invDateStr(date)){calSel=invDateStr(date);calMonth=String(date).slice(0,7);}
@@ -3899,6 +4065,8 @@ function openInvestSheet(id){
       body+='<p class="hint-line" style="padding-top:0;margin-bottom:10px">아직 수익 기록이 없어요.</p>';
     }
     body+='<button class="btn-line solid" style="width:100%" data-act="invest-add-record">＋ 이 부업 수익 기록 추가</button>';
+    body+='<button class="btn-line" style="width:100%;margin-top:6px" data-act="toggle-cat-ended" data-id="'+esc(s.cid)+'">'+
+      (s.ended?'종료 해제 (진행 중으로)':'이 부업 완료·종료 처리')+'</button>';
     body+='<button class="btn-danger" data-act="ask-del-invest" data-id="'+esc(s.cid)+'">이 부업 삭제</button>';
   }
   openSheet({
@@ -4608,6 +4776,28 @@ document.addEventListener('click',function(ev){
       if(saveFixed(true))openRecordSheet(null,{cat:fxCid});
       break;
     case 'toggle-inv-all':invShowAll=!invShowAll;render(true);break;
+    case 'toggle-ended':invShowEnded=!invShowEnded;render(true);break;
+    case 'toggle-cat-ended':
+      var ecid=id;
+      state.categories.forEach(function(c){
+        if(c&&c.id===ecid){
+          if(isEndedCat(c))delete c.status;
+          else c.status='ended';
+        }
+      });
+      save();closeSheet();render();
+      toast('부업 상태를 바꿨어요');
+      break;
+    case 'mo-open':
+      var mk=el.getAttribute('data-id')||'';
+      moOpen=(moOpen===mk?'':mk);
+      render(true);
+      break;
+    case 'mo-add':
+      var amk=el.getAttribute('data-id')||'';
+      var adate=(amk===curMonth()?todayISO():(amk+'-01'));
+      openRecordSheet(null,{date:adate});
+      break;
     case 'sort-inv':
       state.invSort=el.getAttribute('data-sort')||'roi';
       save();render(true);
@@ -4832,6 +5022,11 @@ window.__bupsaeng={
   dayDiff:dayDiff,daysText:daysText,autoStartOf:autoStartOf,
   setInvSort:function(m){state.invSort=m;save();},
   setInvestAll:function(v){invShowAll=!!v;},
+  setShowEnded:function(v){invShowEnded=!!v;render(true);},
+  get showEnded(){return invShowEnded;},
+  setMoOpen:function(mk){moOpen=mk||'';render(true);},
+  get moOpen(){return moOpen;},
+  monthlyAgg:monthlyAgg,monthlySection:monthlySection,isLumpEntry:isLumpEntry,isEndedCat:isEndedCat,
   summary:buildSummary,
   version:VERSION,
   toggleQuest:toggleQuest,saveRecord:saveRecord,questDone:questDone,

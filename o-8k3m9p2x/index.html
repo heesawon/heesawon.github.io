@@ -83,6 +83,29 @@
   .hero-img img{width:100%; height:100%; object-fit:cover; object-position:50% 46%; display:block;}
   .hero-img::after{content:""; position:absolute; inset:auto 0 0 0; height:46%;
     background:linear-gradient(180deg, rgba(255,252,246,0) 0%, rgba(255,252,246,.55) 55%, var(--card) 100%);}
+  /* ---------- v49: 햄스터 뒤 벽면 플랜카드 ---------- */
+  .placard{position:absolute; left:0; right:0; top:2.4%; z-index:3; display:flex; justify-content:center; pointer-events:none; padding:0 4%;}
+  .pl-card{
+    position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.32em;
+    max-width:100%; padding:.5em .95em .54em; border-radius:7px;
+    background:linear-gradient(180deg,#FFFDF6 0%,#FBE9C9 100%);
+    border:1px solid #E0C395;
+    box-shadow:0 7px 16px rgba(120,95,60,.20), inset 0 0 0 2px rgba(255,255,255,.6);
+    color:#7A4A1F; font-weight:900; letter-spacing:-.035em; line-height:1.15;
+    font-size:clamp(11.5px,4.05vw,17px); white-space:nowrap;
+    transform:rotate(-1.6deg);
+    text-shadow:0 1px 0 rgba(255,255,255,.7);
+  }
+  .pl-card::before,.pl-card::after{
+    content:""; position:absolute; top:-4px; width:7px; height:7px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #E8C88E, #B98B4E);
+    box-shadow:0 1px 2px rgba(120,95,60,.35);
+  }
+  .pl-card::before{left:11px}
+  .pl-card::after{right:11px}
+  .pl-card .pl-ico{font-size:.92em; line-height:1; filter:saturate(.95)}
+  .pl-card .pl-hl{color:#C2410C}
+
   .bubble{
     position:relative; margin:-14px 14px 0; z-index:3;
     background:#fff; border:1px solid var(--line); border-radius:16px 16px 16px 6px;
@@ -241,6 +264,61 @@
 
   .restorebar{margin-top:8px; display:none; justify-content:center;}
   .restorebar.on{display:flex;}
+  /* v49: 완료된 부업 불러오기 토글 */
+  .donebar{margin-top:9px; display:flex; justify-content:center;}
+  .donetoggle{
+    font-family:inherit; font-size:10.5px; font-weight:800; letter-spacing:-.2px;
+    color:var(--ink2); background:var(--card); border:1px dashed var(--line2); border-radius:999px;
+    padding:7px 13px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  }
+  .donetoggle:active{background:var(--card2);}
+  .donetoggle b{color:var(--sky-d); font-variant-numeric:tabular-nums;}
+  .donetoggle.on{background:#EDF2EE; border-style:solid; border-color:#DCE6DF; color:#5C6B63;}
+  .donetoggle.on b{color:#4C7A63;}
+
+  /* v49: 월별 수익 결산 */
+  .mobox{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    box-shadow:var(--shadow-s); overflow:hidden;}
+  .mosum{display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    background:linear-gradient(140deg,#FFFDF8 0%,#FBF1DF 100%); border-bottom:1px solid var(--line);}
+  .mosum>div{padding:10px 12px; min-width:0;}
+  .mosum>div+div{border-left:1px solid var(--line);}
+  .mosum span{display:block; font-size:9px; font-weight:800; letter-spacing:-.1px; color:var(--ink3); white-space:nowrap;}
+  .mosum b{display:block; margin-top:3px; font-size:14.5px; font-weight:800; letter-spacing:-.45px;
+    white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .mosum b.up{color:var(--run);} .mosum b.down{color:#B4433F;} .mosum b.zero{color:var(--ink3);}
+  .morow{display:block; width:100%; text-align:left; font-family:inherit; color:var(--ink);
+    background:transparent; border:0; border-top:1px solid var(--line); padding:11px 13px; cursor:pointer;}
+  .morow:first-child{border-top:0;}
+  .morow:active{background:var(--card2);}
+  .morow.lump{background:#FFFBF2;}
+  .mo-h{display:flex; align-items:center; gap:6px; min-width:0;}
+  .mo-h>b{font-size:12.5px; font-weight:800; letter-spacing:-.3px; white-space:nowrap;}
+  .mo-h>em{flex:0 0 auto; font-style:normal; font-size:8.5px; font-weight:800; letter-spacing:-.1px;
+    padding:2px 6px; border-radius:999px; background:var(--sky-s); color:var(--sky-d); border:1px solid var(--sky-line); line-height:1.3;}
+  .mo-h>em.lump{background:#FBF0DC; color:#8A6420; border-color:#EDD9B4;}
+  .mo-tot{margin-left:auto; flex:0 0 auto; font-size:13.5px; font-weight:800; letter-spacing:-.45px;
+    white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .mo-tot.up{color:var(--run);} .mo-tot.down{color:#B4433F;} .mo-tot.zero{color:var(--ink3);}
+  .mo-c{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:8px;
+    padding-top:7px; border-top:1px dashed #F0E5D4;}
+  .mo-c>span{min-width:0; padding:0 8px; border-left:1px solid var(--line);}
+  .mo-c>span:first-child{padding-left:0; border-left:0;}
+  .mo-c i{display:block; font-style:normal; font-size:8px; font-weight:800; letter-spacing:.02em;
+    color:var(--ink3); line-height:1.2; white-space:nowrap;}
+  .mo-c b{display:block; margin-top:2px; font-size:12px; font-weight:800; letter-spacing:-.3px;
+    white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .mo-c b.up{color:var(--run);} .mo-c b.down{color:#B4433F;} .mo-c b.zero{color:var(--ink3);}
+  .mo-detail{margin-top:8px; padding-top:7px; border-top:1px dashed #F0E5D4;}
+  .mo-detail .dp{display:block; margin:4px 0 0; font-size:10.5px; line-height:1.55; color:#6E5F4B; letter-spacing:-.2px;}
+  .mo-detail .dp+.dp{margin-top:3px;}
+  .mo-detail .dline{display:flex; align-items:baseline; gap:6px; font-size:10.5px; color:#6E5F4B; letter-spacing:-.2px;}
+  .mo-detail .dline+.dline{margin-top:3px;}
+  .mo-detail .dline b{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .mofoot{margin:0; padding:9px 13px 10px; border-top:1px solid var(--line); background:var(--card2);
+    font-size:10px; line-height:1.55; color:var(--ink3); letter-spacing:-.15px;}
+  .mofoot b{color:var(--ink2); font-weight:800;}
+  .mofoot .warn{color:#A9762F; font-weight:800;}
   .rbtn{font-family:inherit; font-size:10.5px; font-weight:800; letter-spacing:-.2px;
     color:var(--ink2); background:var(--card); border:1px dashed var(--line2); border-radius:999px;
     padding:6px 12px; cursor:pointer;}
@@ -513,6 +591,9 @@
   <div class="hero fade">
     <div class="hero-img">
       <img src="huchu-office.jpg?v=2" alt="햄스터 후추의 아이소메트릭 비서실" width="1100" height="880" fetchpriority="high">
+      <div class="placard" role="img" aria-label="27년 부업으로 1억 달성하기 현수막">
+        <span class="pl-card"><span class="pl-ico" aria-hidden="true">🎯</span>27년 부업으로 <span class="pl-hl">1억</span> 달성하기</span>
+      </div>
     </div>
     <div class="bubble">
       <b id="bubbleTitle">안녕하세요, 사장님! 🐾</b>
@@ -568,6 +649,20 @@
     </div>
   </section>
 
+  <!-- 월별 수익 결산 -->
+  <section class="fade">
+    <div class="sec-head">
+      <h2>📊 월별 수익 결산</h2>
+      <span>매달 얼마 벌었나</span>
+      <span class="right" id="moHeadRight"></span>
+    </div>
+    <div class="mobox">
+      <div class="mosum" id="moSum"></div>
+      <div id="moList"></div>
+      <p class="mofoot" id="moFoot"></p>
+    </div>
+  </section>
+
   <!-- 부업 & 프로젝트 보드 -->
   <section class="fade">
     <div class="sec-head">
@@ -577,6 +672,9 @@
     </div>
     <div class="boardbar" id="boardFilters"></div>
     <div class="board" id="board"></div>
+    <div class="donebar" id="doneBar">
+      <button class="donetoggle" id="doneToggle" type="button" aria-pressed="false">완료된 부업 불러오기 <b id="doneCount">0</b>건</button>
+    </div>
     <div class="restorebar" id="restoreBar">
       <button class="rbtn" id="restoreBtn" type="button">↺ 삭제한 항목 복구 <b id="restoreCount">0</b></button>
     </div>
@@ -592,6 +690,7 @@
               <option value="prep">준비중</option>
               <option value="running">가동중</option>
               <option value="wait">대기</option>
+              <option value="done">완료(종료)</option>
             </select>
           </div>
           <div>
@@ -725,7 +824,22 @@
     { "id": "1203-2", "text": "퇴근 쓰레드 2번 숨겨진 댓글 확인 및 답글 승인", "tag": "퇴근 후" },
     { "id": "1203-3", "text": "캐스틱 대표 사진(2:3)·진행 영상 준비", "tag": "12/4 마감" },
     { "id": "1203-4", "text": "부업 웹앱 '피클에게 보낼 기록 복사' 전달", "tag": "오늘" }
-  ]
+  ],
+  "monthly_note": "06:15 브리핑 때 monthly의 stock(주식 실현손익)을 그 달 값으로 갱신하세요. 부업 칸은 부업 웹앱 기록에서 자동으로 읽어오고, 월별 기록이 없는 달은 hustle을 쓰지 않습니다.",
+  "monthly": [
+    { "month": "2026-11", "hustle": 0, "stock": 0, "fixed": 0, "note": "챌린지 시작 11/19 · 기존 누적은 11/30에 한꺼번에 정리해서 월 귀속 없음" },
+    { "month": "2026-12", "hustle": 0, "stock": 3013.76, "fixed": 0, "stock_note": "국장 +2,750원 · 미장 +263.76원 (12/1~12/2 실현손익)" }
+  ],
+  "monthly_lump": {
+    "hustle_rev": 11800000,
+    "hustle_exp": 4600000,
+    "n": 7,
+    "breakdown": [
+      { "name": "명품 리셀", "net": 4970000 },
+      { "name": "당근 위탁 판매", "net": 1370000 },
+      { "name": "결혼식 사회자", "net": 860000 }
+    ]
+  }
 }
 </script>
 <!-- ▲▲▲ 아침 브리핑 자동 업데이트 영역 끝 ▲▲▲ -->
@@ -839,8 +953,14 @@ window.SIDE_HUSTLES = [
     { key: "running", label: "가동중" },
     { key: "prep", label: "준비중" },
     { key: "wait", label: "대기" },
-    { key: "done", label: "종료" }
+    { key: "done", label: "완료", done: true }
   ];
+  /* v49: 완료(종료)된 부업은 기본으로 숨기고 「완료된 부업 불러오기」로 펼친다 */
+  var DONE_WORDS = ["done","ended","end","complete","completed","closed","finish","finished","archive","archived"];
+  function isDoneStatus(s){
+    var k = String(s == null ? "" : s).toLowerCase();
+    return DONE_WORDS.indexOf(k) !== -1;
+  }
 
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -915,6 +1035,8 @@ window.SIDE_HUSTLES = [
   if (!goals || typeof goals !== "object" || Array.isArray(goals)) goals = {};
 
   var currentFilter = "all";
+  var SHOW_DONE_KEY = "huchu-office-show-done-v1";
+  var showDone = readJSON(SHOW_DONE_KEY, false) === true;
 
   function deletedCount(){ return trash.ids.length + trash.custom.length; }
   function goalOf(id){ var g = goals[id]; return (typeof g === "string") ? g : ""; }
@@ -934,8 +1056,13 @@ window.SIDE_HUSTLES = [
       }));
   }
   function countOf(list, key){
-    if (key === "all") return list.length;
+    if (key === "all") return list.filter(function(x){ return !isDoneStatus(x.status); }).length;
+    if (key === "done") return list.filter(function(x){ return isDoneStatus(x.status); }).length;
     return list.filter(function(x){ return x.status === key; }).length;
+  }
+  function doneCountOf(list){ return list.filter(function(x){ return isDoneStatus(x.status); }).length; }
+  function visibleList(list){
+    return showDone ? list : list.filter(function(x){ return !isDoneStatus(x.status); });
   }
 
   var filtersBox = document.getElementById("boardFilters");
@@ -943,13 +1070,16 @@ window.SIDE_HUSTLES = [
 
   function renderFilters(list){
     filtersBox.innerHTML = "";
+    var doneN = doneCountOf(list);
     FILTERS.forEach(function(f){
+      if (f.done && !showDone) return;
       var b = el("button", "fchip" + (currentFilter === f.key ? " on" : ""),
         esc(f.label) + "<b>" + countOf(list, f.key) + "</b>");
       b.type = "button";
       b.addEventListener("click", function(){ currentFilter = f.key; render(); });
       filtersBox.appendChild(b);
     });
+    if (doneN && !showDone && currentFilter === "done") currentFilter = "all";
   }
 
   /* ---------- 1차 목표 ---------- */
@@ -1008,10 +1138,14 @@ window.SIDE_HUSTLES = [
 
   function renderBoard(list){
     board.innerHTML = "";
-    var shown = currentFilter === "all" ? list : list.filter(function(x){ return x.status === currentFilter; });
+    var pool = visibleList(list);
+    var shown = currentFilter === "all" ? pool : pool.filter(function(x){ return x.status === currentFilter; });
     if (!shown.length){
       board.appendChild(el("div","board-empty",
-        list.length ? "이 상태에 있는 부업이 아직 없어요." : "보드가 비었어요. 아래에서 새 부업을 추가하거나, 삭제한 항목을 복구할 수 있어요."));
+        list.length ? (doneCountOf(list) && !showDone
+          ? "진행 중인 부업이 없어요. 아래 「완료된 부업 불러오기」로 완료된 부업을 볼 수 있어요."
+          : "이 상태에 있는 부업이 아직 없어요.")
+        : "보드가 비었어요. 아래에서 새 부업을 추가하거나, 삭제한 항목을 복구할 수 있어요."));
       return;
     }
     shown.forEach(function(it){
@@ -1076,14 +1210,32 @@ window.SIDE_HUSTLES = [
 
   function render(){
     var list = allItems();
+    var doneN = doneCountOf(list);
+    if (!doneN && currentFilter === "done") currentFilter = "all";
     renderFilters(list);
     renderBoard(list);
     document.getElementById("boardTotal").textContent = list.length + "개";
-    document.getElementById("boardRunning").textContent = "가동중 " + countOf(list, "running") + "개";
+    document.getElementById("boardRunning").textContent = "가동중 " + countOf(list, "running") + "개" + (doneN ? " · 완료 " + doneN : "");
     var n = deletedCount();
     document.getElementById("restoreBar").className = "restorebar" + (n ? " on" : "");
     document.getElementById("restoreCount").textContent = n;
+    var dBar = document.getElementById("doneBar");
+    var dBtn = document.getElementById("doneToggle");
+    if (dBar && dBtn){
+      dBar.style.display = doneN ? "flex" : "none";
+      document.getElementById("doneCount").textContent = doneN;
+      dBtn.className = "donetoggle" + (showDone ? " on" : "");
+      dBtn.setAttribute("aria-pressed", showDone ? "true" : "false");
+      dBtn.innerHTML = (showDone ? "완료된 부업 접기" : "완료된 부업 불러오기") + " <b id='doneCount'>" + doneN + "</b>건";
+    }
   }
+
+  document.getElementById("doneToggle").addEventListener("click", function(){
+    showDone = !showDone;
+    if (!showDone && currentFilter === "done") currentFilter = "all";
+    writeJSON(SHOW_DONE_KEY, showDone);
+    render();
+  });
 
   document.getElementById("restoreBtn").addEventListener("click", function(){
     if (!deletedCount()) return;
@@ -1537,6 +1689,189 @@ window.SIDE_HUSTLES = [
     fiMonth = thisMonth(); fiEditing = null; renderFI();
   });
   renderFI();
+
+  /* ================= v49: 월별 수익 결산 ================= */
+  var MO_OPEN_KEY = "huchu-office-monthly-open-v1";
+  var moOpen = readJSON(MO_OPEN_KEY, "");
+  if (typeof moOpen !== "string") moOpen = "";
+
+  function moCompact(v){
+    var x = Math.round(Number(v) || 0), a = Math.abs(x);
+    if (!a) return "0";
+    function comma(v){
+      var p = String(v).split(".");
+      p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return p.join(".");
+    }
+    if (a >= 100000000){
+      var eok = a / 100000000;
+      return (x < 0 ? "-" : "") + comma((Math.round(eok * 10) / 10).toString().replace(/\.0$/, "")) + "억";
+    }
+    if (a >= 10000){
+      var man = a / 10000;
+      var r = man >= 100 ? Math.round(man) : Math.round(man * 10) / 10;
+      return (x < 0 ? "-" : "") + comma(String(r).replace(/\.0$/, "")) + "만";
+    }
+    return (x < 0 ? "-" : "") + comma(a);
+  }
+  function moNum(v){
+    var a = String(Math.abs(Math.round(Number(v) || 0)));
+    return a.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function moWon(v){
+    var x = Math.round(Number(v) || 0);
+    if (!x) return "0원";
+    var a = Math.abs(x);
+    var body = a >= 1000000 ? moCompact(a) : moNum(a);
+    return (x > 0 ? "+" : "-") + body + "원";
+  }
+  function moCls(v){ return Number(v) > 0 ? "up" : (Number(v) < 0 ? "down" : "zero"); }
+
+  /* 부업 웹앱(p-21n08m9avk9a)이 같은 주소에서 쓰는 기록을 그대로 읽어온다 (읽기 전용) */
+  function readHustleState(){
+    try {
+      var raw = localStorage.getItem("bupsaeng1000.v1");
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.ledger) || !Array.isArray(s.categories)) return null;
+      return s;
+    } catch(e){ return null; }
+  }
+  function hustleMonthly(){
+    var st = readHustleState();
+    if (!st) return null;
+    var names = {};
+    st.categories.forEach(function(c){ if (c && c.id) names[c.id] = String(c.name || ""); });
+    var months = {}, lump = { rev:0, exp:0, n:0, by:[] }, byMap = {};
+    st.ledger.forEach(function(e){
+      if (!e) return;
+      var rev = Number(e.revenue) || 0, exp = Number(e.expense) || 0;
+      if (!rev && !exp) return;
+      var cname = names[e.cat] || "기타";
+      if (/월세|이자|원리금/.test(cname)) return;   /* 고정수입 칸에서 따로 센다 */
+      var flag = (e.lump === 1 || e.lump === 0) ? !!e.lump
+        : /누적|일괄|총수입|정산/.test(String(e.desc || "") + " " + String(e.memo || ""));
+      var mk = String(e.date || "").slice(0, 7);
+      if (flag || !/^\d{4}-\d{2}$/.test(mk)){
+        lump.rev += rev; lump.exp += exp; lump.n++;
+        byMap[cname] = (byMap[cname] || 0) + rev - exp;
+        return;
+      }
+      var r = months[mk] || (months[mk] = { rev:0, exp:0, n:0 });
+      r.rev += rev; r.exp += exp; r.n++;
+    });
+    Object.keys(byMap).forEach(function(k){ if (byMap[k]) lump.by.push({ name:k, net:byMap[k] }); });
+    lump.by.sort(function(a, b){ return b.net - a.net; });
+    return { months: months, lump: lump };
+  }
+  function monthlyRows(){
+    var live = hustleMonthly();
+    var seed = {};
+    (DATA.monthly || []).forEach(function(m){
+      if (m && /^\d{4}-\d{2}$/.test(String(m.month || ""))) seed[String(m.month)] = m;
+    });
+    var keys = {};
+    function add(mk){ if (/^\d{4}-\d{2}$/.test(String(mk))) keys[mk] = 1; }
+    add(thisMonth()); add(monthShift(thisMonth(), -1));
+    if (live) Object.keys(live.months).forEach(add);
+    Object.keys(seed).forEach(add);
+    Object.keys(fiStore || {}).forEach(function(mk){ if (fiTotals(mk).done) add(mk); });
+    var rows = Object.keys(keys).sort().reverse().map(function(mk){
+      var h = (live && live.months[mk]) ? live.months[mk] : null;
+      var sd = seed[mk] || {};
+      var hustle = h ? (h.rev - h.exp) : (Number(sd.hustle) || 0);
+      var stock = Number(sd.stock) || 0;
+      var fixed = fiTotals(mk).sum;
+      return { mk: mk, hustle: hustle, hustleN: h ? h.n : 0, stock: stock, fixed: fixed,
+        note: String(sd.note || ""), stockNote: String(sd.stock_note || ""), total: hustle + stock + fixed };
+    });
+    var lump = null;
+    if (live) lump = live.lump;
+    else if (DATA.monthly_lump) lump = {
+      rev: Number(DATA.monthly_lump.hustle_rev) || 0,
+      exp: Number(DATA.monthly_lump.hustle_exp) || 0,
+      n: Number(DATA.monthly_lump.n) || 0,
+      by: (DATA.monthly_lump.breakdown || []).map(function(x){ return { name: String(x.name || ""), net: Number(x.net) || 0 }; })
+    };
+    if (lump) lump.net = lump.rev - lump.exp;
+    return { rows: rows, lump: lump, live: !!live };
+  }
+  function moRowEl(r, opt){
+    opt = opt || {};
+    var open = moOpen === r.mk;
+    var b = el("button", "morow" + (opt.lump ? " lump" : ""));
+    b.type = "button";
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    var tag = opt.lump ? "<em class='lump'>기존 누적</em>" : (r.mk === thisMonth() ? "<em>이번 달</em>" : "");
+    var label = opt.lump ? r.label : monthText(r.mk);
+    var html = "<span class='mo-h'><b>" + esc(label) + "</b>" + tag +
+      "<span class='mo-tot " + moCls(r.total) + "'>" + moWon(r.total) + "</span></span>";
+    if (opt.lump){
+      html += "<span class='mo-c'>" +
+        "<span><i>수익</i><b class='" + moCls(r.rev) + "'>" + moWon(r.rev) + "</b></span>" +
+        "<span><i>지출</i><b class='" + (r.exp ? "down" : "zero") + "'>" + (r.exp ? ("-" + moCompact(r.exp) + "원") : "0원") + "</b></span>" +
+        "<span><i>기록</i><b class='" + (r.n ? "" : "zero") + "'>" + (r.n || 0) + "건</b></span>" +
+        "</span>";
+    } else {
+      html += "<span class='mo-c'>" +
+        "<span><i>부업</i><b class='" + moCls(r.hustle) + "'>" + moWon(r.hustle) + "</b></span>" +
+        "<span><i>주식</i><b class='" + moCls(r.stock) + "'>" + moWon(r.stock) + "</b></span>" +
+        "<span><i>고정수입</i><b class='" + moCls(r.fixed) + "'>" + moWon(r.fixed) + "</b></span>" +
+        "</span>";
+    }
+    if (open){
+      html += "<span class='mo-detail'>";
+      if (opt.lump){
+        if (r.by && r.by.length){
+          r.by.forEach(function(x){
+            html += "<span class='dline'>" + esc(x.name) + "<b>" + moWon(x.net) + "</b></span>";
+          });
+        }
+        html += "<span class='dp'>부업 웹앱에서 항목을 눌러 실제 발생 월로 날짜를 바꾸면 그 달로 옮겨져요.</span>";
+      } else {
+        html += "<span class='dline'>부업 기록<b>" + (r.hustleN ? r.hustleN + "건" : "없음") + "</b></span>";
+        html += "<span class='dline'>주식<b>" + (r.stock ? moWon(r.stock) : "0원") + "</b></span>";
+        html += "<span class='dline'>고정수입 입금 확인<b>" + (r.fixed ? moWon(r.fixed) : "없음") + "</b></span>";
+        if (r.stockNote) html += "<span class='dp'>" + esc(r.stockNote) + "</span>";
+        if (r.note) html += "<span class='dp'>" + esc(r.note) + "</span>";
+        if (r.mk === thisMonth()) html += "<span class='dp'>이번 달은 아직 진행 중이에요. 기록이 늘면 바로 반영돼요.</span>";
+      }
+      html += "</span>";
+    }
+    b.innerHTML = html;
+    b.addEventListener("click", function(){
+      moOpen = (moOpen === r.mk) ? "" : r.mk;
+      writeJSON(MO_OPEN_KEY, moOpen);
+      renderMO();
+    });
+    return b;
+  }
+  function renderMO(){
+    var R = monthlyRows();
+    var cur = thisMonth(), prev = monthShift(cur, -1);
+    var curRow = null, prevRow = null;
+    R.rows.forEach(function(r){ if (r.mk === cur) curRow = r; if (r.mk === prev) prevRow = r; });
+    document.getElementById("moSum").innerHTML =
+      "<div><span>이번 달 합계</span><b class='" + moCls(curRow ? curRow.total : 0) + "'>" + moWon(curRow ? curRow.total : 0) + "</b></div>" +
+      "<div><span>지난 달 합계</span><b class='" + moCls(prevRow ? prevRow.total : 0) + "'>" + moWon(prevRow ? prevRow.total : 0) + "</b></div>" +
+      "<div><span>기간 미지정</span><b class='" + moCls(R.lump ? R.lump.net : 0) + "'>" + moWon(R.lump ? R.lump.net : 0) + "</b></div>";
+    var box = document.getElementById("moList");
+    box.innerHTML = "";
+    R.rows.forEach(function(r){ box.appendChild(moRowEl(r)); });
+    if (R.lump && (R.lump.n || R.lump.rev || R.lump.exp)){
+      box.appendChild(moRowEl({ mk:"lump", label:"기간 미지정", total:R.lump.net,
+        rev:R.lump.rev, exp:R.lump.exp, n:R.lump.n, by:R.lump.by }, { lump:true }));
+    }
+    var expect = 0;
+    FI_ITEMS.forEach(function(it){ var a = amountOf(it); if (a != null) expect += a; });
+    document.getElementById("moFoot").innerHTML =
+      "<b>부업</b> = 부업 웹앱 월별 기록 · <b>주식</b> = 매매일지 실현손익 · <b>고정수입</b> = 수금 체크로 입금 확인한 금액<br>" +
+      "예정 수입 <b>" + moNum(expect) + "원</b> (월세 950,000 + 원리금 599,418) — 입금 확인 전이라 합계에는 안 들어가요." +
+      (R.live ? "<br>부업 기록은 이 기기의 부업 웹앱에서 바로 읽어와요."
+        : "<br><span class='warn'>부업 웹앱을 이 브라우저에서 한 번 열면 부업 기록이 자동으로 반영돼요.</span>");
+    document.getElementById("moHeadRight").textContent = "이번 달 " + moWon(curRow ? curRow.total : 0);
+  }
+  renderMO();
 
   /* ---------- 데이터 영역 ---------- */
   var jsonText = JSON.stringify(DATA, null, 2);
