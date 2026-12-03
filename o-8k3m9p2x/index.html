@@ -83,32 +83,6 @@
   .hero-img img{width:100%; height:100%; object-fit:cover; object-position:50% 46%; display:block;}
   .hero-img::after{content:""; position:absolute; inset:auto 0 0 0; height:46%;
     background:linear-gradient(180deg, rgba(255,252,246,0) 0%, rgba(255,252,246,.55) 55%, var(--card) 100%);}
-  /* ---------- v49: 햄스터 뒤 벽면 플랜카드 ---------- */
-  .placard{position:absolute; left:0; right:0; top:4.6%; z-index:3; display:flex; justify-content:center; pointer-events:none; padding:0 5%;}
-  .pl-str{position:absolute; top:-4.8%; width:2px; height:5%; border-radius:2px;
-    background:linear-gradient(180deg,rgba(190,150,90,.45),#B98B4E);}
-  .pl-str.l{left:27%}
-  .pl-str.r{right:27%}
-  .pl-card{
-    position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.32em;
-    max-width:100%; padding:.5em .95em .54em; border-radius:7px;
-    background:linear-gradient(180deg,#FFFDF7 0%,#F8E4C4 100%);
-    border:1px solid #DCBE8C;
-    box-shadow:0 7px 16px rgba(120,95,60,.20), inset 0 0 0 2px rgba(255,255,255,.6);
-    color:#7A4A1F; font-weight:900; letter-spacing:-.035em; line-height:1.15;
-    font-size:clamp(11.5px,4.05vw,17px); white-space:nowrap;
-    transform:rotate(-1.6deg);
-    text-shadow:0 1px 0 rgba(255,255,255,.7);
-  }
-  .pl-card::before,.pl-card::after{
-    content:""; position:absolute; top:-4px; width:7px; height:7px; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #E8C88E, #B98B4E);
-    box-shadow:0 1px 2px rgba(120,95,60,.35);
-  }
-  .pl-card::before{left:11px}
-  .pl-card::after{right:11px}
-  .pl-card .pl-ico{font-size:.92em; line-height:1; filter:saturate(.95)}
-  .pl-card .pl-hl{color:#C2410C}
 
   .bubble{
     position:relative; margin:-14px 14px 0; z-index:3;
@@ -594,11 +568,7 @@
   <!-- 히어로 -->
   <div class="hero fade">
     <div class="hero-img">
-      <img src="huchu-office.jpg?v=2" alt="햄스터 후추의 아이소메트릭 비서실" width="1100" height="880" fetchpriority="high">
-      <div class="placard" role="img" aria-label="27년 부업으로 1억 달성하기 현수막">
-        <span class="pl-str l" aria-hidden="true"></span><span class="pl-str r" aria-hidden="true"></span>
-        <span class="pl-card"><span class="pl-ico" aria-hidden="true">🎯</span>27년 부업으로 <span class="pl-hl">1억</span> 달성하기</span>
-      </div>
+      <img src="huchu-office-banner.jpg?v=1" alt="햄스터 후추의 아이소메트릭 비서실, 벽에 27년 부업으로 1억 달성하기 현수막이 걸려 있다" width="1254" height="1003" fetchpriority="high">
     </div>
     <div class="bubble">
       <b id="bubbleTitle">안녕하세요, 사장님! 🐾</b>
