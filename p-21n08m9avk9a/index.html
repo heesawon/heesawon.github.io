@@ -2322,7 +2322,7 @@ function bookingTotal(list){var t=0;(list||[]).forEach(function(b){t+=n(b.fee);}
 function bookingDDay(iso){
   var d=dayDiff(iso);
   if(d===null)return '';
-  return d>=0?('D-'+d):('D+'+Math.abs(d));
+  return d<=0?('D-'+Math.abs(d)):('D+'+d);
 }
 function bookingSection(){
   var list=bookingList('c1');
@@ -2340,7 +2340,7 @@ function bookingSection(){
       var d=parseISO(b.date);
       var past=d?d<new Date(new Date().setHours(0,0,0,0)):false;
       return '<div class="bk">'+
-        '<span class="bk-d"><b>'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+'</b><span>'+WD[d.getDay()]+'</span></span>'+
+        '<span class="bk-d"><b>'+shortDate(b.date)+'</b><span>'+WD[d.getDay()]+'</span></span>'+
         '<span class="bk-m"><b>'+esc(b.name)+'</b><span>'+(b.place?esc(b.place)+' · ':'')+'예식 예정</span></span>'+
         '<span class="bk-f">+'+fmt(b.fee)+'<em>'+(past?'지난 예식':bookingDDay(b.date))+'</em></span>'+
       '</div>';
