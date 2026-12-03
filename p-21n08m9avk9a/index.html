@@ -1105,7 +1105,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=44;
+var VERSION=45;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1187,11 +1187,17 @@ var BASELINE={
     {id:'bk2',cat:'c1',date:'2027-02-20',name:'송이 신부님',place:'',fee:200000},
     {id:'bk3',cat:'c1',date:'2027-06-05',name:'승비 신부님',place:'',fee:250000}
   ],
+  /* v45: 재고 — 사입해 둔 물건·다음 할 일. 투자금과 달리 팔리기 전까지 수익이 아니다. */
+  stock:[
+    {id:'st1',cat:'c3',name:'가브리엘 호보백',qty:2,cost:0,memo:'판매 대기'},
+    {id:'st2',cat:'c3',name:'샤넬 백팩 (내장칩)',qty:1,cost:0,memo:'판매 대기'}
+  ],
   ledger:[
     {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z'},
     {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'},
     {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z'},
-    {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'}
+    {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'},
+    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1851,6 +1857,36 @@ function migrate(s){
       });
     }
   }
+  /* v45: 명품 리셀(샤넬백) — 누적 마진 340만 원 + 재고 3점(매입가 미입력).
+     사용자가 이미 적어 둔 마진 기록이 있으면 더하지 않는다. */
+  if(v<45){
+    if(!Array.isArray(s.stock))s.stock=[];
+    deep(BASELINE).stock.forEach(function(b){
+      var has=false;
+      s.stock.forEach(function(x){if(x&&(x.id===b.id||x.name===b.name))has=true;});
+      if(!has)s.stock.push(deep(b));
+    });
+    if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
+    var hasC3=false;
+    s.categories.forEach(function(c){if(c&&(c.id==='c3'||c.name==='명품 리셀'))hasC3=true;});
+    if(hasC3){
+      if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+      var r45=s.invest.c3;
+      if(!r45||typeof r45!=='object'){r45={initial:0,memo:'',start:'',startSrc:''};s.invest.c3=r45;}
+      if(!r45.memo)r45.memo='재고 3점 보유 · 매입가 미입력(넣으면 효율이 정확해져요)';
+      if(!r45.start&&!r45.startSrc)r45.startSrc='none';
+      var luxRev=0;
+      if(!Array.isArray(s.ledger))s.ledger=[];
+      s.ledger.forEach(function(e){if(e&&e.cat==='c3'&&n(e.revenue)>0)luxRev+=n(e.revenue);});
+      if(!luxRev){
+        var haveL45={};
+        s.ledger.forEach(function(e){if(e&&e.id)haveL45[e.id]=1;});
+        deep(BASELINE).ledger.forEach(function(e){
+          if(e.cat==='c3'&&!haveL45[e.id])s.ledger.push(deep(e));
+        });
+      }
+    }
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2240,12 +2276,15 @@ function weekStrip(){
 
 function investRow(s){
   var has=s.initial>0;
-  var pill=has?(s.ended?'<span class="pill done">종료</span>':(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>')):(s.prep?'<span class="pill free">준비중</span>':'<span class="pill free">무자본</span>');
+  var stk=stockList(s.cid);
+  var pill=has?(s.ended?'<span class="pill done">종료</span>':(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>'))
+    :(s.ended?'<span class="pill done">종료</span>':(s.prep?'<span class="pill free">준비중</span>':(stk.length?'<span class="pill free">재고 '+stockQty(stk)+'점</span>':'<span class="pill free">무자본</span>')));
   var bar=(has&&s.rate>0)?'<span class="inv-bar"><i style="width:'+Math.min(100,s.rate)+'%;background:'+(s.status==='done'?'var(--up)':'var(--accent)')+'"></i></span>':'';
   var foot='<span class="inv-foot"><span>수익 기록 <b>'+s.ledgerN+'건</b></span>';
   if(s.span)foot+='<i></i><span>하루</span><b class="'+(s.netPerDay>0?'up':'')+'">'+signedWon(Math.round(s.netPerDay))+'</b>';
   if(s.threadRec>0)foot+='<i></i><span>쓰레드 ₩'+money(s.threadRec)+'</span>';
   if(s.ended)foot+='<i></i><span>종료된 부업</span>';
+  if(has&&stk.length)foot+='<i></i><span>재고 '+stockQty(stk)+'점</span>';
   foot+='</span>';
   return '<button class="inv" data-act="edit-invest" data-id="'+esc(s.cid)+'" aria-label="'+esc(s.name)+' 시작일·투자금 수정">'+
     '<span class="inv-top"><span class="inv-n"><i style="background:'+esc(s.fg)+'"></i>'+esc(s.name)+'</span>'+pill+'</span>'+
@@ -2385,6 +2424,40 @@ function bookingSection(){
   return html;
 }
 
+/* ---------- v45: 재고(명품 리셀) — 사입해 둔 물건 · 다음 할 일 ---------- */
+function stockList(cid){
+  return (state.stock||[]).filter(function(x){return x&&(!cid||x.cat===cid);});
+}
+function stockQty(list){
+  var q=0;(list||[]).forEach(function(x){q+=Math.max(1,n(x.qty));});return q;
+}
+function stockSection(){
+  var list=stockList('c3');
+  if(!list.length)return '';
+  var qty=stockQty(list),cost=0,noCost=false;
+  list.forEach(function(x){if(n(x.cost)>0)cost+=n(x.cost);else noCost=true;});
+  var html='<section class="sec">'+
+    '<div class="sec-head"><div class="sh-l"><span class="sh-no">IN STOCK</span>'+
+    '<div class="sh-t">명품 리셀 재고</div></div>'+
+    '<div class="sh-meta"><b>'+qty+'</b>점 · 판매 대기</div></div>'+
+    '<div class="inv-sum">'+
+      '<div><span>보유 재고</span><b>'+qty+'점</b></div>'+
+      '<div><span>매입가 합계</span><b class="'+(cost?'':'zero')+'">'+(cost?won(cost):'미입력')+'</b></div>'+
+    '</div>'+
+    '<div class="list">'+list.map(function(x){
+      return '<div class="bk">'+
+        '<span class="bk-d"><b>×'+Math.max(1,n(x.qty))+'</b><span>점</span></span>'+
+        '<span class="bk-m"><b>'+esc(x.name)+'</b><span>'+(n(x.cost)>0?('매입 '+fmt(x.cost)+'원'):'매입가 미입력')+'</span></span>'+
+        '<span class="bk-f" style="color:var(--ink-3)">'+esc(x.memo||'판매 대기')+'</span>'+
+      '</div>';
+    }).join('')+'</div>'+
+    '<p class="hint-line">재고는 팔리기 전까지 수익이 아니라서 누적 수익에는 넣지 않아요. '+
+      (noCost?'<b>매입가를 넣으면</b> 투자금·효율이 정확해져요. ':'')+
+      '판매하면 「수익·지출」에 마진을 기록해 주세요.</p>'+
+  '</section>';
+  return html;
+}
+
 /* ---------- 작업실 바로가기 (전용 웹앱 3곳) ---------- */
 var PORTALS=[
   {e:'📈',t:'주식 자동매매',s:'계좌·룰 관리',url:'https://heesawon.github.io/q-5k8m3p7x/'},
@@ -2476,6 +2549,9 @@ function viewHome(){
 
   /* ---------- 01-A 결혼식 사회자 예약 (v43) ---------- */
   html+=bookingSection();
+
+  /* ---------- 01-B 보유 재고 · 판매 대기 (v45) ---------- */
+  html+=stockSection();
 
   /* ---------- 01-B 고정수익 (월세·이자) ---------- */
   html+=fixedSection();
@@ -3974,6 +4050,16 @@ function buildSummary(){
     L.push('■ 결혼식 사회자 예약 '+bks.length+'건 · 합계 '+fmt(bookingTotal(bks))+'원 예정');
     bks.forEach(function(b){
       L.push('· '+longDate(b.date)+' '+b.name+(b.place?' ('+b.place+')':'')+' · '+fmt(b.fee)+'원 예정');
+    });
+    L.push('');
+  }
+
+  /* 보유 재고 (v45) */
+  var stks=stockList('c3');
+  if(stks.length){
+    L.push('■ 명품 리셀 재고 '+stockQty(stks)+'점 · 판매 대기');
+    stks.forEach(function(x){
+      L.push('· '+x.name+' ×'+Math.max(1,n(x.qty))+(n(x.cost)>0?(' · 매입 '+fmt(x.cost)+'원'):' · 매입가 미입력'));
     });
     L.push('');
   }
