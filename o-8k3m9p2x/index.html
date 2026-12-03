@@ -675,7 +675,7 @@
       "big": "107",
       "unit": "건",
       "sub": "발표 대기 <span class='pos'>82건</span> · 미당첨 24건 · 당첨 <b>1건</b>",
-      "sub2": "이벤트·체험단 v47 · 웨딩 +86만 · 당근 +137만 · 리셀 +340만 · 필리핀 −143만",
+      "sub2": "이벤트·체험단 v48 · 웨딩 +86만 · 당근 +137만 · 리셀 +497만",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "linkLabel": "부업 보드 열기"
     },
@@ -683,10 +683,10 @@
       "key": "hustle-total",
       "emoji": "💼",
       "label": "부업 총괄",
-      "big": "420만",
+      "big": "720만",
       "unit": "원 순이익",
-      "sub": "총수입 880만 · 투자 460만(+재고 3점) · 27년 예약 +65만",
-      "sub2": "웨딩 +86만 · 당근 +137만 · 샤넬 +340만 · 필리핀 −143만 · 목표 42.0%",
+      "sub": "총 회수 1,180만 · 투자 460만(+재고 3점) · 27년 예약 +65만",
+      "sub2": "웨딩 +86만 · 당근 +137만 · 명품 리셀 +497만 · 목표 72.0%",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "linkLabel": "부업 보드 열기"
     },
@@ -768,20 +768,15 @@ window.SIDE_HUSTLES = [
     note:"27년 예약 3건 65만 원 예정 — 1/9 미령(수원) 20만 · 2/20 송이 20만 · 6/5 승비 25만",
     next:"1/9 수원 예식 — 대본·식순 2주 전 확정" },
 
-  { id:"luxury-resell", name:"명품 리셀 (샤넬백)", emoji:"👜", tone:"lilac", status:"running",
-    platform:"샤넬 · 가브리엘 호보 · 백팩", metric:"340만 원", metricLabel:"누적 마진 · 재고 3점 판매 대기",
-    note:"가브리엘 호보백 2개 + 샤넬 백팩(내장칩) 1개 매입 완료 · 매입가 미입력",
+  { id:"luxury-resell", name:"명품 리셀", emoji:"👜", tone:"lilac", status:"running",
+    platform:"샤넬 · 필리핀 소싱 · 가브리엘 호보 · 백팩", metric:"497만 원", metricLabel:"순이익 · 투자 300만 · 효율 +165.7%",
+    note:"샤넬 마진 340만 + 필리핀 정산 이익 157만 · 재고 3점(가브리엘 호보 2 · 샤넬 백팩 1) 판매 대기",
     next:"재고 3점 판매하고 매입가 넣어 마진 정리" },
 
   { id:"danggeun-consign", name:"당근 위탁 판매", emoji:"🥕", tone:"peach", status:"done",
     platform:"당근 · 위탁 판매 · 종료", metric:"207만 원", metricLabel:"총수입 · 투자 70만 원 · 이익 +137만",
     note:"수업 투자 70만 원 → 수입 207만 원(55+30+65+38+12+7만) · 이익 137만 원",
     next:"당근 정책상 중단한 부업 — 재개 계획 없음" },
-
-  { id:"ph-resell", name:"필리핀건 리셀 정산", emoji:"✈️", tone:"sky", status:"settled",
-    platform:"해외 소싱 리셀 · 정산 완료", metric:"157만 원", metricLabel:"정산 · 투자 300만 · 순손익 -143만",
-    note:"투자 300만 원 → 정산 157만 원 · 순손익 -143만 원",
-    next:"손실 확정 — 정리 완료" },
 
   { id:"heeonly", name:"@heeonly_ 웨딩 콘텐츠", emoji:"📸", tone:"rose", status:"wait",
     platform:"Threads · Instagram", metric:"8,895회", metricLabel:"최근 조회 · 마지막 글 10/03",
@@ -837,16 +832,14 @@ window.SIDE_HUSTLES = [
     running: { label: "가동중", cls: "s-run" },
     prep:    { label: "준비중", cls: "s-prep" },
     wait:    { label: "대기",   cls: "s-wait" },
-    done:    { label: "종료",   cls: "s-done" },
-    settled: { label: "정산",   cls: "s-done" }
+    done:    { label: "종료",   cls: "s-done" }
   };
   var FILTERS = [
     { key: "all", label: "전체" },
     { key: "running", label: "가동중" },
     { key: "prep", label: "준비중" },
     { key: "wait", label: "대기" },
-    { key: "done", label: "종료" },
-    { key: "settled", label: "정산" }
+    { key: "done", label: "종료" }
   ];
 
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }

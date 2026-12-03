@@ -1105,7 +1105,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=47;
+var VERSION=48;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1152,6 +1152,7 @@ var BASELINE={
   categories:[
     {id:'c1',name:'결혼식 사회자',bg:'#FFF2CC',fg:'#8A6A00'},
     {id:'c2',name:'공구 중개',bg:'#D9E1F2',fg:'#2B4A78'},
+    /* v48: 명품 리셀 — 샤넬백과 필리핀건을 하나의 사업으로 통합(투자 300만 · 순이익 497만) */
     {id:'c3',name:'명품 리셀',bg:'#FCE4D6',fg:'#8A4B2A'},
     {id:'c4',name:'경매·강의',bg:'#E2EFDA',fg:'#3A6B2E'},
     {id:'c5',name:'퀴즈·체험단',bg:'#E8E3FA',fg:'#5B44A6'},
@@ -1165,9 +1166,7 @@ var BASELINE={
     {id:'c12',name:'가족 대여 이자',bg:'#E3ECF7',fg:'#2F4F73',fixedKind:'interest'},
     {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'},
     /* v44: 종료된 부업 — 당근 위탁 판매(수업 투자 70만 · 총수입 207만 · 이익 137만) */
-    {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'},
-    /* v46: 필리핀건 리셀 정산 — 투자 300만 원 · 정산 회수 157만 원(순손익 -143만) */
-    {id:'c15',name:'필리핀 리셀 정산',bg:'#E6EEF7',fg:'#33587D',status:'settled'}
+    {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1183,8 +1182,8 @@ var BASELINE={
     c1:{initial:900000,memo:'의상·교육·소품 등 누적 투자',start:'',startSrc:'none'},
     /* v44: 당근 위탁 판매 — 수업 투자 70만 원(종료된 부업) */
     c14:{initial:700000,memo:'위탁 판매 수업 투자 · 종료',start:'',startSrc:'none'},
-    /* v47: 필리핀 리셀 정산 — 투자 300만 원 · 정산 회수 157만 원 */
-    c15:{initial:3000000,memo:'필리핀 소싱 투자 · 정산 완료',start:'',startSrc:'none'}},
+    /* v48: 명품 리셀 — 샤넬·필리핀 소싱 누적 투자 300만 원 · 회수 797만 원(순이익 +497만) */
+    c3:{initial:3000000,memo:'샤넬·필리핀 소싱 투자 · 정산 완료 · 재고 3점 판매 대기',start:'',startSrc:'none'}},
   /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
   bookings:[
     {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
@@ -1201,9 +1200,9 @@ var BASELINE={
     {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'},
     {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z'},
     {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'},
-    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'},
-    {id:'l46phrev',date:'2026-11-30',cat:'c15',desc:'필리핀건 리셀 정산 회수 (투자 300만 · 정산 157만)',revenue:1570000,expense:0,memo:'정산 회수 157만 · 순손익 -143만',createdAt:'2026-11-30T09:15:00.000Z'},
-    {id:'l47phin',date:'2026-11-30',cat:'c15',desc:'필리핀건 리셀 초기 투자금 (소싱·배송)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z'}
+    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'샤넬백 등 누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'},
+    {id:'l46phrev',date:'2026-11-30',cat:'c3',desc:'필리핀건 리셀 정산 회수 (원금 300만 + 순이익 157만)',revenue:4570000,expense:0,memo:'원금 300만 회수 + 순이익 157만',createdAt:'2026-11-30T09:15:00.000Z'},
+    {id:'l47phin',date:'2026-11-30',cat:'c3',desc:'명품 리셀 초기 투자금 (샤넬·필리핀 소싱)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z'}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1899,7 +1898,10 @@ function migrate(s){
     if(!catDeleted(s,'c15','필리핀 리셀 정산')){
       var hasC15=false;
       s.categories.forEach(function(c){if(c&&(c.id==='c15'||c.name==='필리핀 리셀 정산'))hasC15=true;});
-      if(!hasC15)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c15';})[0]);
+      if(!hasC15){
+        var b15=deep(BASELINE.categories).filter(function(c){return c.id==='c15';})[0];
+        if(b15)s.categories.push(b15);
+      }
     }
     var phRev=0;
     if(!Array.isArray(s.ledger))s.ledger=[];
@@ -1944,6 +1946,60 @@ function migrate(s){
         }
       });
     }
+  }
+  /* v48: 명품 리셀 하나로 통합 — 필리핀건 리셀 정산(c15)을 명품 리셀(c3)에 합친다.
+     초기 투자 300만 원 · 회수 797만 원(샤넬 마진 340만 + 필리핀 원금 300만·이익 157만)
+     → 순수익 +497만 원, 효율 +165.7%, 회수 완료. 별도 '필리핀 리셀 정산' 카드는 없앤다. */
+  if(v<48){
+    if(!Array.isArray(s.categories))s.categories=[];
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    var lux48=null;
+    s.categories.forEach(function(c){if(c&&(c.id==='c3'||c.name==='명품 리셀'))lux48=c;});
+    if(lux48){
+      var r48=s.invest.c3;
+      if(!r48||typeof r48!=='object'){r48={initial:0,memo:'',start:'',startSrc:''};s.invest.c3=r48;}
+      if(!n(r48.initial))r48.initial=3000000;
+      if(!r48.memo||r48.memo.indexOf('필리핀')>=0||r48.memo.indexOf('매입가 미입력')>=0){
+        r48.memo='샤넬·필리핀 소싱 투자 · 정산 완료 · 재고 3점 판매 대기';
+      }
+      /* c15로 적힌 필리핀 정산 기록을 명품 리셀로 옮기고 금액을 바로잡는다 */
+      s.ledger.forEach(function(e){
+        if(!e)return;
+        if(e.id==='l46phrev'){
+          e.cat='c3';
+          e.desc='필리핀건 리셀 정산 회수 (원금 300만 + 순이익 157만)';
+          e.revenue=4570000;
+          e.memo='원금 300만 회수 + 순이익 157만';
+        }else if(e.id==='l47phin'){
+          e.cat='c3';
+          e.desc='명품 리셀 초기 투자금 (샤넬·필리핀 소싱)';
+        }else if(e.cat==='c15'){
+          e.cat='c3';
+        }
+      });
+      /* v46·v47을 거치지 않은 기기에서도 숫자가 맞도록 빠진 기록만 채운다(이미 적은 기록은 건드리지 않음) */
+      var have48={},luxRev48=0,luxExp48=0;
+      s.ledger.forEach(function(e){
+        if(!e)return;
+        if(e.id)have48[e.id]=1;
+        if(e.cat==='c3'){luxRev48+=n(e.revenue);luxExp48+=n(e.expense);}
+      });
+      if(!luxRev48||v<46){
+        deep(BASELINE).ledger.forEach(function(e){
+          if(e.cat==='c3'&&e.revenue>0&&!have48[e.id])s.ledger.push(deep(e));
+        });
+      }
+      if(!luxExp48){
+        deep(BASELINE).ledger.forEach(function(e){
+          if(e.cat==='c3'&&e.expense>0&&!have48[e.id])s.ledger.push(deep(e));
+        });
+      }
+      if(Object.prototype.hasOwnProperty.call(s.invest,'c15'))delete s.invest.c15;
+    }
+    /* 필리핀 리셀 정산 카드 제거 — 기본 데이터로 다시 살아나지 않게 기록 */
+    s.categories=s.categories.filter(function(c){return !(c&&(c.id==='c15'||c.name==='필리핀 리셀 정산'));});
+    if(!catDeleted(s,'c15','필리핀 리셀 정산'))s.deletedCats.push({id:'c15',name:'필리핀 리셀 정산',at:todayISO()});
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
