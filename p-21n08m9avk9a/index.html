@@ -1105,7 +1105,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=45;
+var VERSION=46;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1165,7 +1165,9 @@ var BASELINE={
     {id:'c12',name:'가족 대여 이자',bg:'#E3ECF7',fg:'#2F4F73',fixedKind:'interest'},
     {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'},
     /* v44: 종료된 부업 — 당근 위탁 판매(수업 투자 70만 · 총수입 207만 · 이익 137만) */
-    {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'}
+    {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'},
+    /* v46: 필리핀건 리셀 정산(157만) — 정산이 끝난 건 */
+    {id:'c15',name:'필리핀 리셀 정산',bg:'#E6EEF7',fg:'#33587D',status:'settled'}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1197,7 +1199,8 @@ var BASELINE={
     {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z'},
     {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z'},
     {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z'},
-    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'}
+    {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z'},
+    {id:'l46phrev',date:'2026-11-30',cat:'c15',desc:'필리핀건 리셀 정산 수익',revenue:1570000,expense:0,memo:'정산 157만 · 투자 없음',createdAt:'2026-11-30T09:15:00.000Z'}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -1887,6 +1890,25 @@ function migrate(s){
       }
     }
   }
+  /* v46: 필리핀건 리셀 정산 — 정산 수익 157만 원(투자 없음). 이미 적어 둔 기록이 있으면 더하지 않는다. */
+  if(v<46){
+    if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
+    if(!catDeleted(s,'c15','필리핀 리셀 정산')){
+      var hasC15=false;
+      s.categories.forEach(function(c){if(c&&(c.id==='c15'||c.name==='필리핀 리셀 정산'))hasC15=true;});
+      if(!hasC15)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c15';})[0]);
+    }
+    var phRev=0;
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    s.ledger.forEach(function(e){if(e&&e.cat==='c15'&&n(e.revenue)>0)phRev+=n(e.revenue);});
+    if(!phRev){
+      var haveP46={};
+      s.ledger.forEach(function(e){if(e&&e.id)haveP46[e.id]=1;});
+      deep(BASELINE).ledger.forEach(function(e){
+        if(e.cat==='c15'&&!haveP46[e.id])s.ledger.push(deep(e));
+      });
+    }
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2078,7 +2100,7 @@ function invStats(cid){
   return {cid:cid,name:c.name,bg:c.bg,fg:c.fg,initial:initial,recovered:recovered,net:net,
     ledgerRec:led,ledgerN:ledN,threadRec:thRev,memo:r.memo,roi:roi,rate:rate,
     status:status,remaining:Math.max(0,initial-recovered),
-    pin:!!c.pin,prep:c.status==='prep',ended:c.status==='ended',
+    pin:!!c.pin,prep:c.status==='prep',ended:c.status==='ended',settled:c.status==='settled',
     start:start,startSrc:startSrc,days:days,span:span,netPerDay:span?(net/span):0};
 }
 function invTotals(){
@@ -2278,7 +2300,7 @@ function investRow(s){
   var has=s.initial>0;
   var stk=stockList(s.cid);
   var pill=has?(s.ended?'<span class="pill done">종료</span>':(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>'))
-    :(s.ended?'<span class="pill done">종료</span>':(s.prep?'<span class="pill free">준비중</span>':(stk.length?'<span class="pill free">재고 '+stockQty(stk)+'점</span>':'<span class="pill free">무자본</span>')));
+    :(s.ended?'<span class="pill done">종료</span>':(s.settled?'<span class="pill done">정산 완료</span>':(s.prep?'<span class="pill free">준비중</span>':(stk.length?'<span class="pill free">재고 '+stockQty(stk)+'점</span>':'<span class="pill free">무자본</span>'))));
   var bar=(has&&s.rate>0)?'<span class="inv-bar"><i style="width:'+Math.min(100,s.rate)+'%;background:'+(s.status==='done'?'var(--up)':'var(--accent)')+'"></i></span>':'';
   var foot='<span class="inv-foot"><span>수익 기록 <b>'+s.ledgerN+'건</b></span>';
   if(s.span)foot+='<i></i><span>하루</span><b class="'+(s.netPerDay>0?'up':'')+'">'+signedWon(Math.round(s.netPerDay))+'</b>';
@@ -2408,7 +2430,7 @@ function bookingSection(){
     '<div class="sh-meta"><b>'+list.length+'</b>건 · '+compact(total)+'원 예정</div></div>'+
     '<div class="inv-sum">'+
       '<div><span>예정 수익</span><b class="up">'+won(total)+'</b></div>'+
-      '<div><span>가장 가까운 예식</span><b>'+shortDate(next.date)+(nd?' '+WD[nd.getDay()]:'')+' · '+bookingDDay(next.date)+'</b></div>'+
+      '<div><span>가장 가까운 예식</span><b>'+shortDate(next.date)+(nd?' '+WD[nd.getDay()]:'')+'</b></div>'+
     '</div>'+
     '<div class="list">'+list.map(function(b){
       var d=parseISO(b.date);
