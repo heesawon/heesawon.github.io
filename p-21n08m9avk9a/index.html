@@ -322,8 +322,8 @@ main{
   22%{opacity:1;transform:translateY(-60%) scale(1)}
   100%{opacity:0;transform:translateY(-210%) scale(1.02)}
 }
-.q-actions{display:flex;gap:7px;margin-top:9px;max-width:100%;flex-wrap:wrap}
-.btn-line.wide{flex:0 0 100%;width:100%;height:38px}
+.q-actions{display:flex;gap:7px;margin-top:9px;max-width:100%}
+.btn-line.wide{width:100%;flex:0 0 auto;height:38px;margin-top:7px}
 .btn-line{
   flex:1 1 0;min-width:0;height:42px;border-radius:var(--r);
   border:1px dashed rgba(20,20,19,.22);background:transparent;
@@ -2548,9 +2548,9 @@ function investSection(){
   html+='<div class="list">'+shown.map(investRow).join('')+'</div>';
   html+='<div class="q-actions">'+
     (hidden>0?'<button class="btn-line" data-act="toggle-inv-all">'+(invShowAll?'접기':'전체 부업 '+active.length+'개')+'</button>':'')+
-    (endedList.length?'<button class="btn-line wide'+(invShowEnded?' solid':'')+'" data-act="toggle-ended" aria-pressed="'+(invShowEnded?'true':'false')+'">'+(invShowEnded?'완료된 부업 접기':'완료된 부업 불러오기 ('+endedList.length+'건)')+'</button>':'')+
     '<button class="btn-line solid" data-act="add-invest">＋ 부업 추가</button>'+
   '</div>'+
+  (endedList.length?'<button class="btn-line wide'+(invShowEnded?' solid':'')+'" data-act="toggle-ended" aria-pressed="'+(invShowEnded?'true':'false')+'">'+(invShowEnded?'▴ 완료된 부업 접기':'▾ 완료된 부업 불러오기 ('+endedList.length+'건)')+'</button>':'')+
   (endedList.length?'<p class="hint-line">완료·종료된 부업은 목록에서 기본으로 숨겨요. '+(invShowEnded?'지금 펼쳐 둔 상태예요. ':'')+'<b>총 투자금·총 회수금·총 순수익 합계에는 그대로 들어 있어요.</b></p>':'');
   html+='</section>';
   return html;
