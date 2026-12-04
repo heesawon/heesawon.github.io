@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=53;
+var VERSION=54;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1195,8 +1195,8 @@ var BASELINE={
     {id:'c13',name:'인형·풍선 꽃다발',bg:'#FBE6EC',fg:'#8E3B52',pin:true,status:'prep'},
     /* v44: 종료된 부업 — 당근 위탁 판매(수업 투자 70만 · 총수입 207만 · 이익 137만) */
     {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'},
-    /* v53: AI 스톡이미지 — 미리캔버스·스톡 플랫폼에 AI 이미지를 배치 업로드 (12/4 20개 승인 · 투자 0) */
-    {id:'c15',name:'AI 스톡이미지',bg:'#E3E8EC',fg:'#3E5566',pin:true}
+    /* v54: AI 스톡이미지 — 미리캔버스·스톡 플랫폼에 AI 이미지를 배치 업로드 (12/4 20개 승인 · 투자 0) */
+    {id:'c16',name:'AI 스톡이미지',bg:'#E3E8EC',fg:'#3E5566',pin:true}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1214,8 +1214,8 @@ var BASELINE={
     c14:{initial:700000,memo:'위탁 판매 수업 투자 · 종료',start:'',startSrc:'none'},
     /* v48: 명품 리셀 — 샤넬·필리핀 소싱 누적 투자 300만 원 · 회수 797만 원(순이익 +497만) */
     c3:{initial:3000000,memo:'샤넬·필리핀 소싱 투자 · 정산 완료 · 재고 3점 판매 대기',start:'',startSrc:'none'},
-    /* v53: AI 스톡이미지 — 무자본 시작(투자 0·수익 0) · 2026-12-04 20개 승인 */
-    c15:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'}},
+    /* v54: AI 스톡이미지 — 무자본 시작(투자 0·수익 0) · 2026-12-04 20개 승인 */
+    c16:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'}},
   /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
   bookings:[
     {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
@@ -1226,8 +1226,8 @@ var BASELINE={
   stock:[
     {id:'st1',cat:'c3',name:'가브리엘 호보백',qty:2,cost:0,memo:'판매 대기'},
     {id:'st2',cat:'c3',name:'샤넬 백팩 (내장칩)',qty:1,cost:0,memo:'판매 대기'},
-    /* v53: AI 스톡이미지 — 12/4 승인 완료분 20개 (매입가 없음) */
-    {id:'st3',cat:'c15',name:'AI 스톡이미지 승인본',qty:20,cost:0,memo:'12/4 승인 · 판매·업로드 대기'}
+    /* v54: AI 스톡이미지 — 12/4 승인 완료분 20개 (매입가 없음) */
+    {id:'st3',cat:'c16',name:'AI 스톡이미지 승인본',qty:20,cost:0,memo:'12/4 승인 · 판매·업로드 대기'}
   ],
   /* v49: lump:1 = 발생 월이 특정되지 않은 기존 누적 기록. 월별 결산에서 「기간 미지정」으로 따로 모은다.
      날짜를 실제 발생 월로 바꾸면 saveRecord에서 이 표시가 풀린다. */
@@ -2084,31 +2084,34 @@ function migrate(s){
       if(e&&lost52[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
-  /* v53: AI 스톡이미지 부업 추가 — 투자 0 · 수익 0으로 시작, 2026-12-04에 20개 승인.
+  /* v53·v54: AI 스톡이미지 부업 추가 — 투자 0 · 수익 0으로 시작, 2026-12-04에 20개 승인.
+     
+※ id는 c16을 쓴다. c15는 v48에서 명품 리셀에 합친 「필리핀 리셀 정산」이 쓰던 id라,
+        사용자 기기의 deletedCats에 남아 있어 같은 id를 쓰면 「삭제한 부업」으로 걸러진다.
      기존 부업 목록·수익 기록·삭제한 부업은 그대로 두고, 없을 때만 안전하게 채운다. */
-  if(v<53){
+  if(v<54){
     if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
-    if(!catDeleted(s,'c15','AI 스톡이미지')){
-      var hasC53=false;
-      s.categories.forEach(function(c){if(c&&(c.id==='c15'||c.name==='AI 스톡이미지'))hasC53=true;});
-      if(!hasC53)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c15';})[0]);
+    if(!catDeleted(s,'c16','AI 스톡이미지')){
+      var hasC54=false;
+      s.categories.forEach(function(c){if(c&&(c.id==='c16'||c.name==='AI 스톡이미지'))hasC54=true;});
+      if(!hasC54)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c16';})[0]);
     }
-    var on53=false;
-    s.categories.forEach(function(c){if(c&&(c.id==='c15'||c.name==='AI 스톡이미지'))on53=true;});
+    var on54=false;
+    s.categories.forEach(function(c){if(c&&(c.id==='c16'||c.name==='AI 스톡이미지'))on54=true;});
     if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
-    if(!s.invest.c15||typeof s.invest.c15!=='object')s.invest.c15=deep(BASELINE.invest.c15);
-    var r53=s.invest.c15;
-    if(typeof r53.initial!=='number')r53.initial=0;
-    if(typeof r53.memo!=='string')r53.memo='';
-    if(typeof r53.start!=='string')r53.start='';
-    if(typeof r53.startSrc!=='string')r53.startSrc='';
-    if(on53){
+    if(!s.invest.c16||typeof s.invest.c16!=='object')s.invest.c16=deep(BASELINE.invest.c16);
+    var r54=s.invest.c16;
+    if(typeof r54.initial!=='number')r54.initial=0;
+    if(typeof r54.memo!=='string')r54.memo='';
+    if(typeof r54.start!=='string')r54.start='';
+    if(typeof r54.startSrc!=='string')r54.startSrc='';
+    if(on54){
       if(!Array.isArray(s.stock))s.stock=[];
-      var hasSt53=false;
+      var hasSt54=false;
       s.stock.forEach(function(x){
-        if(x&&(x.id==='st3'||(x.cat==='c15'&&x.name==='AI 스톡이미지 승인본')))hasSt53=true;
+        if(x&&(x.id==='st3'||(x.cat==='c16'&&x.name==='AI 스톡이미지 승인본')))hasSt54=true;
       });
-      if(!hasSt53)s.stock.push(deep(BASELINE.stock).filter(function(x){return x.id==='st3';})[0]);
+      if(!hasSt54)s.stock.push(deep(BASELINE.stock).filter(function(x){return x.id==='st3';})[0]);
     }
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
