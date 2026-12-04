@@ -951,6 +951,11 @@ window.SIDE_HUSTLES = [
     note:".zip 받으면 20개씩 배치 분할해 업로드 준비 완료",
     next:"승인 오면 .zip 전달 → 1차 배치" },
 
+  { id:"ai-stock", name:"AI 스톡이미지", emoji:"🖌️", tone:"sky", status:"running",
+    platform:"미리캔버스 · 스톡 플랫폼 · 키워드 CSV", metric:"20개", metricLabel:"승인 완료 · 12/4 (누적 20개)",
+    note:"AI 이미지를 스톡·디자인 플랫폼에 배치 업로드 · 12/4 20개 승인",
+    next:"승인분 판매 채널 정리 → 다음 20개 배치 준비", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
+
   { id:"budachacha", name:"부다차차 인스타툰", emoji:"🎨", tone:"lilac", status:"prep",
     platform:"Instagram · s-9m4k7p2x", metric:"EP.03", metricLabel:"3편 15컷 제작 완료",
     note:"직장인 N잡·재테크 주제 · 손그림체 확정 대기",
@@ -1082,6 +1087,20 @@ window.SIDE_HUSTLES = [
 
   var goals = readJSON(GOAL_KEY, {});
   if (!goals || typeof goals !== "object" || Array.isArray(goals)) goals = {};
+
+  /* 2026-12-04: AI 스톡이미지 카드가 처음 들어올 때 1차 목표 예시를 한 번만 채운다.
+     사용자가 지우거나 고치면 다시 넣지 않는다(채운 항목은 SEED_KEY에 기록). */
+  var SEED_KEY = "huchu-office-goal-seeds-v1";
+  var goalSeeds = readJSON(SEED_KEY, []);
+  if (!Array.isArray(goalSeeds)) goalSeeds = [];
+  var GOAL_SEED_20261204 = { "ai-stock": "12월 안에 누적 100개 승인 → 첫 판매" };
+  Object.keys(GOAL_SEED_20261204).forEach(function(gid){
+    if (goalSeeds.indexOf(gid) !== -1) return;
+    if (typeof goals[gid] !== "string" || !goals[gid]) goals[gid] = GOAL_SEED_20261204[gid];
+    goalSeeds.push(gid);
+    writeJSON(GOAL_KEY, goals);
+    writeJSON(SEED_KEY, goalSeeds);
+  });
 
   var currentFilter = "all";
   var SHOW_DONE_KEY = "huchu-office-show-done-v1";
