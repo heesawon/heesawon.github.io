@@ -1951,7 +1951,7 @@ window.SIDE_HUSTLES = [
   var rows = [
     ["업데이트", (DATA.updated_at||"-") + (DATA.updated_time ? " " + DATA.updated_time : "")],
     ["주식 총평가", stStock ? (String(stStock.big||"-") + (stStock.unit||"")) : "-"],
-    ["이번 달 주식 실현손익", moCur ? moNum(moCur.stock) + "원" : "-"],
+    ["이번 달 주식 실현손익", moCur ? (moCur.stock > 0 ? "+" : "") + moNum(moCur.stock) + "원" : "-"],
     ["부업 응모", stHustle ? (String(stHustle.big||"-") + (stHustle.unit||"")) : "-"],
     ["쓰레드 팔로워", stThreads ? (String(stThreads.big||"-") + " " + (stThreads.unit||"")) : "-"],
     ["자동 루틴", ((DATA.routines && DATA.routines.items) ? DATA.routines.items.length : 0) + "개"],
