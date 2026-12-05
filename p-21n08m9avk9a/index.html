@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=56;
+var VERSION=57;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1379,7 +1379,11 @@ var BASELINE={
     {id:'e113',date:'2026-12-05',type:'설문',name:'재정경제부 「월급방위대」 직장인 생계비 경감 대국민 의견수렴 이벤트',prize:'1만원 커피쿠폰 (30명)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/2mRgatOeG76'},
     {id:'e114',date:'2026-12-05',type:'설문',name:'통영시 「통영 대표 명품 수산물」 설문조사 이벤트 (참돔·방어·전복 선택)',prize:'스타벅스 5,000원 교환권 (100명)',announce:'2026-12-23',status:'응모 완료',url:'https://form.naver.com/response/JNGZ0eABOxH'},
     {id:'e115',date:'2026-12-05',type:'설문',name:'인천광역시 계양구 「함께 만드는 계양 관광」 설문 이벤트 (계양아라온 퀴즈 6문항)',prize:'네이버페이 1만원 100명·투썸 아메리카노 200명',announce:'2026-12-21',status:'응모 완료',url:'https://form.naver.com/response/1zoq55zrvGV'},
-    {id:'e116',date:'2026-12-05',type:'설문',name:'국립박물관문화재단 2026 뉴스레터 만족도 조사',prize:'기프티콘 (품목·인원 미공지)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/5HP56RXqhUO'}
+    {id:'e116',date:'2026-12-05',type:'설문',name:'국립박물관문화재단 2026 뉴스레터 만족도 조사',prize:'기프티콘 (품목·인원 미공지)',announce:'공지 미기재',status:'응모 완료',url:'https://form.naver.com/response/5HP56RXqhUO'},
+    {id:'e117',date:'2026-12-06',type:'설문',name:'국무총리실 2026 소통채널(누리집·SNS) 만족도 조사',prize:'네이버페이 포인트 1만원 (550명)',announce:'2026-12-15',status:'응모 완료',url:'https://form.naver.com/response/AOMyFsxvyFC'},
+    {id:'e118',date:'2026-12-06',type:'설문',name:'전남광주 광산구 SNS 채널 만족도 설문조사',prize:'배달앱 모바일쿠폰 1만원 (100명)',announce:'2026-12-15',status:'응모 완료',url:'https://form.naver.com/response/FaJ2txDa0Ob'},
+    {id:'e119',date:'2026-12-06',type:'퀴즈',name:'국립중앙도서관 「오늘의 도서관」 12월호 읽으면 보이는 퀴즈 (도서 5권 선택)',prize:'커피 기프티콘 1만원 상당 (2명)',announce:'다음 호 게재·개별 연락',status:'응모 완료',url:'https://form.naver.com/response/Cdtyap5QwEM'},
+    {id:'e120',date:'2026-12-06',type:'설문',name:'성평등가족부 2026년도 대표 누리집 이용만족도 조사',prize:'커피·제과상품권 1만원 상당 (300명)',announce:'2026-12-24',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSdIvNcy4cWzKbQ2arJKsKiT1SoMTA5BWM5B-rzerEYkbArwhQ/viewform'}
   ]
 };
 
@@ -2149,6 +2153,17 @@ function migrate(s){
       if(e&&lost56[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v57: 새 응모 기록 4건 병합 — 2026-12-06 제출(발표 대기).
+     e117 국무총리실 2026 소통채널 만족도 조사(누리집 6문항·SNS 11문항, 네이버페이 1만원 550명, 발표 12-15),
+     e118 전남광주 광산구 SNS 채널 만족도(배달앱 1만원 100명, 발표 12-15),
+     e119 국립중앙도서관 「오늘의 도서관」 12월호 퀴즈(9·11·16·43·49쪽 도서 5권 = 마지막 홍콩배우 양조위·초원서점 믹스테잎·역사의 쓸모·내가 사랑한 화가들·베러티, 커피 1만원 2명),
+     e120 성평등가족부 2026 대표 누리집 이용만족도(커피·제과 1만원 300명, 발표 12-24).
+     같은 날 부천시 시정홍보(e90)·서산시 SNS(e83)·남양주 연말정산(e91)·경기관광 플랫폼(e54)·
+     행정안전부 대표 홈페이지(e92)·aT 중장기경영전략(e96) 폼에 재제출한 기록이 있으나 이미 응모 완료된
+     같은 회차 이벤트라 새 항목으로 넣지 않고 상태도 바꾸지 않는다(추첨은 1인 1회 기준).
+     제외: 한국관광 콘텐츠랩 만족도 조사(사이트 이용자 대상 — 비이용자 응답 시 설문 종료로 응모 불가),
+     KOFICE NOW 12월호 퀴즈(뉴스레터 구독자 한정).
+     새 4건은 아래 BASELINE 병합에서 추가되고 기존 항목의 상태는 바꾸지 않는다. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
