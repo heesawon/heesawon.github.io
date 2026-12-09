@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=61;
+var VERSION=62;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1391,7 +1391,12 @@ var BASELINE={
     {id:'e125',date:'2026-12-07',type:'퀴즈',name:'식품안전정보원 식품이력 퀴즈 「이력제품 찾아보자」 (정답 ① 948012220271031)',prize:'아이스 아메리카노 모바일 쿠폰 (100명)',announce:'2026-12-18',status:'응모 완료',url:'https://form.naver.com/response/HrPu3fyxJx1'},
     {id:'e126',date:'2026-12-08',type:'설문',name:'한국수자원공사 국가가뭄정보포털 2026 사용자 만족도 조사',prize:'갤럭시 버즈4 프로 (1명)·에어팟5 (2명)·스타벅스 1만원 상품권 (100명)',announce:'2026-12-14 개별 연락',status:'응모 완료',url:'https://www.drought.go.kr/menu/surv/satisfactionSurv.do'},
     {id:'e127',date:'2026-12-08',type:'설문',name:'인천항만공사 2026년 대국민 웹서비스 고객만족도 조사 (대표 홈페이지)',prize:'커피(스타벅스) 기프티콘 (200명)',announce:'2026-12-17 일괄 발송',status:'응모 완료',url:'https://srv.sthp.kr/survey/20260453/'},
-    {id:'e128',date:'2026-12-08',type:'퀴즈',name:'교육부 「행복한교육」 2026년 겨울호 빈칸 퀴즈 (정답 사회정서)',prize:'모바일 상품권 (인원 미공지)',announce:'공지 미기재',status:'응모 완료',url:'https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319'}
+    {id:'e128',date:'2026-12-08',type:'퀴즈',name:'교육부 「행복한교육」 2026년 겨울호 빈칸 퀴즈 (정답 사회정서)',prize:'모바일 상품권 (인원 미공지)',announce:'공지 미기재',status:'응모 완료',url:'https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319'},
+    {id:'e129',date:'2026-12-10',type:'설문',name:'양평군 2026 군정홍보 선호도 및 실태조사',prize:'모바일 편의점 상품권 1만원권 (200명)',announce:'공지 미기재(개별 문자)',status:'응모 완료',url:'https://form.naver.com/response/AXwqcHBrOdW'},
+    {id:'e130',date:'2026-12-10',type:'설문',name:'한국장애인개발원 2026 인지도 설문조사 이벤트',prize:'배달의민족 상품권 1만원권 (50명)',announce:'2026-12-24',status:'응모 완료',url:'https://form.naver.com/response/32V4aoW4jX8'},
+    {id:'e131',date:'2026-12-10',type:'투표',name:'조세심판원 2026 우수심판례 대국민 투표 이벤트',prize:'교보문고 기프트카드 5만원권 (10명)·네이버페이 1만원권 (100명)·50만원 상당 상품권 (우수작 1명)',announce:'투표 종료 후 1주일 이내',status:'응모 완료',url:'https://form.naver.com/response/Ab8mFY6c0tH'},
+    {id:'e132',date:'2026-12-10',type:'설문',name:'대한민국 정부 「국가정상화 프로젝트」 캠페인 만족도 조사',prize:'장보기 상품권 1만원 (5명)·문화상품권 5천원 (20명)·편의점 이용권 2천원 (175명)',announce:'2027-01-08 개별 안내',status:'응모 완료',url:'https://form.naver.com/response/ELzF1DEjgGU'},
+    {id:'e133',date:'2026-12-10',type:'설문',name:'한국국제문화교류진흥원(KOFICE) 홈페이지 이용자 만족도 조사',prize:'배달의민족 모바일 상품권 1만원권 (10명)',announce:'공지 미기재',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeHh5yNCw_xxuiw2MmbQ1ATjAsjLOcsoMd_7tWxmbJVgi9FXg/viewform'}
   ]
 };
 
@@ -2204,6 +2209,17 @@ function migrate(s){
       if(e&&lost60[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v62: 새 응모 기록 5건 병합 — 2026-12-10 제출(발표 대기).
+     e129 양평군 2026 군정홍보 선호도 및 실태조사(편의점 1만원 200명, ~12-18),
+     e130 한국장애인개발원 2026 인지도 설문조사(배민 1만원 50명, ~12-14, 발표 12-24),
+     e131 조세심판원 2026 우수심판례 대국민 투표(교보문고 5만원 10명·네이버페이 1만원 100명, ~12-17, 선정 이유 각 100자 이상 작성),
+     e132 대한민국 정부 국가정상화 프로젝트 캠페인 만족도 조사(편의점 2천원 175명 등, ~12-31, 발표 2027-01-08),
+     e133 KOFICE 홈페이지 이용자 만족도 조사(배민 1만원 10명, ~12-18).
+     제외: 예술경영지원센터 KOPIS 월간공연전산망 만족도(네이버폼 로그인 요구),
+     강원특별자치도 도민 목소리 청취(거주지 선택지가 강원 18개 시·군뿐 — 도민 대상),
+     WISET 과학기술계 DE&I 인식조사(과학기술분야 재직자 한정·소속/직종/직급 78문항),
+     KOFICE NOW 12월호 퀴즈(뉴스레터 구독자 한정), 평택사랑·충주사랑상품권 등 지역상품권 이벤트.
+     새 5건은 BASELINE 병합으로 추가되고 기존 항목의 상태는 바꾸지 않는다. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
