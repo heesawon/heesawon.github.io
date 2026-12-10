@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=63;
+var VERSION=64;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1397,6 +1397,7 @@ var BASELINE={
     {id:'e131',date:'2026-12-10',type:'투표',name:'조세심판원 2026 우수심판례 대국민 투표 이벤트',prize:'교보문고 기프트카드 5만원권 (10명)·네이버페이 1만원권 (100명)·50만원 상당 상품권 (우수작 1명)',announce:'투표 종료 후 1주일 이내',status:'응모 완료',url:'https://form.naver.com/response/Ab8mFY6c0tH'},
     {id:'e132',date:'2026-12-10',type:'설문',name:'대한민국 정부 「국가정상화 프로젝트」 캠페인 만족도 조사',prize:'장보기 상품권 1만원 (5명)·문화상품권 5천원 (20명)·편의점 이용권 2천원 (175명)',announce:'2027-01-08 개별 안내',status:'응모 완료',url:'https://form.naver.com/response/ELzF1DEjgGU'},
     {id:'e133',date:'2026-12-10',type:'설문',name:'한국국제문화교류진흥원(KOFICE) 홈페이지 이용자 만족도 조사',prize:'배달의민족 모바일 상품권 1만원권 (10명)',announce:'공지 미기재',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeHh5yNCw_xxuiw2MmbQ1ATjAsjLOcsoMd_7tWxmbJVgi9FXg/viewform'}
+    {id:'e134',date:'2026-12-11',type:'퀴즈',name:'창원문화재단 웹진 「문화누리」 12월호 오픈북 퀴즈 이벤트',prize:'커피 쿠폰 (5명)',announce:'개별 연락',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSec4CTTt5q8onjor__kqrpEfRxAGuwsQy72a3lrbOaYg2m9Pw/viewform'},
   ]
 };
 
@@ -2239,6 +2240,8 @@ function migrate(s){
       if(e&&lost63[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v64: 2026-12-11 아침 신규 응모 1건 추가 — 창원문화재단 웹진 「문화누리」 12월호 오픈북 퀴즈(e134).
+     상태 변경은 없어 BASELINE 병합만으로 저장본에 반영된다. 총 134건 / 대기 76 / 당첨 2 / 미당첨 56. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
