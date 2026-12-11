@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=65;
+var VERSION=66;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1398,6 +1398,11 @@ var BASELINE={
     {id:'e132',date:'2026-12-10',type:'설문',name:'대한민국 정부 「국가정상화 프로젝트」 캠페인 만족도 조사',prize:'장보기 상품권 1만원 (5명)·문화상품권 5천원 (20명)·편의점 이용권 2천원 (175명)',announce:'2027-01-08 개별 안내',status:'응모 완료',url:'https://form.naver.com/response/ELzF1DEjgGU'},
     {id:'e133',date:'2026-12-10',type:'설문',name:'한국국제문화교류진흥원(KOFICE) 홈페이지 이용자 만족도 조사',prize:'배달의민족 모바일 상품권 1만원권 (10명)',announce:'공지 미기재',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeHh5yNCw_xxuiw2MmbQ1ATjAsjLOcsoMd_7tWxmbJVgi9FXg/viewform'}
     {id:'e134',date:'2026-12-11',type:'퀴즈',name:'창원문화재단 웹진 「문화누리」 12월호 오픈북 퀴즈 이벤트',prize:'커피 쿠폰 (5명)',announce:'개별 연락',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSec4CTTt5q8onjor__kqrpEfRxAGuwsQy72a3lrbOaYg2m9Pw/viewform'},
+    {id:'e135',date:'2026-12-12',type:'퀴즈',name:'행정안전부 풍수해·지진재해보험 OX 퀴즈',prize:'편의점 모바일상품권 5,000원 상당 (1,000명)',announce:'발표·발송 2026-12-18 이내',status:'응모 완료',url:'https://forms.gle/wzn71zHLtx8abAsC9'},
+    {id:'e136',date:'2026-12-12',type:'이벤트',name:'서울 노원구 「마음건강으로 말해요! 4행시 챌린지」',prize:'건강 간식 기프티콘 (200명)',announce:'2026-12-15',status:'응모 완료',url:'https://form.naver.com/response/2nksVwSEKBu'},
+    {id:'e137',date:'2026-12-12',type:'설문',name:'대구 동구 2026 SNS 만족도 조사',prize:'스타벅스 커피 기프티콘 (100명)',announce:'2026-12-17',status:'응모 완료',url:'https://form.naver.com/response/GhwLDjRGJCO'},
+    {id:'e138',date:'2026-12-12',type:'퀴즈',name:'전남광주통합특별시 북구 제44회 정책퀴즈',prize:'모바일 상품권 5,000원 상당 (인원 미공지)',announce:'2026-12-14',status:'응모 완료',url:'https://bukgu.gwangju.kr/policyQuizForm.es?mid=a10202140100&pq_seq=289'},
+    {id:'e139',date:'2026-12-12',type:'퀴즈',name:'대구광역시 금주의 퀴즈 제382회',prize:'모바일 상품권 5,000원 상당 (10명)',announce:'2026-12-14',status:'응모 완료',url:'https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=382'}
   ]
 };
 
@@ -2258,6 +2263,12 @@ function migrate(s){
     (s.events||[]).forEach(function(e){
       if(e&&lost65[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
+  }
+  /* v66: 2026-12-12 아침 신규 응모 5건 추가 — e135 행정안전부 풍수해·지진재해보험 OX 퀴즈(1,000명),
+     e136 노원구 마음건강 4행시, e137 대구 동구 SNS 만족도, e138 전남광주 북구 제44회 정책퀴즈, e139 대구 금주의 퀴즈 제382회.
+     상태 변경은 없어 BASELINE 병합만으로 저장본에 반영된다. 총 139건 / 대기 77 / 당첨 2 / 미당첨 60. */
+  if(v<66){
+    /* 상태 변경 없음 — 신규 5건은 위 BASELINE 병합으로 저장본에 들어온다. */
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
