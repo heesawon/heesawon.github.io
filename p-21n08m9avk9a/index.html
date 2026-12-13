@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=68;
+var VERSION=69;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1408,7 +1408,10 @@ var BASELINE={
     {id:'e142',date:'2026-12-13',type:'설문',name:'전쟁기념사업회 <전쟁기념관> 2026 WITH YOUR PERSPECTIVE 독자 의견 설문',prize:'배달의민족 상품권 5만원권 (10명)',announce:'2026-12-22',status:'응모 완료',url:'https://form.naver.com/response/CpaIiWRnHsP'},
     {id:'e143',date:'2026-12-13',type:'설문',name:'경기도의회 홈페이지 만족도 설문조사',prize:'커피 기프티콘 (100명)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/JW5aCRYrKp9'},
     {id:'e144',date:'2026-12-13',type:'설문',name:'사립학교교직원연금공단 2026년도 홍보성과측정 종합 설문조사',prize:'투썸플레이스 아이스 아메리카노 R (300명)',announce:'2026-12-22',status:'응모 완료',url:'https://forms.gle/q7399PDVAKc5PD7v6'},
-    {id:'e145',date:'2026-12-13',type:'퀴즈',name:'국민연금공단 새 단장 기념 초성 퀴즈 (정답 온에어)',prize:'다이소 모바일 금액권 5,000원 (60명)',announce:'12월 중 개별 발송',status:'응모 완료',url:'https://form.naver.com/response/Gnh9pnSDruM'}
+    {id:'e145',date:'2026-12-13',type:'퀴즈',name:'국민연금공단 새 단장 기념 초성 퀴즈 (정답 온에어)',prize:'다이소 모바일 금액권 5,000원 (60명)',announce:'12월 중 개별 발송',status:'응모 완료',url:'https://form.naver.com/response/Gnh9pnSDruM'},
+    {id:'e146',date:'2026-12-13',type:'설문',name:'2026년 충남문화포털 이용자 만족도 조사 및 경품 이벤트',prize:'투썸플레이스 아이스 아메리카노 R (460명)',announce:'2026-12-15',status:'응모 완료',url:'https://forms.gle/1GY2c93x1FhA7T7d6'},
+    {id:'e147',date:'2026-12-13',type:'설문',name:'2026년 소방청 공식 SNS 채널 만족도 조사',prize:'메가커피·GS25·올리브영 상품권 (총 590명)',announce:'2026-12-21',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfd1C9H_M4OdW8VG-vbbU8x9KqAgVFf-rjcPQkXvwAv7NmZwg/viewform'},
+    {id:'e148',date:'2026-12-13',type:'설문',name:'한국과학창의재단 사이언스올 이용 만족도 조사 EVENT (성인용)',prize:'네이버페이 2만원 (10명)·5천원 (200명)',announce:'2026-12-16',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfVcVA6Yd4877LqaArsSL-1pgCQaSXeMXyQk-kcSy-UgGfLXQ/viewform'}
   ]
 };
 
@@ -2293,6 +2296,12 @@ function migrate(s){
       if(e&&lost67[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v68: 2026-12-13 아침 신규 응모 6건 추가(e140~e145) — 상태 변경 없어 BASELINE 병합만으로 반영.
+     총 145건 / 대기 77 / 당첨 2 / 미당첨 66. */
+  /* v69: 2026-12-13 오후 구글 로그인 필수 설문 3건 대리 응모 완료 — e146 2026년 충남문화포털 이용자 만족도(투썸 460명,
+     발표 12-15), e147 2026년 소방청 공식 SNS 채널 만족도(메가커피·GS25·올리브영 총 590명, 발송 12-21),
+     e148 한국과학창의재단 사이언스올 만족도(성인용, 네이버페이 2만원 10명·5천원 200명, 발표 12-16).
+     세 건 모두 구글 계정(heeonly.zip@gmail.com) 로그인 필수 · 제출 완료 화면 확인. 상태 변경 없음. 총 148건 / 대기 80 / 당첨 2 / 미당첨 66. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
