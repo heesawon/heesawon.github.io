@@ -2306,14 +2306,21 @@ function migrate(s){
   /* v70: 2026-12-13 저녁 — 네이버 쇼핑 '쥬스투클렌즈 무료체험 이벤트' 사용자 직접 지원 완료(e149, 수분/톤업 선크림 또는
      PDRN 앰플/리버스크림 총 300명, 발표 2026-12-21 17:00 네이버 회원정보 이메일·SMS 및 쇼핑 MY > 무료체험).
      상태 변경 없음. 총 149건 / 대기 81 / 당첨 2 / 미당첨 66.
-     ⚠ 요청 밖 수정: v64에서 e133 줄 끝 쉼표가 빠진 채 e134가 뒤에 붙어 BASELINE 스크립트 전체가 SyntaxError로
-        실행되지 않던 문제(라이브 v69 화면이 정적 미리보기로만 표시)를 이번 v70에서 함께 고쳤다. */
+     ⚠ 요청 밖 수정 1: v64에서 e133 줄 끝 쉼표가 빠진 채 e134가 뒤에 붙어 BASELINE 스크립트 전체가 SyntaxError로
+        실행되지 않던 문제(라이브 v69 화면이 정적 미리보기로만 표시)를 이번 v70에서 함께 고쳤다.
+     ⚠ 요청 밖 수정 2: 2026-12-09 발표분 미당첨 확정 4건(e54 경기관광공사·e91 남양주시 연말정산·e108 지역문화진흥원·
+        e112 인천교통공사)이 BASELINE에서만 '미당첨'으로 바뀌고 마이그레이션이 없어 기존 저장본에는 '응모 완료'로 남아 있었다.
+        v65에서 e17·e19·e84·e90을 정리할 때 빠진 4건이라 여기서 함께 맞춘다(증거: notes.md 12-09 명단 대조). */
   if(v<70){
     if(!Array.isArray(s.events))s.events=[];
     var have70={};
     s.events.forEach(function(e){if(e&&e.id)have70[e.id]=1;});
     deep(BASELINE).events.forEach(function(e){
       if(!have70[e.id])s.events.push(deep(e));
+    });
+    var lost70={e54:1,e91:1,e108:1,e112:1};
+    s.events.forEach(function(e){
+      if(e&&lost70[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
