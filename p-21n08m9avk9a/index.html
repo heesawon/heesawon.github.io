@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=70;
+var VERSION=71;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1196,7 +1196,9 @@ var BASELINE={
     /* v44: 종료된 부업 — 당근 위탁 판매(수업 투자 70만 · 총수입 207만 · 이익 137만) */
     {id:'c14',name:'당근 위탁 판매',bg:'#FDEBD3',fg:'#8A5A1E',status:'ended'},
     /* v54: AI 스톡이미지 — 미리캔버스·스톡 플랫폼에 AI 이미지를 배치 업로드 (12/4 20개 승인 · 투자 0) */
-    {id:'c16',name:'AI 스톡이미지',bg:'#E3E8EC',fg:'#3E5566',pin:true}
+    {id:'c16',name:'AI 스톡이미지',bg:'#E3E8EC',fg:'#3E5566',pin:true},
+    /* v71: 스타일씨 구매평 체험단 — 쇼핑몰 포토리뷰(구매평) 체험단. 무자본 시작(12/13 가입·투자 0) */
+    {id:'c17',name:'스타일씨 구매평 체험단',bg:'#FCE3E3',fg:'#9A3B3B',pin:true}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1215,7 +1217,9 @@ var BASELINE={
     /* v48: 명품 리셀 — 샤넬·필리핀 소싱 누적 투자 300만 원 · 회수 797만 원(순이익 +497만) */
     c3:{initial:3000000,memo:'샤넬·필리핀 소싱 투자 · 정산 완료 · 재고 3점 판매 대기',start:'',startSrc:'none'},
     /* v54: AI 스톡이미지 — 무자본 시작(투자 0·수익 0) · 2026-12-04 20개 승인 */
-    c16:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'}},
+    c16:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'},
+    /* v71: 스타일씨 구매평 체험단 — 무자본(투자 0·수익 0) · 2026-12-13 카카오 간편가입 */
+    c17:{initial:0,memo:'구매평 체험단 주력 · 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산',start:'2026-12-13',startSrc:'user'}},
   /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
   bookings:[
     {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
@@ -2322,6 +2326,26 @@ function migrate(s){
     s.events.forEach(function(e){
       if(e&&lost70[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
+  }
+  /* v71: 스타일씨 구매평 체험단 부업 추가 — 2026-12-13 카카오 간편가입으로 시작(투자 0 · 수익 0).
+     쇼핑몰(네이버·쿠팡 등) 포토리뷰만 남기면 되는 구매평형 체험단이라 블로그 지수 없이도 지원 가능,
+     목표는 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산. 무자본이라 pin으로 목록에 고정한다.
+     id는 c17(c15는 v48에서 정리된 필리핀 리셀 id, c16은 AI 스톡이미지). 기존 부업·수익·응모 기록은 그대로 두고
+     없을 때만 채운다. 응모 건수는 변동 없음(총 149 / 대기 81 / 당첨 2 / 미당첨 66). */
+  if(v<71){
+    if(!Array.isArray(s.categories))s.categories=deep(BASELINE).categories;
+    if(!catDeleted(s,'c17','스타일씨 구매평 체험단')){
+      var hasC71=false;
+      s.categories.forEach(function(c){if(c&&(c.id==='c17'||c.name==='스타일씨 구매평 체험단'))hasC71=true;});
+      if(!hasC71)s.categories.push(deep(BASELINE.categories).filter(function(c){return c.id==='c17';})[0]);
+    }
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    if(!s.invest.c17||typeof s.invest.c17!=='object')s.invest.c17=deep(BASELINE.invest.c17);
+    var r71=s.invest.c17;
+    if(typeof r71.initial!=='number')r71.initial=0;
+    if(typeof r71.memo!=='string')r71.memo='';
+    if(typeof r71.start!=='string')r71.start='';
+    if(typeof r71.startSrc!=='string')r71.startSrc='';
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);

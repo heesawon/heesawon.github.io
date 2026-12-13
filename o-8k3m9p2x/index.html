@@ -989,6 +989,11 @@ window.SIDE_HUSTLES = [
     note:"AI 이미지를 스톡·디자인 플랫폼에 배치 업로드 · 12/4 20개 승인",
     next:"승인분 판매 채널 정리 → 다음 20개 배치 준비", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
 
+  { id:"stylec-review", name:"스타일씨 구매평 체험단", emoji:"✍️", tone:"rose", status:"running",
+    platform:"STYLE C · 쇼핑몰 포토리뷰 체험단 · 12/13 카카오 간편가입", metric:"0원 / 페이백", metricLabel:"무자본 · 공고 매일 지원",
+    note:"블로그 지수 없이 구매평(포토리뷰)만으로 참여 · 0원·페이백 공고 매일 지원",
+    next:"첫 당첨 및 포토리뷰 정산", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
+
   { id:"budachacha", name:"부다차차 인스타툰", emoji:"🎨", tone:"lilac", status:"prep",
     platform:"Instagram · s-9m4k7p2x", metric:"EP.03", metricLabel:"3편 15컷 제작 완료",
     note:"직장인 N잡·재테크 주제 · 손그림체 확정 대기",
@@ -1130,6 +1135,16 @@ window.SIDE_HUSTLES = [
   Object.keys(GOAL_SEED_20261204).forEach(function(gid){
     if (goalSeeds.indexOf(gid) !== -1) return;
     if (typeof goals[gid] !== "string" || !goals[gid]) goals[gid] = GOAL_SEED_20261204[gid];
+    goalSeeds.push(gid);
+    writeJSON(GOAL_KEY, goals);
+    writeJSON(SEED_KEY, goalSeeds);
+  });
+
+  /* 2026-12-13: 스타일씨 구매평 체험단 카드가 처음 들어올 때 1차 목표 예시를 한 번만 채운다. */
+  var GOAL_SEED_20261213 = { "stylec-review": "구매평 체험단 주력 · 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산" };
+  Object.keys(GOAL_SEED_20261213).forEach(function(gid){
+    if (goalSeeds.indexOf(gid) !== -1) return;
+    if (typeof goals[gid] !== "string" || !goals[gid]) goals[gid] = GOAL_SEED_20261213[gid];
     goalSeeds.push(gid);
     writeJSON(GOAL_KEY, goals);
     writeJSON(SEED_KEY, goalSeeds);
