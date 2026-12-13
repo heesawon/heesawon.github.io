@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=72;
+var VERSION=73;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1424,7 +1424,8 @@ var BASELINE={
     {id:'e154',date:'2026-12-14',type:'설문',name:'2026 문화예술 홍보 서포터즈 「문화G기」 시민 만족도 조사 (김포문화재단)',prize:'스타벅스 커피쿠폰 1만원권 (40명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScX2nrqzgvsZf4jwA3GD9lLhONrRNbaKXcuZ3ts8pFLLuWBsA/viewform'},
     {id:'e155',date:'2026-12-14',type:'설문',name:'2026년 부산일자리정보망 이용자 만족도 조사 (개인회원·비회원)',prize:'할리스 티라미수 기프티콘 (인원 공지 없음)',announce:'2026-12-16',status:'응모 완료',url:'https://form.naver.com/response/CEnpj9G7nlp'},
     {id:'e156',date:'2026-12-14',type:'설문',name:'새만금개발공사 2026년 홈페이지 만족도 조사',prize:'이디야커피 아이스 아메리카노 (60명)',announce:'2026-12-23',status:'응모 완료',url:'https://form.naver.com/response/JwRc40jOXhC'},
-    {id:'e157',date:'2026-12-14',type:'퀴즈',name:'한국광해광업공단 도전! 광업 골든벨 (5문항, 정답 O·X·석회석·핵심광물·광업법)',prize:'커피쿠폰 1만원 상당 (25명)',announce:'개별 연락',status:'응모 완료',url:'https://forms.gle/hfq8ZMkPV4eq1f8r6'}
+    {id:'e157',date:'2026-12-14',type:'퀴즈',name:'한국광해광업공단 도전! 광업 골든벨 (5문항, 정답 O·X·석회석·핵심광물·광업법)',prize:'커피쿠폰 1만원 상당 (25명)',announce:'개별 연락',status:'응모 완료',url:'https://forms.gle/hfq8ZMkPV4eq1f8r6'},
+    {id:'e158',date:'2026-12-14',type:'설문',name:'한국지능정보사회진흥원 내가 추천하는 AI디지털배움터 콘텐츠',prize:'기프티콘 (인원 공지 없음)',announce:'2026-12-21 14:00',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfsvNnUa6wonWw_pUb7aJfhUf60b39zyPan2XNpqYnu9-dhIg/viewform'}
   ]
 };
 
@@ -2355,6 +2356,9 @@ function migrate(s){
     if(typeof r71.start!=='string')r71.start='';
     if(typeof r71.startSrc!=='string')r71.startSrc='';
   }
+  /* v73: 2026-12-14 아침 신규 응모 9건 추가(e150~e158) — e158 한국지능정보사회진흥원 「내가 추천하는 AI디지털배움터 콘텐츠」
+     (기프티콘, ~12.14 18:00, 발표 12-21 14:00)까지 포함. 상태 변경 없음.
+     총 158건 / 대기 90 / 당첨 2 / 미당첨 66. */
   /* v72: 2026-12-14 아침 신규 응모 8건 추가(e150~e157) — 상태 변경 없어 BASELINE 병합만으로 저장본에 반영.
      e150 국립경국대학교 의과대학 신설 기념 퀴즈(아이패드, ~12.14 23:00) · e151 한국쌀산업연합회 2026 쌀력고사 듣기평가
      (네이버페이 5천원 1,000명, 발표 12-17) · e152 대전시설관리공단 경영 우수사례 투표(40명, ~12.16) ·
