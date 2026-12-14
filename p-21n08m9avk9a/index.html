@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=74;
+var VERSION=75;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1425,7 +1425,10 @@ var BASELINE={
     {id:'e155',date:'2026-12-14',type:'설문',name:'2026년 부산일자리정보망 이용자 만족도 조사 (개인회원·비회원)',prize:'할리스 티라미수 기프티콘 (인원 공지 없음)',announce:'2026-12-16',status:'응모 완료',url:'https://form.naver.com/response/CEnpj9G7nlp'},
     {id:'e156',date:'2026-12-14',type:'설문',name:'새만금개발공사 2026년 홈페이지 만족도 조사',prize:'이디야커피 아이스 아메리카노 (60명)',announce:'2026-12-23',status:'응모 완료',url:'https://form.naver.com/response/JwRc40jOXhC'},
     {id:'e157',date:'2026-12-14',type:'퀴즈',name:'한국광해광업공단 도전! 광업 골든벨 (5문항, 정답 O·X·석회석·핵심광물·광업법)',prize:'커피쿠폰 1만원 상당 (25명)',announce:'개별 연락',status:'응모 완료',url:'https://forms.gle/hfq8ZMkPV4eq1f8r6'},
-    {id:'e158',date:'2026-12-14',type:'설문',name:'한국지능정보사회진흥원 내가 추천하는 AI디지털배움터 콘텐츠',prize:'기프티콘 (인원 공지 없음)',announce:'2026-12-21 14:00',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfsvNnUa6wonWw_pUb7aJfhUf60b39zyPan2XNpqYnu9-dhIg/viewform'}
+    {id:'e158',date:'2026-12-14',type:'설문',name:'한국지능정보사회진흥원 내가 추천하는 AI디지털배움터 콘텐츠',prize:'기프티콘 (인원 공지 없음)',announce:'2026-12-21 14:00',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfsvNnUa6wonWw_pUb7aJfhUf60b39zyPan2XNpqYnu9-dhIg/viewform'},
+    {id:'e159',date:'2026-12-15',type:'퀴즈',name:'장애통계데이터포털 11월 방문자 참여 통계 퀴즈 (4문항, 정답 화면돋보기·9차·46.4%·파일별 다운로드)',prize:'모바일 상품권 5,000원 (70명)',announce:'2026-12-16 개별 문자',status:'응모 완료',url:'https://koddi.or.kr/stat/html/user/nosr/evnt/notySrvcEvnt.do'},
+    {id:'e160',date:'2026-12-15',type:'설문',name:'강남문화재단 2026년 12월 홍보 이벤트 만족도 조사',prize:'모바일 기프티콘 (인원 공지 없음)',announce:'2026-12-28 개별 연락',status:'응모 완료',url:'https://form.naver.com/response/JWE3vkc5d1B'},
+    {id:'e161',date:'2026-12-15',type:'퀴즈',name:'행정안전부 내 일상을 바꿔줄 나만의 AI 정부서비스 매칭 테스트 (6문항)',prize:'네이버페이 상품권 1만원 (30명)',announce:'2026-12-16',status:'응모 완료',url:'https://smore.im/quiz/8Uy2HmTFsA'},
   ]
 };
 
@@ -2383,6 +2386,18 @@ function migrate(s){
     var lost74={e78:1,e138:1};
     s.events.forEach(function(e){
       if(e&&lost74[e.id]&&e.status==='응모 완료')e.status='미당첨';
+    });
+  }
+  /* v75: 2026-12-15 아침 신규 응모 3건 추가(e159~e161)
+     e159 장애통계데이터포털 11월 방문자 참여 통계 퀴즈(12-15 마감, 5,000원 70명, 발표 12-16 개별 문자)
+     e160 강남문화재단 12월 홍보 이벤트 만족도 조사(12-14~12-27, 모바일 기프티콘, 발표 12-28 개별 연락)
+     e161 행정안전부 내 일상을 바꿔줄 나만의 AI 정부서비스 매칭 테스트(12-15 마감, 네이버페이 1만원 30명, 발표 12-16)
+     총 161건 / 대기 91 / 당첨 2 / 미당첨 68. */
+  if(v<75){
+    var have75={};
+    s.events.forEach(function(e){if(e&&e.id)have75[e.id]=1;});
+    deep(BASELINE).events.forEach(function(e){
+      if(!have75[e.id])s.events.push(deep(e));
     });
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
