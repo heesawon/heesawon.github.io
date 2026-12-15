@@ -3204,6 +3204,8 @@ function stockImgSet(v){
   v=Math.max(0,Math.round(n(v))||0);
   var q=stockImgOf();
   q.cum=v;
+  /* 직접 설정은 누적을 입력한 숫자로 바로 맞추는 것이라, 오늘 더한 개수도 지금 숫자에 포함된 것으로 본다 */
+  q.byDay[todayISO()]=0;
   q.updatedAt=new Date().toISOString();
   stockImgSync();
   return true;
