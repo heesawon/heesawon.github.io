@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=78;
+var VERSION=79;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1438,6 +1438,8 @@ var BASELINE={
     {id:'e159',date:'2026-12-15',type:'퀴즈',name:'장애통계데이터포털 11월 방문자 참여 통계 퀴즈 (4문항, 정답 화면돋보기·9차·46.4%·파일별 다운로드)',prize:'모바일 상품권 5,000원 (70명)',announce:'2026-12-16 개별 문자',status:'응모 완료',url:'https://koddi.or.kr/stat/html/user/nosr/evnt/notySrvcEvnt.do'},
     {id:'e160',date:'2026-12-15',type:'설문',name:'강남문화재단 2026년 12월 홍보 이벤트 만족도 조사',prize:'모바일 기프티콘 (인원 공지 없음)',announce:'2026-12-28 개별 연락',status:'응모 완료',url:'https://form.naver.com/response/JWE3vkc5d1B'},
     {id:'e161',date:'2026-12-15',type:'퀴즈',name:'행정안전부 내 일상을 바꿔줄 나만의 AI 정부서비스 매칭 테스트 (6문항)',prize:'네이버페이 상품권 1만원 (30명)',announce:'2026-12-16',status:'응모 완료',url:'https://smore.im/quiz/8Uy2HmTFsA'},
+    {id:'e162',date:'2026-12-16',type:'설문',name:'가톨릭신문 가톨릭 POLL 12월 설문조사 (연말, 누구에게 따뜻한 마음을 전하고 싶으신가요)',prize:'커피 쿠폰 (인원 공지 없음)',announce:'2026-12-27 신문 게재',status:'응모 완료',url:'https://form.naver.com/response/AZD56H6v5ni'},
+    {id:'e163',date:'2026-12-16',type:'설문',name:'산업연구원 2026 홈페이지 제2차 만족도 조사',prize:'음료권 모바일쿠폰 (50명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform'},
   ]
 };
 
@@ -2409,6 +2411,11 @@ function migrate(s){
       if(!have75[e.id])s.events.push(deep(e));
     });
   }
+  /* v79: 2026-12-16 아침 부업 루틴 — 공공기관 설문 신규 응모 2건 추가(e162·e163). 상태 변경 없음(BASELINE 병합만).
+     · e162 가톨릭신문 가톨릭 POLL 12월 설문(form.naver.com/response/AZD56H6v5ni, 로그인 없음, 12-16 23:59 마감, 커피 쿠폰 추첨, 결과 12-27 지면)
+     · e163 산업연구원 2026 홈페이지 제2차 만족도 조사(구글폼, 로그인 없이 제출, 12-16 마감, 음료권 50명)
+     · 미채택: 경기도농수산진흥원 10대 사업 수요조사(폼 접속은 되나 문항 미표시), 인천교통공사 굿즈 투표(네이버 로그인 필요),
+       한국수산자원공단 콘텐츠 만족도(SNS 경유 미션), 국가기록원·지역N문화(이용 이력 전제). 총 163건 / 대기 84 / 당첨 2 / 미당첨 77. */
   /* v76: 2026-12-15 저녁 당첨 확인 — 미당첨 9건 확정. 신규 응모 없음.
      · 공개 명단 대조(5건): e139 대구 금주의 퀴즈 제382회(10명, 12-14 게시 — 김*원·8048 없음, 8084는 다른 번호)
        e117 국무총리실 SNS 만족도(블로그 공식글 550명 전량 — 8048 없음) e136 노원구 마음건강 4행시(누리집 공지 258번, 명단 이미지 — 8048 없음)
