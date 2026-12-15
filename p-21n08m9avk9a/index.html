@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=77;
+var VERSION=78;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1219,7 +1219,7 @@ var BASELINE={
     /* v48: 명품 리셀 — 샤넬·필리핀 소싱 누적 투자 300만 원 · 회수 797만 원(순이익 +497만) */
     c3:{initial:3000000,memo:'샤넬·필리핀 소싱 투자 · 정산 완료 · 재고 3점 판매 대기',start:'',startSrc:'none'},
     /* v54: AI 스톡이미지 — 무자본 시작(투자 0·수익 0) · 2026-12-04 20개 승인 */
-    c16:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'},
+    c16:{initial:0,memo:'누적 40개 승인 · 1회 제출 한도 100개',start:'2026-12-04',startSrc:'user'},
     /* v71: 스타일씨 구매평 체험단 — 무자본(투자 0·수익 0) · 2026-12-13 카카오 간편가입 */
     c17:{initial:0,memo:'구매평 체험단 주력 · 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산',start:'2026-12-13',startSrc:'user'},
     /* v77: 쿠팡 파트너스 — 무자본(투자 0) · 2026-12-15 122,710원 입금 기록 */
@@ -1234,9 +1234,12 @@ var BASELINE={
   stock:[
     {id:'st1',cat:'c3',name:'가브리엘 호보백',qty:2,cost:0,memo:'판매 대기'},
     {id:'st2',cat:'c3',name:'샤넬 백팩 (내장칩)',qty:1,cost:0,memo:'판매 대기'},
-    /* v54: AI 스톡이미지 — 12/4 승인 완료분 20개 (매입가 없음) */
-    {id:'st3',cat:'c16',name:'AI 스톡이미지 승인본',qty:20,cost:0,memo:'12/4 승인 · 판매·업로드 대기'}
+    /* v54: AI 스톡이미지 — 승인 완료분 (매입가 없음) · v78: 수량은 누적 카운터(stockImg.cum)를 따라간다 */
+    {id:'st3',cat:'c16',name:'AI 스톡이미지 승인본',qty:40,cost:0,memo:'누적 40개 승인 · 1회 한도 100개'}
   ],
+  /* v78: AI 스톡이미지 누적 카운터 — 사용자가 숫자를 넣어 쌓는 값.
+     cum: 누적 승인 개수 · limit: 한 번에 제출/승인되는 100개 · byDay: 날짜별로 더한 개수 · updatedAt: 마지막 입력 시각 */
+  stockImg:{cum:40,limit:100,byDay:{},updatedAt:''},
   /* v49: lump:1 = 발생 월이 특정되지 않은 기존 누적 기록. 월별 결산에서 「기간 미지정」으로 따로 모은다.
      날짜를 실제 발생 월로 바꾸면 saveRecord에서 이 표시가 풀린다. */
   ledger:[
@@ -2436,6 +2439,30 @@ function migrate(s){
     s.ledger.forEach(function(e){if(e&&(e.id==='l77cp'||(e.cat==='c18'&&n(e.revenue)>0)))have77=true;});
     if(!have77)s.ledger.push({id:'l77cp',date:'2026-12-15',cat:'c18',desc:'쿠팡 파트너스 수익 (12/15 입금)',revenue:122710,expense:0,memo:'122,710원 입금 · 12월 결산 반영',createdAt:'2026-12-15T12:27:00.000Z',lump:0});
   }
+  /* v78: AI 스톡이미지 — 한 번에 100개씩 올라가고 지금 누적 승인 40개. 누적 개수를 숫자로 입력하는 카운터를 붙인다.
+     재고 항목(st3)·투자 메모의 수량은 카운터 값을 그대로 따라가게 맞춰서 두 곳이 다른 숫자를 보이지 않게 한다.
+     이미 카운터를 쓴 기기라면(stockImg.cum 있음) 사용자가 넣은 값을 그대로 둔다. */
+  if(v<78){
+    if(!s.stockImg||typeof s.stockImg!=='object'||Array.isArray(s.stockImg))s.stockImg={cum:40,limit:100,byDay:{},updatedAt:''};
+    var si=s.stockImg;
+    if(typeof si.cum!=='number'||!isFinite(si.cum))si.cum=40;
+    si.cum=Math.max(0,Math.round(si.cum));
+    if(typeof si.limit!=='number'||!(si.limit>0))si.limit=100;
+    si.limit=Math.max(1,Math.round(si.limit));
+    if(!si.byDay||typeof si.byDay!=='object'||Array.isArray(si.byDay))si.byDay={};
+    if(typeof si.updatedAt!=='string')si.updatedAt='';
+    if(!Array.isArray(s.stock))s.stock=[];
+    var st78=null;
+    s.stock.forEach(function(x){if(x&&(x.id==='st3'||(x.cat==='c16'&&x.name==='AI 스톡이미지 승인본')))st78=x;});
+    if(!st78&&!catDeleted(s,'c16','AI 스톡이미지')){
+      st78={id:'st3',cat:'c16',name:'AI 스톡이미지 승인본',qty:si.cum,cost:0,memo:''};
+      s.stock.push(st78);
+    }
+    if(st78){st78.qty=si.cum;st78.memo='누적 승인 '+si.cum+'개 · 1회 한도 '+si.limit+'개';}
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    if(!s.invest.c16||typeof s.invest.c16!=='object')s.invest.c16={initial:0,memo:'',start:'2026-12-04',startSrc:'user'};
+    s.invest.c16.memo='누적 '+si.cum+'개 승인 · 1회 제출 한도 '+si.limit+'개';
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -2871,12 +2898,14 @@ function investRow(s){
     :(s.settled?'<span class="pill done">정산 완료</span>'
     :(has?(s.status==='done'?'<span class="pill done">회수 완료 🎉</span>':'<span class="pill rec">회수 중 '+Math.min(999,Math.round(s.rate))+'%</span>')
     :(s.prep?'<span class="pill free">준비중</span>':(stk.length?'<span class="pill free">재고 '+stockQty(stk)+'점</span>':'<span class="pill free">무자본</span>'))));
+  /* v78: AI 스톡이미지는 재고가 아니라 누적 승인 개수로 보여 준다 */
+  if(s.cid==='c16')pill='<span class="pill free">누적 '+fmt(stockImgOf().cum)+'개</span>';
   var bar=(has&&s.rate>0)?'<span class="inv-bar"><i style="width:'+Math.min(100,s.rate)+'%;background:'+(s.status==='done'?'var(--up)':'var(--accent)')+'"></i></span>':'';
   var foot='<span class="inv-foot"><span>수익 기록 <b>'+s.ledgerN+'건</b></span>';
   if(s.span)foot+='<i></i><span>하루</span><b class="'+(s.netPerDay>0?'up':'')+'">'+signedWon(Math.round(s.netPerDay))+'</b>';
   if(s.threadRec>0)foot+='<i></i><span>쓰레드 ₩'+money(s.threadRec)+'</span>';
   if(s.ended)foot+='<i></i><span>종료된 부업</span>';
-  if(has&&stk.length)foot+='<i></i><span>재고 '+stockQty(stk)+'점</span>';
+  if(has&&stk.length&&s.cid!=='c16')foot+='<i></i><span>재고 '+stockQty(stk)+'점</span>';
   foot+='</span>';
   return '<button class="inv" data-act="edit-invest" data-id="'+esc(s.cid)+'" aria-label="'+esc(s.name)+' 시작일·투자금 수정">'+
     '<span class="inv-top"><span class="inv-n"><i style="background:'+esc(s.fg)+'"></i>'+esc(s.name)+'</span>'+pill+'</span>'+
@@ -3127,6 +3156,91 @@ function stockSection(){
   return html;
 }
 
+/* ---------- v78: AI 스톡이미지 누적 카운터 ----------
+   한 번 제출/승인이 100개씩이고, 지금 누적 승인이 몇 개인지를 숫자로 쌓는 곳.
+   값은 state.stockImg.cum 하나만 보고, 재고 항목(st3)·투자 메모가 이 값을 따라간다. */
+function stockImgOf(){
+  var q=state.stockImg;
+  if(!q||typeof q!=='object'||Array.isArray(q)){
+    state.stockImg={cum:40,limit:100,byDay:{},updatedAt:''};
+    q=state.stockImg;
+  }
+  if(typeof q.cum!=='number'||!isFinite(q.cum))q.cum=40;
+  q.cum=Math.max(0,Math.round(q.cum));
+  if(typeof q.limit!=='number'||!(q.limit>0))q.limit=100;
+  q.limit=Math.max(1,Math.round(q.limit));
+  if(!q.byDay||typeof q.byDay!=='object'||Array.isArray(q.byDay))q.byDay={};
+  if(typeof q.updatedAt!=='string')q.updatedAt='';
+  return q;
+}
+function stockImgToday(q){return Math.max(0,n((q||stockImgOf()).byDay[todayISO()]));}
+function stockImgSync(){
+  var q=stockImgOf();
+  (state.stock||[]).forEach(function(x){
+    if(x&&(x.id==='st3'||(x.cat==='c16'&&x.name==='AI 스톡이미지 승인본'))){
+      x.qty=q.cum;
+      x.memo='누적 승인 '+q.cum+'개 · 1회 한도 '+q.limit+'개';
+    }
+  });
+  if(state.invest&&state.invest.c16&&typeof state.invest.c16==='object'){
+    state.invest.c16.memo='누적 '+q.cum+'개 승인 · 1회 제출 한도 '+q.limit+'개';
+  }
+}
+function readSimgInput(){
+  var el=$('#f-simg');
+  return el?Math.max(0,Math.round(n(String(el.value||'').replace(/[^0-9]/g,''))||0)):0;
+}
+function stockImgAdd(k){
+  k=Math.round(n(k))||0;
+  if(!(k>0)){toast('더할 개수를 숫자로 넣어 주세요');return false;}
+  var q=stockImgOf(),d=todayISO();
+  q.cum+=k;
+  q.byDay[d]=stockImgToday(q)+k;
+  q.updatedAt=new Date().toISOString();
+  stockImgSync();
+  return true;
+}
+function stockImgSet(v){
+  v=Math.max(0,Math.round(n(v))||0);
+  var q=stockImgOf();
+  q.cum=v;
+  q.updatedAt=new Date().toISOString();
+  stockImgSync();
+  return true;
+}
+function stockImgSection(){
+  var q=stockImgOf(),today=stockImgToday(q);
+  var html='<section class="sec">'+
+    '<div class="sec-head"><div class="sh-l"><span class="sh-no">01-B</span>'+
+    '<div class="sh-t">AI 스톡이미지</div></div>'+
+    '<div class="sh-meta">누적 <b>'+fmt(q.cum)+'</b>개</div></div>'+
+    '<div class="inv-sum">'+
+      '<div><span>누적 승인</span><b class="up">'+fmt(q.cum)+'개</b></div>'+
+      '<div><span>1회 제출 한도</span><b>'+fmt(q.limit)+'개</b></div>'+
+    '</div>'+
+    '<div class="form-card" style="margin-bottom:0">'+
+      '<div class="field">'+
+        '<label for="f-simg">숫자 입력</label>'+
+        '<div class="amt-wrap">'+
+          '<input type="text" inputmode="numeric" id="f-simg" placeholder="예: 10" autocomplete="off" aria-describedby="f-simg-hint">'+
+          '<span class="cur">개</span>'+
+        '</div>'+
+        '<div class="amt-hint" id="f-simg-hint"></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="q-actions" style="margin-top:9px">'+
+      '<button class="btn-line solid" data-act="simg-add">＋ 추가</button>'+
+      '<button class="btn-line" data-act="simg-set">설정</button>'+
+    '</div>'+
+    '<p class="hint-line">'+
+      (today>0?('오늘 +'+fmt(today)+'개 · '):'')+
+      (q.updatedAt?('마지막 입력 '+timeStr(q.updatedAt)+' · '):'')+
+      '<b>＋ 추가</b>는 입력한 숫자를 누적에 더하고, <b>설정</b>은 입력한 숫자로 누적을 맞춰요.'+
+    '</p>'+
+  '</section>';
+  return html;
+}
+
 /* ---------- 작업실 바로가기 (전용 웹앱 3곳) ---------- */
 var PORTALS=[
   {e:'📈',t:'주식 자동매매',s:'계좌·룰 관리',url:'https://heesawon.github.io/q-5k8m3p7x/'},
@@ -3221,6 +3335,9 @@ function viewHome(){
 
   /* ---------- 01-B 보유 재고 · 판매 대기 (v45) ---------- */
   html+=stockSection();
+
+  /* ---------- 01-B AI 스톡이미지 누적 카운터 (v78) ---------- */
+  html+=stockImgSection();
 
   /* ---------- 01-B 고정수익 (월세·이자) ---------- */
   html+=fixedSection();
@@ -4741,6 +4858,11 @@ function buildSummary(){
     L.push('');
   }
 
+  /* AI 스톡이미지 누적 (v78) — 1회 한도 100개 · 지금 누적 승인 개수 */
+  var sg=stockImgOf(),sgToday=stockImgToday(sg);
+  L.push('■ AI 스톡이미지 누적 승인 '+fmt(sg.cum)+'개 (1회 제출 한도 '+fmt(sg.limit)+'개)'+(sgToday>0?(' · 오늘 +'+fmt(sgToday)+'개'):''));
+  L.push('');
+
   /* 체크리스트 */
   var ctotal=state.checklist.length;
   var cdone=state.checklist.filter(function(x){return x.done;}).length;
@@ -5169,6 +5291,13 @@ document.addEventListener('click',function(ev){
       if(saveFixed(true))openRecordSheet(null,{cat:fxCid});
       break;
     case 'toggle-inv-all':invShowAll=!invShowAll;render(true);break;
+    /* v78: AI 스톡이미지 누적 카운터 — 입력한 숫자를 더하거나(＋ 추가) 그 숫자로 맞춘다(설정) */
+    case 'simg-add':
+      if(stockImgAdd(readSimgInput())){save();render(true);toast('AI 스톡이미지 누적 '+fmt(stockImgOf().cum)+'개로 저장했어요');}
+      break;
+    case 'simg-set':
+      stockImgSet(readSimgInput());save();render(true);toast('AI 스톡이미지 누적을 '+fmt(stockImgOf().cum)+'개로 맞췄어요');
+      break;
     case 'toggle-ended':invShowEnded=!invShowEnded;render(true);break;
     case 'toggle-cat-ended':
       var ecid=id;
@@ -5304,6 +5433,12 @@ document.addEventListener('click',function(ev){
 
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){closeSheet();return;}
+  /* v78: 숫자 입력란에서 Enter — ＋ 추가와 같게 동작 */
+  if(e.key==='Enter'&&e.target&&e.target.id==='f-simg'){
+    e.preventDefault();
+    if(stockImgAdd(readSimgInput())){save();render(true);toast('AI 스톡이미지 누적 '+fmt(stockImgOf().cum)+'개로 저장했어요');}
+    return;
+  }
   if((e.key===' '||e.key==='Enter')&&e.target&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){
     e.preventDefault();
     e.target.click();
@@ -5313,6 +5448,18 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('input',function(ev){
   var t=ev.target;
   if(!t||!t.id)return;
+  /* v78: AI 스톡이미지 — 입력하는 동안 "지금 40개 → 추가하면 50개"를 바로 보여 준다 */
+  if(t.id==='f-simg'){
+    var sd=String(t.value||'').replace(/[^0-9]/g,'').slice(0,6);
+    if(sd!==t.value)t.value=sd;
+    var sh=$('#f-simg-hint');
+    if(sh){
+      var sq=stockImgOf(),sk=Number(sd)||0;
+      sh.textContent=sk?('지금 '+fmt(sq.cum)+'개 → 추가하면 '+fmt(sq.cum+sk)+'개 · 설정하면 '+fmt(sk)+'개'):'';
+      sh.classList.toggle('on',!!sk);
+    }
+    return;
+  }
   var ytk={'f-yt-subs':'subs','f-yt-videos':'videos','f-yt-hours':'hours','f-yt-shorts':'shorts'};
   if(ytk[t.id]){
     var yd=t.value.replace(/[^\d]/g,'').slice(0,10);
