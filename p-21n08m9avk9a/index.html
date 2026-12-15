@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=76;
+var VERSION=77;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1198,7 +1198,9 @@ var BASELINE={
     /* v54: AI 스톡이미지 — 미리캔버스·스톡 플랫폼에 AI 이미지를 배치 업로드 (12/4 20개 승인 · 투자 0) */
     {id:'c16',name:'AI 스톡이미지',bg:'#E3E8EC',fg:'#3E5566',pin:true},
     /* v71: 스타일씨 구매평 체험단 — 쇼핑몰 포토리뷰(구매평) 체험단. 무자본 시작(12/13 가입·투자 0) */
-    {id:'c17',name:'스타일씨 구매평 체험단',bg:'#FCE3E3',fg:'#9A3B3B',pin:true}
+    {id:'c17',name:'스타일씨 구매평 체험단',bg:'#FCE3E3',fg:'#9A3B3B',pin:true},
+    /* v77: 쿠팡 파트너스 — 쓰레드 글 첫 댓글의 쿠팡 링크로 발생한 수익. 사입 없이 시작(투자 0) */
+    {id:'c18',name:'쿠팡 파트너스',bg:'#F2EEDB',fg:'#6E5F20',pin:true}
   ],
   /* v38: 고정수익 — 월세·이자처럼 사입이 없는 현금흐름. 부업 투자금·효율 계산에서는 빼고 따로 보여 준다.
      rent:{monthly(월세),principal(보증금)} · interest:{principal(원금),rate(연 %)} */
@@ -1219,7 +1221,9 @@ var BASELINE={
     /* v54: AI 스톡이미지 — 무자본 시작(투자 0·수익 0) · 2026-12-04 20개 승인 */
     c16:{initial:0,memo:'2026-12-04 20개 승인 완료 (누적 승인 20개)',start:'2026-12-04',startSrc:'user'},
     /* v71: 스타일씨 구매평 체험단 — 무자본(투자 0·수익 0) · 2026-12-13 카카오 간편가입 */
-    c17:{initial:0,memo:'구매평 체험단 주력 · 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산',start:'2026-12-13',startSrc:'user'}},
+    c17:{initial:0,memo:'구매평 체험단 주력 · 0원/페이백 공고 매일 지원 → 첫 당첨 및 포토리뷰 정산',start:'2026-12-13',startSrc:'user'},
+    /* v77: 쿠팡 파트너스 — 무자본(투자 0) · 2026-12-15 122,710원 입금 기록 */
+    c18:{initial:0,memo:'쓰레드 @heesawon_ 글 첫 댓글 쿠팡 링크 · 무자본',start:'',startSrc:''}},
   /* v43: 예약 — 날짜가 잡힌 예정 수익. 회수금·누적 수익 계산에는 넣지 않는다. */
   bookings:[
     {id:'bk1',cat:'c1',date:'2027-01-09',name:'미령 신부님',place:'수원',fee:200000},
@@ -1242,7 +1246,9 @@ var BASELINE={
     {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z',lump:1},
     {id:'l45luxrev',date:'2026-11-30',cat:'c3',desc:'명품 리셀 누적 마진 (샤넬백 등)',revenue:3400000,expense:0,memo:'샤넬백 등 누적 마진 340만 · 재고 3점 보유',createdAt:'2026-11-30T09:10:00.000Z',lump:1},
     {id:'l46phrev',date:'2026-11-30',cat:'c3',desc:'필리핀건 리셀 정산 회수 (원금 300만 + 순이익 157만)',revenue:4570000,expense:0,memo:'원금 300만 회수 + 순이익 157만',createdAt:'2026-11-30T09:15:00.000Z',lump:1},
-    {id:'l47phin',date:'2026-11-30',cat:'c3',desc:'명품 리셀 초기 투자금 (샤넬·필리핀 소싱)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z',lump:1}
+    {id:'l47phin',date:'2026-11-30',cat:'c3',desc:'명품 리셀 초기 투자금 (샤넬·필리핀 소싱)',revenue:0,expense:3000000,memo:'투자 300만',createdAt:'2026-11-30T09:16:00.000Z',lump:1},
+    /* v77: 쿠팡 파트너스 — 2026-12-15 122,710원 입금. 발생 월이 정해진 기록이라 12월 결산에 들어간다 */
+    {id:'l77cp',date:'2026-12-15',cat:'c18',desc:'쿠팡 파트너스 수익 (12/15 입금)',revenue:122710,expense:0,memo:'122,710원 입금 · 12월 결산 반영',createdAt:'2026-12-15T12:27:00.000Z',lump:0}
   ],
   checklist:[
     {id:'k1',group:'공통 셋팅',text:'부업 수입·지출 기록 규칙 정하기 (영수증·캡처 보관 방법)',memo:'매주 일요일 정리',done:false},
@@ -2414,6 +2420,21 @@ function migrate(s){
     s.events.forEach(function(e){
       if(e&&lost76[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
+  }
+  /* v77: 2026-12-15 쿠팡 파트너스 수익 122,710원 입금 — 부업 항목(c18)과 수익 기록(l77cp)을
+     기존 저장 데이터에도 넣는다. 이미 쿠팡 파트너스 기록이 있으면 건너뛰고, 사용자가 지운 부업은 되살리지 않는다. */
+  if(v<77){
+    if(!Array.isArray(s.categories)||!s.categories.length)s.categories=deep(BASELINE.categories);
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    if(!s.invest||typeof s.invest!=='object'||Array.isArray(s.invest))s.invest={};
+    var hasCat18=catDeleted(s,'c18','쿠팡 파트너스');
+    s.categories.forEach(function(c){if(c&&c.id==='c18')hasCat18=true;});
+    if(!hasCat18)s.categories.push({id:'c18',name:'쿠팡 파트너스',bg:'#F2EEDB',fg:'#6E5F20',pin:true});
+    var r77=s.invest.c18;
+    if(!r77||typeof r77!=='object')s.invest.c18={initial:0,memo:'쓰레드 @heesawon_ 글 첫 댓글 쿠팡 링크 · 무자본',start:'',startSrc:''};
+    var have77=false;
+    s.ledger.forEach(function(e){if(e&&(e.id==='l77cp'||(e.cat==='c18'&&n(e.revenue)>0)))have77=true;});
+    if(!have77)s.ledger.push({id:'l77cp',date:'2026-12-15',cat:'c18',desc:'쿠팡 파트너스 수익 (12/15 입금)',revenue:122710,expense:0,memo:'122,710원 입금 · 12월 결산 반영',createdAt:'2026-12-15T12:27:00.000Z',lump:0});
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
