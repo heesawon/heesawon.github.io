@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=80;
+var VERSION=81;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1440,6 +1440,8 @@ var BASELINE={
     {id:'e161',date:'2026-12-15',type:'퀴즈',name:'행정안전부 내 일상을 바꿔줄 나만의 AI 정부서비스 매칭 테스트 (6문항)',prize:'네이버페이 상품권 1만원 (30명)',announce:'2026-12-16',status:'응모 완료',url:'https://smore.im/quiz/8Uy2HmTFsA'},
     {id:'e162',date:'2026-12-16',type:'설문',name:'가톨릭신문 가톨릭 POLL 12월 설문조사 (연말, 누구에게 따뜻한 마음을 전하고 싶으신가요)',prize:'커피 쿠폰 (인원 공지 없음)',announce:'2026-12-27 신문 게재',status:'응모 완료',url:'https://form.naver.com/response/AZD56H6v5ni'},
     {id:'e163',date:'2026-12-16',type:'설문',name:'산업연구원 2026 홈페이지 제2차 만족도 조사',prize:'음료권 모바일쿠폰 (50명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform'},
+    {id:'e164',date:'2026-12-17',type:'설문',name:'영상물등급위원회 「우리 가족 미디어 서약」 캠페인 설문조사 이벤트',prize:'네이버페이 포인트 1만원권 (206명)',announce:'2026-12-21',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScEnR5A2K11BbPC6IqS9OUfgIMxGrkosXcUm49Gj2ADoSOdug/viewform'},
+    {id:'e165',date:'2026-12-17',type:'설문',name:'한국원자력환경공단 2026년 2차 누리집(홈페이지) 만족도 조사',prize:'커피 기프티콘 (인원 공지 없음)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/F4WAPuqiNFq'},
   ]
 };
 
@@ -2491,6 +2493,11 @@ function migrate(s){
       if(e&&lost80[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v81: 2026-12-17 아침 부업 루틴 — 공공기관 설문 신규 응모 2건 추가(e164·e165). 상태 변경 없음(BASELINE 병합만).
+     · e164 영상물등급위원회 「우리 가족 미디어 서약」 캠페인 설문(구글폼, 로그인 없음, 12-18 마감, 네이버페이 1만원 206명, 발표 12-21)
+     · e165 한국원자력환경공단 2026년 2차 누리집 만족도 조사(네이버폼, 로그인 없음, 12-18 마감, 커피 기프티콘)
+     · 미채택: 경기도농수산진흥원 10대 사업(폼은 열리나 모든 입력 비활성=응답 수집 제한), 조달청 조달오락실·한국부동산원 경영전략·KIEP·대구상수도(네이버 로그인 필요),
+       KIEP·대구상수도(인스타 댓글 미션) 등. 총 165건 / 대기 83 / 당첨 2 / 미당첨 80. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
