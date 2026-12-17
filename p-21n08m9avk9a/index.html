@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=82;
+var VERSION=83;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1442,6 +1442,16 @@ var BASELINE={
     {id:'e163',date:'2026-12-16',type:'설문',name:'산업연구원 2026 홈페이지 제2차 만족도 조사',prize:'음료권 모바일쿠폰 (50명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform'},
     {id:'e164',date:'2026-12-17',type:'설문',name:'영상물등급위원회 「우리 가족 미디어 서약」 캠페인 설문조사 이벤트',prize:'네이버페이 포인트 1만원권 (206명)',announce:'2026-12-21',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScEnR5A2K11BbPC6IqS9OUfgIMxGrkosXcUm49Gj2ADoSOdug/viewform'},
     {id:'e165',date:'2026-12-17',type:'설문',name:'한국원자력환경공단 2026년 2차 누리집(홈페이지) 만족도 조사',prize:'커피 기프티콘 (인원 공지 없음)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/F4WAPuqiNFq'},
+    {id:'e166',date:'2026-12-18',type:'퀴즈',name:'한국보훈복지의료공단 보훈공단 핵심가치 초성 퀴즈 이벤트 (정답 존경과 예우)',prize:'카페 금액권 1만원 (인원 미공개)',announce:'미공개',status:'응모 완료',url:'https://form.naver.com/response/aAoXQowT89'},
+    {id:'e167',date:'2026-12-18',type:'퀴즈',name:'하나자산운용 2026 대한민국 펀드대상 올해의 혁신ETF 수상 기념 퀴즈 이벤트',prize:'메가MGC커피 HOT 아메리카노 (200명)',announce:'2027-01-08',status:'응모 완료',url:'https://form.naver.com/response/A6zFJ0uUTg3'},
+    {id:'e168',date:'2026-12-18',type:'퀴즈',name:'하나자산운용 1Q 200커버드콜액티브 ETF 신규 상장 퀴즈 이벤트 (정답 주도산업·주주환원)',prize:'이디야커피 딸기주스 (100명)',announce:'2027-01-08',status:'응모 완료',url:'https://form.naver.com/response/BHYVR6InSQX'},
+    {id:'e169',date:'2026-12-18',type:'퀴즈',name:'부천시 생생부천 · 부천페이 퀴즈 이벤트 (정답 2027년 1월 6일·쓴 만큼 혜택·실시간 캐시백)',prize:'모바일 커피 쿠폰 아메리카노 (100명)',announce:'2026-12-23',status:'응모 완료',url:'https://form.naver.com/response/7f6ZRebqA34'},
+    {id:'e170',date:'2026-12-18',type:'설문',name:'한국어촌어항공단 2차 국가어항 인식도 설문조사',prize:'모바일 커피쿠폰 (35명)',announce:'2026-12-27',status:'응모 완료',url:'https://form.naver.com/response/4NCnNLpiDSS'},
+    {id:'e171',date:'2026-12-18',type:'퀴즈',name:'대구광역시 금주의 퀴즈 제383회 (정답 핫)',prize:'모바일 상품권 5,000원 (10명)',announce:'2026-12-21',status:'응모 완료',url:'https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383'},
+    {id:'e172',date:'2026-12-18',type:'퀴즈',name:'강남구 강남라이프 2026년 12월호 가로세로 낱말퀴즈 (스마트쉼터·전통시장·글로벌빌리지센터·어깨동무장학회)',prize:'이마트 상품권 3만원 (20명)',announce:'2027-01-01 이후',status:'응모 완료',url:'https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html'},
+    {id:'e173',date:'2026-12-18',type:'퀴즈',name:'서울시의회 <서울의회> vol.290 2026년 12월호 웹진 가로세로 낱말퀴즈',prize:'투썸플레이스 떠먹는 아박+아메리카노 (10명)',announce:'2027년 1월호 웹진',status:'응모 완료',url:'https://webzine.smc.seoul.kr/2026/12/event.html'},
+    {id:'e174',date:'2026-12-18',type:'퀴즈',name:'국회예산정책처 2026년 12월 재정퀴즈 (유보통합 완성 목표 시점, 정답 2030년)',prize:'모바일 커피쿠폰 (인원 미표기)',announce:'미표기',status:'응모 완료',url:'https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020'},
+    {id:'e175',date:'2026-12-18',type:'퀴즈',name:'한국여성정책연구원 성인지통계 2026년 12월 퀴즈이벤트 (정답 특정직/51.7·O)',prize:'모바일 문화상품권 (30명)',announce:'2027-01-14',status:'응모 완료',url:'https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html?q_seq=120'},
   ]
 };
 
@@ -2514,6 +2524,20 @@ function migrate(s){
       if(e&&lost82[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v83: 2026-12-18 아침 부업 루틴 — 공공기관 퀴즈·설문 신규 응모 10건 추가(e166~e175). 상태 변경 없음(BASELINE 병합만).
+     · e166 한국보훈복지의료공단 보훈공단 핵심가치 초성 퀴즈(네이버폼, 정답 존경과 예우, 12-18 마감, 카페 1만원)
+     · e167 하나자산운용 2026 대한민국 펀드대상 올해의 혁신ETF 퀴즈(네이버폼, 정답 ① 2025 1Q 미국메디컬AI·2026 1Q 코스닥150채권혼합50액티브, 12-18 마감, 메가커피 200명)
+     · e168 하나자산운용 1Q 200커버드콜액티브 ETF 상장 퀴즈(네이버폼, 정답 주도산업·주주환원, 12-20 마감, 이디야 딸기주스 100명)
+     · e169 부천시 생생부천 '부천페이' 퀴즈(네이버폼, 정답 2027년 1월 6일·쓴 만큼 혜택·실시간 캐시백 지급, 12-20 마감, 아메리카노 100명)
+     · e170 한국어촌어항공단 2차 국가어항 인식도 설문(네이버폼, 12-20 마감, 모바일 커피쿠폰 35명)
+     · e171 대구시 금주의 퀴즈 제383회(정답 핫, 12-20 마감, 모바일 상품권 5천원 10명)
+     · e172 강남라이프 12월호 가로세로 낱말퀴즈(스마트쉼터·전통시장·글로벌빌리지센터·어깨동무장학회, 12-20 마감, 이마트 3만원 20명)
+     · e173 서울시의회 <서울의회> vol.290 웹진 낱말퀴즈(시민·상생협력·책임의정 / 알파쉽·기초의원·도시경쟁력, 12-30 마감, 투썸 아박+아메 10명)
+     · e174 국회예산정책처 12월 재정퀴즈(정답 3. 2030년, 12-31 마감, 모바일 커피쿠폰)
+     · e175 한국여성정책연구원 성인지통계 12월 퀴즈(정답 ② 특정직/51.7·O, 12-31 마감, 문화상품권 30명)
+     · 미채택: 경기도농수산진흥원 10대 사업 수요조사(폼 여전히 입력 비활성=비공개) · 한국교통안전공단 주행거리 통계 설문(구글폼 입력 비활성) · 사천시 맛집 설문(네이버 로그인 필요)
+       · 신한자산운용 SOL ETF 퀴즈(네이버 로그인 필요) · 질병관리청 이달의 건강소식(인스타 댓글 미션) · 한국상하수도협회·군인공제회·인천관광공사·한국농어촌공사·한국건강가정진흥원·순천시·한국잡월드 등('써 본 사람 대상')
+       · 방송통계포털 OX 퀴즈(사이트 504 응답 없음) · 경기도 탐구생활(로그인 필요) · 예산춘추 84호(이메일 접수) 등. 총 175건 / 대기 90 / 당첨 2 / 미당첨 83. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
