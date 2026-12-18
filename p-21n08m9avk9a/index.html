@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=83;
+var VERSION=84;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1243,7 +1243,8 @@ var BASELINE={
   /* v49: lump:1 = 발생 월이 특정되지 않은 기존 누적 기록. 월별 결산에서 「기간 미지정」으로 따로 모은다.
      날짜를 실제 발생 월로 바꾸면 saveRecord에서 이 표시가 풀린다. */
   ledger:[
-    {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 누적 수익 (지난 예식분 일괄 정리)',revenue:1760000,expense:0,memo:'누적 176만 · 순수익 +86만',createdAt:'2026-11-30T09:00:00.000Z',lump:1},
+    /* v84: 2026-12-18 사용자 보고 — 결혼식 사회자 2026 총수익 2,010,000원 (기존 1,760,000원에서 +250,000원) */
+    {id:'l43wedrev',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 2026 누적 수익 (지난 예식분 일괄 정리)',revenue:2010000,expense:0,memo:'누적 201만 · 순수익 +111만',createdAt:'2026-11-30T09:00:00.000Z',lump:1},
     {id:'l43wedinv',date:'2026-11-30',cat:'c1',desc:'결혼식 사회자 초기 투자금 (의상·교육·소품 등)',revenue:0,expense:900000,memo:'누적 투자금 90만',createdAt:'2026-11-30T09:00:00.000Z',lump:1},
     {id:'l44danrev',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 총수입 (종료 · 55+30+65+38+12+7만)',revenue:2070000,expense:0,memo:'총수입 207만 · 이익 137만',createdAt:'2026-11-30T09:05:00.000Z',lump:1},
     {id:'l44daninv',date:'2026-11-30',cat:'c14',desc:'당근 위탁 판매 수업 투자금 (종료)',revenue:0,expense:700000,memo:'투자금 70만',createdAt:'2026-11-30T09:05:00.000Z',lump:1},
@@ -1928,7 +1929,7 @@ function migrate(s){
       if((e.id==='e9'||e.id==='e13'||e.id==='e14'||e.id==='e24'||e.id==='e25'||e.id==='e56'||e.id==='e59')&&e.status==='응모 완료')e.status='미당첨';
     });
   }
-  /* v43: 결혼식 사회자 실적 — 투자금 90만 원 · 누적 수익 176만 원 · 2027 예약 3건(65만 원 예정).
+  /* v43: 결혼식 사회자 실적 — 투자금 90만 원 · 누적 수익(2026 총수익 201만 원, v84 갱신) · 2027 예약 3건(65만 원 예정).
      사용자가 이미 적어 둔 금액·수익 기록이 있으면 덮어쓰지 않고 비어 있는 칸만 채운다. */
   if(v<43){
     if(!Array.isArray(s.bookings))s.bookings=[];
@@ -2538,6 +2539,20 @@ function migrate(s){
      · 미채택: 경기도농수산진흥원 10대 사업 수요조사(폼 여전히 입력 비활성=비공개) · 한국교통안전공단 주행거리 통계 설문(구글폼 입력 비활성) · 사천시 맛집 설문(네이버 로그인 필요)
        · 신한자산운용 SOL ETF 퀴즈(네이버 로그인 필요) · 질병관리청 이달의 건강소식(인스타 댓글 미션) · 한국상하수도협회·군인공제회·인천관광공사·한국농어촌공사·한국건강가정진흥원·순천시·한국잡월드 등('써 본 사람 대상')
        · 방송통계포털 OX 퀴즈(사이트 504 응답 없음) · 경기도 탐구생활(로그인 필요) · 예산춘추 84호(이메일 접수) 등. 총 175건 / 대기 90 / 당첨 2 / 미당첨 83. */
+  /* v84: 2026-12-18 사용자 보고 — 결혼식 사회자 2026 총수익 2,010,000원(기존 1,760,000원 → +250,000원).
+     누적 수익 기록(l43wedrev)을 201만으로 올리고 메모를 맞춘다. 이미 201만 이상이면 건드리지 않는다. */
+  if(v<84){
+    if(!Array.isArray(s.ledger))s.ledger=[];
+    var wed84=null, wedTot84=0;
+    s.ledger.forEach(function(e){if(e&&e.cat==='c1'&&n(e.revenue)>0){wedTot84+=n(e.revenue);if(e.id==='l43wedrev')wed84=e;}});
+    if(!wed84&&wedTot84>0){s.ledger.forEach(function(e){if(!wed84&&e&&e.cat==='c1'&&n(e.revenue)>0)wed84=e;});}
+    if(wed84&&wedTot84<2010000){
+      wed84.revenue=n(wed84.revenue)+(2010000-wedTot84);
+      wed84.desc='결혼식 사회자 2026 누적 수익 (지난 예식분 일괄 정리)';
+      wed84.memo='누적 201만 · 순수익 +111만';
+      wed84.lump=1;
+    }
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
