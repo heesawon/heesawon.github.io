@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=85;
+var VERSION=86;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1453,6 +1453,15 @@ var BASELINE={
     {id:'e173',date:'2026-12-18',type:'퀴즈',name:'서울시의회 <서울의회> vol.290 2026년 12월호 웹진 가로세로 낱말퀴즈',prize:'투썸플레이스 떠먹는 아박+아메리카노 (10명)',announce:'2027년 1월호 웹진',status:'응모 완료',url:'https://webzine.smc.seoul.kr/2026/12/event.html'},
     {id:'e174',date:'2026-12-18',type:'퀴즈',name:'국회예산정책처 2026년 12월 재정퀴즈 (유보통합 완성 목표 시점, 정답 2030년)',prize:'모바일 커피쿠폰 (인원 미표기)',announce:'미표기',status:'응모 완료',url:'https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020'},
     {id:'e175',date:'2026-12-18',type:'퀴즈',name:'한국여성정책연구원 성인지통계 2026년 12월 퀴즈이벤트 (정답 특정직/51.7·O)',prize:'모바일 문화상품권 (30명)',announce:'2027-01-14',status:'응모 완료',url:'https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html?q_seq=120'},
+    {id:'e176',date:'2026-12-19',type:'설문',name:'한국서점연합회 서점ON 2026 서비스 이용자(일반회원) 만족도 조사',prize:'다이소 모바일 상품권 5,000원 (100명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform'},
+    {id:'e177',date:'2026-12-19',type:'설문',name:'문화체육관광부·한국공예디자인문화진흥원 「공공디자인 파일럿」 국민수요 발굴 캠페인 (불편 제보)',prize:'편의점 모바일 금액권 5,000원 (150명)·올리브영 금액권 5만원 (우수 의견 10명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScYElu26Ul6edLGlHMtM34BigwtiXm6VQPHvNdOB5JoGN6fDQ/viewform'},
+    {id:'e178',date:'2026-12-19',type:'설문',name:'한국자동차안전평가연구원 KNCAP 자동차 안전도 평가 설문 (2027 EV5)',prize:'배달의민족 쿠폰 1만원권 (50명)',announce:'2026-12-24 개별 연락',status:'응모 완료',url:'https://newsletter1.cafe24.com/kncap/kia-ev5.html'},
+    {id:'e179',date:'2026-12-19',type:'퀴즈',name:'서울주택도시개발공사 SH 청렴일보 도전! 시민 팩트체커 퀴즈 (정답 시민 의견수렴·모바일 청렴 클린콜·SH 퇴직자의 윤리적 행동지침)',prize:'커피 기프티콘 (100명)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/IMG7wP92VsG'},
+    {id:'e180',date:'2026-12-19',type:'설문',name:'한국소비자원 2026년 국정과제 국민체감도 설문조사',prize:'디지털 온누리상품권 2만원권 (50명)',announce:'당첨자 개별 연락',status:'응모 완료',url:'https://form.naver.com/response/IT7o18tHJUg'},
+    {id:'e181',date:'2026-12-19',type:'설문',name:'한국소비자원 2026년 혁신과제 국민 체감도 조사',prize:'디지털 온누리상품권 2만원권 (60명)',announce:'당첨자 개별 연락',status:'응모 완료',url:'https://form.naver.com/response/78Jo0sCkMwQ'},
+    {id:'e182',date:'2026-12-19',type:'설문',name:'인천광역시 공공디자인 진흥계획 재정비를 위한 설문조사 (시민 대상)',prize:'커피 쿠폰 5,000원 상당 (100명)',announce:'2026-12-28',status:'응모 완료',url:'https://form.naver.com/response/DV4mC0KzNFe'},
+    {id:'e183',date:'2026-12-19',type:'설문',name:'경기도농수산진흥원 2026년 10대 사업 선정 및 2027년 사업 수요조사',prize:'메가MGC커피 아메리카노 (50명)',announce:'2026-12-23',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform'},
+    {id:'e184',date:'2026-12-19',type:'설문',name:'재정경제부 양극화 완화 정책제안 공모',prize:'문화상품권 2만원 상당 (200명)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/Gd9NxO7tNxg'},
   ]
 };
 
@@ -2578,6 +2587,19 @@ function migrate(s){
       if(e&&lost85[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v86: 2026-12-19 아침 부업 루틴 — 공공기관 퀴즈·설문 신규 응모 9건 추가(e176~e184). 상태 변경 없음(BASELINE 병합만).
+     · e176 한국서점연합회 '서점ON' 2026 이용자(일반회원) 만족도 조사(구글폼, 12-20 마감, 다이소 5,000원 100명) — 미이용자 의견 코스로 응답
+     · e177 문체부·한국공예디자인문화진흥원 「공공디자인 파일럿」 국민수요 발굴 캠페인(구글폼, 12-20 마감, 편의점 5천 150명·올리브영 5만 우수 10명)
+     · e178 한국자동차안전평가연구원 KNCAP 자동차 안전도 평가 설문(2027 EV5 페이지 내 설문, 12-22 마감, 배민 1만원 50명, 발표 12-24)
+     · e179 서울주택도시개발공사 SH 청렴일보 도전! 시민 팩트체커 퀴즈(네이버폼, 정답 시민 의견수렴·모바일 청렴 클린콜·SH 퇴직자의 윤리적 행동지침, 12-24 18시 마감, 커피 100명)
+     · e180 한국소비자원 2026년 국정과제 국민체감도 설문조사(네이버폼 2쪽, 12-23 마감, 온누리상품권 2만원 50명)
+     · e181 한국소비자원 2026년 혁신과제 국민 체감도 조사(네이버폼 7쪽, 12-23 마감, 온누리상품권 2만원 60명)
+     · e182 인천시 공공디자인 진흥계획 재정비를 위한 설문조사(시민 대상, 네이버폼 6쪽, 12-23 마감, 커피 5천원 100명, 발표 12-28)
+     · e183 경기도농수산진흥원 2026년 10대 사업 선정 및 2027년 사업 수요조사(구글폼, 전일 입력 비활성 → 오늘 정상 응답, 12-21 마감, 메가커피 50명, 발표 12-23)
+     · e184 재정경제부 양극화 완화 정책제안 공모(네이버폼 11쪽, 12-31 마감, 문화상품권 2만원 200명)
+     · 미채택: 방송통계포털 12월 OX 퀴즈(사이트가 자동화 응모를 차단·AgentBlocked 안내로 미응모) · 성평등가족부 누리집 만족도(비이용자 선택지 없음) · 한국환경공단 에어코리아 만족도(이용 경험 문항에 미이용 선택지 없음)
+       · 인천광역시 누리집 이용 현황·서울문화포털·EBS·커리어넷·정부24 점검 중(14시까지)·소통24(모두의 광장) 7건(로그인 필요) · 남원 IC 명칭변경(남원시민 대상) · C-투어버스(인스타 팔로우 캡처) · 한국수산회 OX(블로그 댓글·네이버 로그인)
+       · 서울투자진흥재단 전략산업 투표(링크드인 프로필 확인) · 서울온 엠보팅(앱 필요) · 아트모아(회원가입) · 한수정 사보·경기도 뉴스레터 퀴즈(사보 열람·구독 필요, 보류) · ACE 미국AI TOP6 Plus 초성 퀴즈(공지 본문 미로드) 등. 총 184건 / 대기 92 / 당첨 2 / 미당첨 90. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
