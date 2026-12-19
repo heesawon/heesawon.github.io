@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=87;
+var VERSION=88;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1462,6 +1462,10 @@ var BASELINE={
     {id:'e182',date:'2026-12-19',type:'설문',name:'인천광역시 공공디자인 진흥계획 재정비를 위한 설문조사 (시민 대상)',prize:'커피 쿠폰 5,000원 상당 (100명)',announce:'2026-12-28',status:'응모 완료',url:'https://form.naver.com/response/DV4mC0KzNFe'},
     {id:'e183',date:'2026-12-19',type:'설문',name:'경기도농수산진흥원 2026년 10대 사업 선정 및 2027년 사업 수요조사',prize:'메가MGC커피 아메리카노 (50명)',announce:'2026-12-23',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform'},
     {id:'e184',date:'2026-12-19',type:'설문',name:'재정경제부 양극화 완화 정책제안 공모',prize:'문화상품권 2만원 상당 (200명)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/Gd9NxO7tNxg'},
+    {id:'e185',date:'2026-12-20',type:'설문',name:'정부24 2026 개선의견 이벤트',prize:'네이버페이 1만원권 (400명)',announce:'2027-01 3주차',status:'응모 완료',url:'https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e425c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY+ndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqozbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA=='},
+    {id:'e186',date:'2026-12-20',type:'투표',name:'대전시설관리공단 2026년 올해의 뉴스 시민투표',prize:'스타벅스 기프티콘 (10명)',announce:'2026-12-21',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScr-tGt-EFD78IUS63Uc8-L-0wYa1Z2YDwimwp7WDzdCnXBJg/viewform'},
+    {id:'e187',date:'2026-12-20',type:'이벤트',name:'교육부 청년의 오늘이 더 빛날 수 있도록 공익캠페인',prize:'투썸플레이스 아메리카노 (100명)',announce:'2026-12-31',status:'응모 완료',url:'https://campaign.daum-kg.net/shineyouth/'},
+    {id:'e188',date:'2026-12-20',type:'이벤트',name:'SK브로드밴드 새로워진 B world 리뉴얼 이벤트',prize:'맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배민 3만원 (106명)',announce:'2027-01 초',status:'응모 완료',url:'https://www.bworld.co.kr/benefit/event/bworld-renewal-entry'},
   ]
 };
 
@@ -2617,6 +2621,12 @@ function migrate(s){
       if(e&&lost87[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v88: 2026-12-20 아침 부업 루틴 — 공공기관·기업 퀴즈·설문 신규 응모 4건 추가(e185~e188). 상태 변경 없음(BASELINE 병합만).
+     · e185 정부24 2026 개선의견 이벤트(행안부 정부24, 로그인 없는 설문, 12-30 마감, 네이버페이 1만원 400명, 발표 2027-01 3주차) — 전날 점검 해소
+     · e186 대전시설관리공단 2026년 올해의 뉴스 시민투표(구글폼, 12-20 마감, 스타벅스 10명, 발표 12-21)
+     · e187 교육부 청년의 오늘이 더 빛날 수 있도록 공익캠페인(다음 x 교육부, 12-27 마감, 투썸 100명, 발표 12-31)
+     · e188 SK브로드밴드 새로워진 B world 리뉴얼 이벤트(로그인 없음, 12-31 마감, 맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배민 3만원 106명, 발표 2027-01 초)
+     · 미채택: 안성시 10대 뉴스 투표(구글폼 입력 비활성) · 금정구가족센터 오행시(부산 한정) · 강원 2027 도민 목소리(거주지 강원 18시군만) · 안양시 건강 연말정산(안양 활동자 한정) · 한국산업인력공단 소통 만족도·비짓강원 SNS·인문360(써 본 사람 대상) · 국가유산진흥원 무형유산 설문·인천교통공사·안산도시공사·수협·도로교통공단(SNS 팔로우·댓글·캡처 미션) · 한국중부발전 비전2040 설문(네이버 로그인) · 행안부 사회연대경제 캠페인(이미지 퀴즈 3종, 시간 관계상 미응모) · 제주관광공사 데이터 한 판·로지텍 어쩌다펭귄(보류). 총 188건 / 대기 93 / 당첨 2 / 미당첨 93. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
