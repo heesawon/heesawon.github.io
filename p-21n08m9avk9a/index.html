@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=89;
+var VERSION=90;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1466,6 +1466,11 @@ var BASELINE={
     {id:'e186',date:'2026-12-20',type:'투표',name:'대전시설관리공단 2026년 올해의 뉴스 시민투표',prize:'스타벅스 기프티콘 (10명)',announce:'2026-12-21',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScr-tGt-EFD78IUS63Uc8-L-0wYa1Z2YDwimwp7WDzdCnXBJg/viewform'},
     {id:'e187',date:'2026-12-20',type:'이벤트',name:'교육부 청년의 오늘이 더 빛날 수 있도록 공익캠페인',prize:'투썸플레이스 아메리카노 (100명)',announce:'2026-12-31',status:'응모 완료',url:'https://campaign.daum-kg.net/shineyouth/'},
     {id:'e188',date:'2026-12-20',type:'이벤트',name:'SK브로드밴드 새로워진 B world 리뉴얼 이벤트',prize:'맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배민 3만원 (106명)',announce:'2027-01 초',status:'응모 완료',url:'https://www.bworld.co.kr/benefit/event/bworld-renewal-entry'},
+    {id:'e189',date:'2026-12-21',type:'설문',name:'한국체육산업개발 분당올림픽스포츠센터 2026년 하반기 올림픽스포츠센터 홍보효과성 설문조사',prize:'배달의민족 1만원권 (40명)',announce:'미공개',status:'응모 완료',url:'https://form.naver.com/response/JP2bBVAwEOb'},
+    {id:'e190',date:'2026-12-21',type:'설문',name:'독립기념관 2026년 독립기념관 홈페이지 만족도 조사',prize:'커피 모바일 기프티콘 (인원 미공개)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/BYiOG26JTJ9'},
+    {id:'e191',date:'2026-12-21',type:'설문',name:'부산항만공사 2026년 부산항만공사 홈페이지 만족도 조사',prize:'모바일 커피쿠폰 (20명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform'},
+    {id:'e192',date:'2026-12-21',type:'투표',name:'용인문화재단 2026 용인문화재단 5대사업을 뽑아주세요!',prize:'커피 (인원 미공개)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform'},
+    {id:'e193',date:'2026-12-21',type:'퀴즈',name:'행정안전부 2026 지진안전 누리집 12월 퀴즈 이벤트 (정답 O·X·O)',prize:'모바일 상품권 5,000원 (30명)',announce:'2026-12-24',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScnKJTToatYfxglWTaU69jjLfalNNb1pIjz6f45ZoZatA93OA/viewform'},
   ]
 };
 
@@ -2640,6 +2645,13 @@ function migrate(s){
       if(e&&lost89[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v90: 2026-12-21 아침 부업 루틴 — 공공기관 퀴즈·설문·투표 신규 응모 5건 추가(e189~e193). 상태 변경 없음(BASELINE 병합만).
+     · e189 한국체육산업개발 분당올림픽스포츠센터 2026년 하반기 올림픽스포츠센터 홍보효과성 설문조사(네이버폼 7쪽, 12-21 마감, 배달의민족 1만원권 40명, 발표 미공개)
+     · e190 독립기념관 2026년 독립기념관 홈페이지 만족도 조사(네이버폼, 12-22 마감, 커피 모바일 기프티콘)
+     · e191 부산항만공사 2026년 부산항만공사 홈페이지 만족도 조사(구글폼 4쪽, 12-31 마감, 모바일 커피쿠폰 20명)
+     · e192 용인문화재단 2026 용인문화재단 5대사업을 뽑아주세요!(구글폼, 12-22 마감, 커피)
+     · e193 행정안전부 2026 지진안전 누리집 12월 퀴즈 이벤트(구글폼, 정답 O·X·O, 12-22 마감, 모바일 상품권 5,000원 30명, 발표 12-24)
+     · 미채택: KINS 미로 찾기·국립민속박물관 세계민속관 토크쇼·홍성군·김천시·남원시 2건·군포시 10대 뉴스·정원문화힐링센터·동학농민혁명기념재단 녹두꽃·한국건설기술연구원 NEXT Level(네이버 로그인 필요) · KIT 웹진·미래 건강전략 포럼(moaform AI 응답 금지 안내) · 서울시 창의실행 온라인 사전투표(휴대폰 인증번호 필요) · 식약처 마약청정 대한민국 시스템 만족도(이용자 대상) · 국립중앙도서관 코리안메모리·순천시 순천소식지(이용·구독 경험 전제) · 한국중부발전·금연길라잡이·국립민속박물관 동지 OX·경기도자원봉사센터·합천군·한국전기안전공사(SNS 팔로우·댓글·캡처) · 부산항 10대 성과 투표(응답 마감) · 합천군·국립대구과학관(공유·팔로우 미션) · 목포시 전기전자제품 설문(제조·수입기업 대상) · 외교부 공공데이터 수요조사(국민생각함 로그인) · 부산시보 숨은그림찾기(회원 로그인·사진 첨부) 등. 총 193건 / 대기 94 / 당첨 2 / 미당첨 97. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
