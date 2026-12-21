@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=92;
+var VERSION=93;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1471,6 +1471,14 @@ var BASELINE={
     {id:'e191',date:'2026-12-21',type:'설문',name:'부산항만공사 2026년 부산항만공사 홈페이지 만족도 조사',prize:'모바일 커피쿠폰 (20명)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform'},
     {id:'e192',date:'2026-12-21',type:'투표',name:'용인문화재단 2026 용인문화재단 5대사업을 뽑아주세요!',prize:'커피 (인원 미공개)',announce:'공지 없음',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform'},
     {id:'e193',date:'2026-12-21',type:'퀴즈',name:'행정안전부 2026 지진안전 누리집 12월 퀴즈 이벤트 (정답 O·X·O)',prize:'모바일 상품권 5,000원 (30명)',announce:'2026-12-24',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScnKJTToatYfxglWTaU69jjLfalNNb1pIjz6f45ZoZatA93OA/viewform'},
+    {id:'e194',date:'2026-12-22',type:'퀴즈',name:'국민연금공단 <내 곁에 국민연금> 2026년 하반기호 초성 퀴즈 (정답 치매안심재산관리서비스)',prize:'커피 기프티콘 (15명)',announce:'2026-12-31',status:'응모 완료',url:'https://form.naver.com/response/85CTF0wqK8r'},
+    {id:'e195',date:'2026-12-22',type:'퀴즈',name:'국민연금공단 <내 곁에 국민연금> 2026년 하반기호 OX 퀴즈 (정답 O·O·O)',prize:'편의점 기프티콘 (15명)',announce:'2026-12-31',status:'응모 완료',url:'https://form.naver.com/response/GPydxAZDVPH'},
+    {id:'e196',date:'2026-12-22',type:'이벤트',name:'인사혁신처 국민추천제 홍보문구 만들기 이벤트',prize:'우수작 10만원·참가상 커피 1만원 (165명)',announce:'2027-01',status:'응모 완료',url:'https://form.naver.com/response/8KdmBcTRjYg'},
+    {id:'e197',date:'2026-12-22',type:'퀴즈',name:'소니코리아 아트캠페인 Eco Quiz (2026년 11~12월, 정답 플라스틱 병뚜껑)',prize:'네이버포인트 1만원 (10명)',announce:'2026-12-31',status:'응모 완료',url:'https://forms.cloud.microsoft/r/3Q1LfX3b09'},
+    {id:'e198',date:'2026-12-22',type:'설문',name:'코레일 KTX매거진 <KTX매거진> 독자 설문 조사 이벤트',prize:'낙산비치 숙박권(2)·캐시미어 카디건(2)·티슈 세트(10) (14명)',announce:'2027-01-27',status:'응모 완료',url:'https://form.naver.com/response/6eFCHQ72qRf'},
+    {id:'e199',date:'2026-12-22',type:'투표',name:'기획예산처 2026 국민의 선택 정책 MVP 국민투표 (정책 3개 선택)',prize:'기프티콘 2만원 (100명)',announce:'미공개',status:'응모 완료',url:'https://mpb.opentest.kr/'},
+    {id:'e200',date:'2026-12-22',type:'설문',name:'국민체육진흥공단 경륜경정 2026 경륜·경정 브랜드 공감도 조사 이벤트',prize:'네이버페이 포인트 5천원 (200명)',announce:'2026-12-30',status:'응모 완료',url:'https://form.naver.com/response/JrXZLp8092S'},
+    {id:'e201',date:'2026-12-22',type:'퀴즈',name:'제주관광공사 2026년 12월 제주 관광 데이터 한 판! (정답 자연경관 감상·가족/친지·일반 렌터카·3.75일·산/오름/올레길 트레킹)',prize:'네이버페이 포인트 1만원 (만점자 50명)',announce:'2026-12-28',status:'응모 완료',url:'https://form.naver.com/response/6HNYBNx9kx1'},
   ]
 };
 
@@ -2675,6 +2683,16 @@ function migrate(s){
       if(e&&lost92[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v93: 2026-12-22 아침 부업 루틴 — 공공기관 퀴즈·설문·투표·이벤트 신규 응모 8건 추가(e194~e201). 상태 변경 없음(BASELINE 병합만).
+     · e194 국민연금공단 <내 곁에 국민연금> 2026년 하반기호 초성 퀴즈(네이버폼, 정답 치매안심재산관리서비스, 12-25 마감, 커피 기프티콘 15명, 발표 12-31)
+     · e195 국민연금공단 <내 곁에 국민연금> 2026년 하반기호 OX 퀴즈(네이버폼, 정답 O·O·O, 12-25 마감, 편의점 기프티콘 15명, 발표 12-31)
+     · e196 인사혁신처 국민추천제 홍보문구 만들기 이벤트(네이버폼, 12-31 마감, 우수작 10만원·참가상 커피 1만원 165명, 발표 2027-01)
+     · e197 소니코리아 아트캠페인 Eco Quiz(마이크로소프트 폼, 정답 플라스틱 병뚜껑, 12-25 마감, 네이버포인트 1만원 10명, 발표 12-31)
+     · e198 코레일 KTX매거진 독자 설문 조사(네이버폼, 12-25 마감, 낙산비치 숙박권·캐시미어 카디건·티슈 세트 14명, 발표 2027-01-27)
+     · e199 기획예산처 2026 국민의 선택 정책 MVP 국민투표(자체 폼, 정책 3개 선택, 12-24 마감, 기프티콘 2만원 100명, 발표 미공개)
+     · e200 국민체육진흥공단 경륜경정 2026 경륜·경정 브랜드 공감도 조사(네이버폼 20문항, 12-24 마감, 네이버페이 5천원 200명, 발표 12-30)
+     · e201 제주관광공사 2026년 12월 제주 관광 데이터 한 판!(네이버폼, 정답 자연경관 감상·가족/친지·일반 렌터카·3.75일·산/오름/올레길 트레킹, 12-27 마감, 네이버페이 1만원 만점자 50명, 발표 12-28)
+     · 미채택: 정책소통K·의왕시·충북 빙고·HUG·김포시·서대문구도시관리공단·광진구 BEST·한국중부발전 비전 2040·밀양시 등(네이버 로그인 필요) · 아르떼365 설문(moaform 자동화 차단) · 인천공항 ESG 국민제안(설문 종료) · 국가철도공단 철길로 미래로 OX(설문 '이미 응답') · 국가유산진흥원·안산도시공사·국립민속박물관·서울투자진흥재단 등(SNS 팔로우·댓글·캡처·프로필) · 성평등가족부·강북구·연수문화재단·민주화운동기념관·국가해양환경교육센터·한수정 사보·인천항만공사(이용 경험 전제) · 계룡시·금천하모니축제·구미경찰·광주시가족센터·여수·대덕구(지역·대상 제한) · 기업 프로모션 등. 총 201건 / 대기 96 / 당첨 3 / 미당첨 102. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
