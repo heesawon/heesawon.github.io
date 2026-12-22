@@ -108,12 +108,24 @@
     font-variant-numeric:tabular-nums; white-space:nowrap;}
   .kpi3 em{display:block; margin-top:1px; font-style:normal; font-size:9.5px; color:var(--ink3);
     letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  /* 2027 목표 — 부수입 1억 원 */
-  .kpi27{margin-top:8px; background:#F2F8FF; border-color:#CFE2F6;}
+  /* 부수입 1억 원 목표 — 단일 핵심 카드 */
+  .kpi27{background:#F2F8FF; border-color:#CFE2F6;}
   .kpi27 .kpi-top .lb{color:#2C5E8E;}
   .kpi27 .kpi-top .pct{color:#1F6FB2; font-size:22px;}
-  .kpi27-note{margin:4px 0 0; font-size:10.5px; line-height:1.5; color:#4B6A8A; letter-spacing:-.2px;}
+  .kpi27 .kpi-bar{background:#DCEBF9;}
+  .kpi27 .kpi-bar i{background:#1F6FB2;}
+  .kpi27 .kpi2>div{border-left-color:#CFE2F6;}
   .kpi27 .kpi2 b{color:#1F6FB2;}
+  .kpi27 .kpi2 b.hot{color:var(--run);}
+  .kpi27 .kpi2 em.kpim{color:#4B6A8A;}
+  .kpi27 .kpi2 b small{font-size:9.5px; font-weight:700; opacity:.7; letter-spacing:0;}
+  .kpi27 .kpi3{border-top-color:#CFE2F6;}
+  .kpi27 .kpi3>div{border-left-color:#CFE2F6;}
+  .kpi27 .kpi3 span{color:#5E7D9B;}
+  .kpi27 .kpi3 b{color:#1F6FB2;}
+  .kpi27 .kpi3 em{color:#6F8CA8;}
+  .kpi27-foot{padding-top:9px; border-top:1px dashed #CFE2F6;}
+  .kpi27-foot b{font-size:13.5px;}
 
   /* ---------- 브리핑 ---------- */
   .brief{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
@@ -536,27 +548,20 @@
   <!-- 1. 핵심 요약 -->
   <section class="sec">
     <div class="sec-head"><h2>핵심 요약</h2><span class="right" id="kpiRight"></span></div>
-    <div class="kpi">
+    <div class="kpi kpi27" id="kpi27">
       <div class="kpi-top">
-        <span class="lb">🎯 1,000만 원 목표</span>
-        <span class="pct" id="kpiPct">—</span>
+        <span class="lb">🚀 부수입 1억 원 목표</span>
+        <span class="pct" id="kpiPct">0.0%</span>
       </div>
-      <div class="kpi-bar"><i id="kpiBar" style="width:0"></i></div>
+      <div class="kpi-bar"><i id="kpiBar" style="width:0%"></i></div>
       <div class="kpi2">
-        <div><span>누적 부업 순수익<small>월세·주식 제외</small></span><b id="kpiCum">—</b></div>
+        <div><span>누적 부업 순수익<small>12/22부터 새 카운트</small></span><b id="kpiCum">0원 <small>/ 1억 원</small></b></div>
         <div><span>이번 달 부업</span><b id="kpiMonth" class="hot">—</b><em class="kpim" id="kpiMonthSub">주식 +9,780원 · 고정수입 별도</em></div>
       </div>
       <div class="kpi3" id="kpi3"></div>
-    </div>
-    <div class="kpi kpi27" id="kpi27">
-      <div class="kpi-top">
-        <span class="lb">🚀 2027년 목표 · 부수입</span>
-        <span class="pct">1억 원</span>
-      </div>
-      <div class="kpi27-note">2026년 1,000만 원 챌린지는 위에서 그대로 진행 — 2027년 순수익 <b>100,000,000원</b>에 새로 도전해요</div>
-      <div class="kpi2">
+      <div class="kpi2 kpi27-foot">
         <div><span>필요 페이스</span><b>월 833만 원</b></div>
-        <div><span id="kpi27DdayLb">시작까지</span><b id="kpi27Dday">D-14</b></div>
+        <div><span id="kpi27DdayLb">2027 시작까지</span><b id="kpi27Dday">D-10</b></div>
       </div>
     </div>
   </section>
@@ -716,7 +721,7 @@
   "updated_time": "21:57",
   "weekday": "화",
   "speech": "좋은 화요일 아침이에요! 부평은 0도, 낮 최고 7도로 어제보다 덜 춥고 구름 많아요. 어제 국내장은 5건 체결에 4,903원 손실, 12월 누적은 9,780원이에요. 9시 5분에 수동 3종목 매도 주문을 다시 접수할게요.",
-  "briefing": "<b>☀️ 오늘 (12/22 화)</b> 부평 지금 <b>0°C</b> · 낮 최고 <b>7°C</b> · <b>구름 많음</b> · 미세먼지·초미세먼지 <b>보통</b>(PM10 43 · PM2.5 31㎍/m³) — 어제보다 덜 추워요. 오늘은 <b>한·미 정상 개장</b> — 국내 <b>09:00</b> · 미장 <b>23:30</b>. 이번 주는 21~24일 4거래일만 열고 <b>12-24(목) 미장 조기 폐장</b>(한국시간 12-25 03:00) · <b>12-25(금) 성탄절 한·미 휴장</b>이에요.<br><b>📈 12월 누적</b> <b>+9,780원</b> (46전 36승 10패 · 승률 78.3%) — 국내 <span class='pos'>+9,984원</span> 36전 31승 5패 · 미국 -204원 10전 5승 5패. 어제(12-21 월) 국내장 — 5건 체결(3승 2패) 순 <span class='neg'>-4,903원</span> · 봇 <b>KODEX 코스닥150 익절</b>(<span class='pos'>+1,747원</span>, 트레일링 스탑) · 수동 <b>한컴</b> <span class='pos'>+650원</span> · <b>미래에셋증권</b> <span class='pos'>+600원</span> / <b>한올바이오파마</b> <span class='neg'>-4,700원</span> · <b>쿠콘</b> <span class='neg'>-3,200원</span>(v3 손절). 밤사이 미국장(12-21 현지)은 <b>0건 체결</b>(v3 신규 진입 중단 중) — IONQ 종가 <b>$36.23</b>(<span class='neg'>-1.33%</span>, 평단 $29.70 대비 <span class='pos'>+21.99%</span>). 오늘(12-22) 국내·미국장은 <b>0건 체결</b> — 종가 <b>두산퓨얼셀 28,450원</b> · <b>HPSP 42,400원</b> · 대한항공 29,800원 · 아이씨티케이 39,550원 · KODEX 반도체 89,310원.<br><b>💳 계좌</b> 총자산 약 <b>201.1만 원</b>(2,011,450원) — 국내 <b>1,874,280원</b>(예수금 111.6만) + 해외 약 <b>13.7만</b>($65.99 + IONQ 1주 $36.23) · 보유 <b>6종목</b>(수동 4 + 봇 ETF 1 + 장기 적립 IONQ 1).<br><b>⚠️ 오늘 09:05 재접수</b> 수동 보유 <b>3종목</b> 매도 지정가가 어제 장 마감으로 소멸 — 오늘 09:05에 다시 접수해 둘게요(대한항공 30,750 · 두산퓨얼셀 31,550 · HPSP 45,450). 아이씨티케이는 장기 적립, KODEX 반도체는 봇이 자동 관리(목표 +3% · 손절 -7%).<br><b>💰 부업</b> <b>201건</b> — 대기 <span class='pos'>93건</span> · 당첨 3 · 미당첨 105 (오늘 신규 8건 e194~e201 · 18:00 미당첨 3건 확정 — e106 서초구 통계퀴즈·e144 사학연금 설문·e164 영등위 설문 · 대기 유지 e142·e171 · e149 쥬스투클렌즈 당첨 수령 신청 완료) · 스타일씨는 블로그 카테고리 정해질 때까지 보류.<br><b>💼 부업 총괄</b> 누적 순수익 <b>757만원</b>(목표 75.7%) — 웨딩 2026 총수익 201만 원 · 쿠팡 파트너스 122,710원 12/15 입금 · 당근 +137만 · 명품 리셀 +497만. 🚀 2027년 목표는 부수입 1억 원.<br><b>📰 뉴스</b> 뉴욕증시 <b>4일 연속 상승</b> — S&amp;P500 <span class='pos'>+0.66%</span> · 나스닥 <span class='pos'>+0.52%</span> · 다우 +0.45%, 반도체는 차별화(SOX -0.68% · 앤트로픽 나스닥100 첫날 -9.74%) · 코스피 <b>5,290.34</b>(<span class='pos'>+2.72%</span>) · 코스닥 +1.64%(기관 +1.3조 순매수 · 외국인 12거래일 연속 순매도 · 현대차 <span class='pos'>+15.2%</span>) · 원/달러 <b>1,332.4원</b>(-5.7원, 12월 1~20일 수출 <b>789억 달러</b> 역대 최대) · 미 하원 <b>반도체 수출통제(S.6088) 표결</b> 결과 대기 · 한국 11월 PPI <span class='neg'>-0.4%</span>(4개월 만에 하락).<br><b>🗓️ 오늘·이번 주</b> <b>12-23(수) 22:30 미 11월 PCE·3Q GDP 확정치</b> · 12-24(목) 미장 조기 폐장 · 12-25(금) 성탄절 한·미 휴장 · 오늘 13:30 정부 2027년 경제정책방향 발표. 연말은 배당락 12-29(배당은 12-28까지 매수분) · 거래소 12-30 폐장·12-31 휴장.",
+  "briefing": "<b>☀️ 오늘 (12/22 화)</b> 부평 지금 <b>0°C</b> · 낮 최고 <b>7°C</b> · <b>구름 많음</b> · 미세먼지·초미세먼지 <b>보통</b>(PM10 43 · PM2.5 31㎍/m³) — 어제보다 덜 추워요. 오늘은 <b>한·미 정상 개장</b> — 국내 <b>09:00</b> · 미장 <b>23:30</b>. 이번 주는 21~24일 4거래일만 열고 <b>12-24(목) 미장 조기 폐장</b>(한국시간 12-25 03:00) · <b>12-25(금) 성탄절 한·미 휴장</b>이에요.<br><b>📈 12월 누적</b> <b>+9,780원</b> (46전 36승 10패 · 승률 78.3%) — 국내 <span class='pos'>+9,984원</span> 36전 31승 5패 · 미국 -204원 10전 5승 5패. 어제(12-21 월) 국내장 — 5건 체결(3승 2패) 순 <span class='neg'>-4,903원</span> · 봇 <b>KODEX 코스닥150 익절</b>(<span class='pos'>+1,747원</span>, 트레일링 스탑) · 수동 <b>한컴</b> <span class='pos'>+650원</span> · <b>미래에셋증권</b> <span class='pos'>+600원</span> / <b>한올바이오파마</b> <span class='neg'>-4,700원</span> · <b>쿠콘</b> <span class='neg'>-3,200원</span>(v3 손절). 밤사이 미국장(12-21 현지)은 <b>0건 체결</b>(v3 신규 진입 중단 중) — IONQ 종가 <b>$36.23</b>(<span class='neg'>-1.33%</span>, 평단 $29.70 대비 <span class='pos'>+21.99%</span>). 오늘(12-22) 국내·미국장은 <b>0건 체결</b> — 종가 <b>두산퓨얼셀 28,450원</b> · <b>HPSP 42,400원</b> · 대한항공 29,800원 · 아이씨티케이 39,550원 · KODEX 반도체 89,310원.<br><b>💳 계좌</b> 총자산 약 <b>201.1만 원</b>(2,011,450원) — 국내 <b>1,874,280원</b>(예수금 111.6만) + 해외 약 <b>13.7만</b>($65.99 + IONQ 1주 $36.23) · 보유 <b>6종목</b>(수동 4 + 봇 ETF 1 + 장기 적립 IONQ 1).<br><b>⚠️ 오늘 09:05 재접수</b> 수동 보유 <b>3종목</b> 매도 지정가가 어제 장 마감으로 소멸 — 오늘 09:05에 다시 접수해 둘게요(대한항공 30,750 · 두산퓨얼셀 31,550 · HPSP 45,450). 아이씨티케이는 장기 적립, KODEX 반도체는 봇이 자동 관리(목표 +3% · 손절 -7%).<br><b>💰 부업</b> <b>201건</b> — 대기 <span class='pos'>93건</span> · 당첨 3 · 미당첨 105 (오늘 신규 8건 e194~e201 · 18:00 미당첨 3건 확정 — e106 서초구 통계퀴즈·e144 사학연금 설문·e164 영등위 설문 · 대기 유지 e142·e171 · e149 쥬스투클렌즈 당첨 수령 신청 완료) · 스타일씨는 블로그 카테고리 정해질 때까지 보류.<br><b>💼 부업 총괄</b> 누적 순수익 <b>757만원</b> — 웨딩 2026 총수익 201만 원 · 쿠팡 파트너스 122,710원 12/15 입금 · 당근 +137만 · 명품 리셀 +497만. 🚀 2027년 목표는 부수입 1억 원.<br><b>📰 뉴스</b> 뉴욕증시 <b>4일 연속 상승</b> — S&amp;P500 <span class='pos'>+0.66%</span> · 나스닥 <span class='pos'>+0.52%</span> · 다우 +0.45%, 반도체는 차별화(SOX -0.68% · 앤트로픽 나스닥100 첫날 -9.74%) · 코스피 <b>5,290.34</b>(<span class='pos'>+2.72%</span>) · 코스닥 +1.64%(기관 +1.3조 순매수 · 외국인 12거래일 연속 순매도 · 현대차 <span class='pos'>+15.2%</span>) · 원/달러 <b>1,332.4원</b>(-5.7원, 12월 1~20일 수출 <b>789억 달러</b> 역대 최대) · 미 하원 <b>반도체 수출통제(S.6088) 표결</b> 결과 대기 · 한국 11월 PPI <span class='neg'>-0.4%</span>(4개월 만에 하락).<br><b>🗓️ 오늘·이번 주</b> <b>12-23(수) 22:30 미 11월 PCE·3Q GDP 확정치</b> · 12-24(목) 미장 조기 폐장 · 12-25(금) 성탄절 한·미 휴장 · 오늘 13:30 정부 2027년 경제정책방향 발표. 연말은 배당락 12-29(배당은 12-28까지 매수분) · 거래소 12-30 폐장·12-31 휴장.",
   "stats": [
     {
       "key": "stock",
@@ -747,7 +752,7 @@
       "big": "757만",
       "unit": "원 순이익",
       "sub": "총 회수 1,217만 · 투자 460만(+재고 3점) · 27년 예약 +65만",
-      "sub2": "웨딩 +111만 · 당근 +137만 · 명품 리셀 +497만 · 쿠팡 +12만 · 목표 75.7%",
+      "sub2": "웨딩 +111만 · 당근 +137만 · 명품 리셀 +497만 · 쿠팡 +12만",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "linkLabel": "부업 보드 열기"
     },
@@ -762,6 +767,12 @@
       "progress": 54.5
     }
   ],
+  "goal1eok": {
+    "target": 100000000,
+    "base": 0,
+    "start": "2026-12-22",
+    "note": "2026-12-22부터 부수입 1억 원 목표 새 카운트 — 2026년 누적(757만 원)은 제외. 앞으로 새로 들어온 부수익(원)을 base에 누적해 갱신하면 상단 달성률이 base / target(100,000,000)으로 계산됩니다."
+  },
   "routines": {
     "label": "⏰ 자동 루틴 7개",
     "items": [
@@ -783,7 +794,7 @@
       "tone": "sky"
     },
     {
-      "name": "부업 챌린지 1,000만 원",
+      "name": "부업 챌린지",
       "desc": "p-21n08m9avk9a · 응모 201건 · 대기 93 · 당첨 3건",
       "href": "https://heesawon.github.io/p-21n08m9avk9a/",
       "icon": "💰",
@@ -894,7 +905,7 @@ window.SIDE_HUSTLES = [
     note:"12/22 국내·미국 0건 체결 · v3 봇 12/31까지 자동 · 보유 6종목(수동 4 + 봇 ETF 1 + 장기적립 1) · 국내 1,874,280원(예수금 111.6만) + 해외 약 13.7만($65.99·IONQ) · 12월 +9,780.40원(46전 36승 10패·승률 78.3%) — 종가 봇 KODEX 반도체 1주(89,310) / 수동 대한항공 5주(29,800)·두산퓨얼셀 2주(28,450)·HPSP 1주(42,400)·아이씨티케이 1주(39,550) · 미장 아이온큐 1주 $36.23(+21.99%)",
     next:"12-23(수) 09:05 매도 지정가 확인 · 22:30 미 11월 PCE·3Q GDP 확정치", href:"https://heesawon.github.io/q-5k8m3p7x/", linkLabel:"매매일지" },
 
-  { id:"event-challenge", name:"1,000만 원 퀴즈·체험단", short:"퀴즈·체험단", g:"auto", emoji:"💰", tone:"peach", status:"running",
+  { id:"event-challenge", name:"퀴즈·체험단", short:"퀴즈·체험단", g:"auto", emoji:"💰", tone:"peach", status:"running",
     platform:"이벤트·체험단 응모 자동화", metric:"201건", metricLabel:"응모 · 대기 93 · 당첨 3 · 미당첨 105",
     note:"v94 · 매일 08:00 시작 → 09:00 보고, 18:00 당첨 확인 · 12-22 신규 8건(e194~e201: 국민연금 초성·OX, 인사혁신처 국민추천제 홍보문구, 소니코리아 Eco Quiz, KTX매거진 독자 설문, 기획예산처 정책 MVP 투표, 경륜경정 브랜드 공감도, 제주관광공사 제주 관광 데이터 한 판) · 18:00 미당첨 3건 확정(e106 서초구 통계퀴즈·e144 사학연금 설문·e164 영등위 설문) · 대기 유지 e142·e171 · e149 쥬스투클렌즈 당첨 수령 신청 완료 · 스타일씨는 블로그 카테고리 정해질 때까지 보류",
     next:"내일 08:00 루틴 · 18:00 당첨 확인 · 모두모여체험단 [상품평] 연결 결정", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
@@ -906,7 +917,7 @@ window.SIDE_HUSTLES = [
 
   { id:"coupang-partners", name:"쿠팡 파트너스", short:"쿠팡", g:"auto", emoji:"🛒", tone:"sky", status:"running",
     platform:"쿠팡 파트너스 · 쓰레드 @heesawon_ 링크 · 무자본", metric:"122,710원", metricLabel:"12/15 입금 · 누적 수익",
-    note:"12/15 122,710원 입금 — 부업 웹앱 v77에 기록 · 부업 누적 순수익 757만(목표 75.7%)",
+    note:"12/15 122,710원 입금 — 부업 웹앱 v77에 기록 · 부업 누적 순수익 757만",
     next:"어느 글·상품에서 나온 수익인지 확인해 다음 쿠팡 글에 반영", href:"https://heesawon.github.io/p-21n08m9avk9a/", linkLabel:"부업 보드" },
 
   { id:"ai-stock", name:"AI 스톡이미지", short:"AI스톡", g:"auto", emoji:"🖌️", tone:"sky", status:"running",
@@ -1658,16 +1669,18 @@ window.SIDE_HUSTLES = [
   function statOf(k){ var o = null; (DATA.stats || []).forEach(function(x){ if (x && x.key === k) o = x; }); return o; }
 
   function renderKpi(){
-    var stGoal = statOf("hustle-total"), stH = statOf("hustle"), stS = statOf("stock"), stT = statOf("threads");
+    var stH = statOf("hustle"), stS = statOf("stock"), stT = statOf("threads");
 
-    var src = stGoal ? textOf((stGoal.sub2 || "") + " " + (stGoal.sub || "") + " " + (stGoal.metricLabel || "")) : "";
-    var m = /목표\s*([0-9]+(?:\.[0-9]+)?)\s*%/.exec(src);
-    var pct = m ? Number(m[1]) : null;
-    document.getElementById("kpiPct").textContent = pct == null ? "—" : pct.toFixed(1) + "%";
-    document.getElementById("kpiBar").style.width = (pct == null ? 0 : Math.max(2, Math.min(100, pct))) + "%";
-
-    var cumBig = stGoal ? String(stGoal.big || "").replace(/\s+/g, "") : "";
-    document.getElementById("kpiCum").innerHTML = cumBig ? esc("+" + cumBig + " 원") : "—";
+    /* 🚀 부수입 1억 원 목표 — 2026-12-22부터 새 카운트: goal1eok.base / goal1eok.target */
+    var g1 = DATA.goal1eok || {};
+    var target = Number(g1.target) > 0 ? Number(g1.target) : 100000000;
+    var base = Number(g1.base) > 0 ? Number(g1.base) : 0;
+    var pct = Math.max(0, Math.min(100, base / target * 100));
+    document.getElementById("kpiPct").textContent = pct.toFixed(1) + "%";
+    document.getElementById("kpiBar").style.width = (pct > 0 ? Math.max(2, pct) : 0) + "%";
+    var baseTxt = base >= 10000 ? (shortWon(base) + " 원") : (numWon(base) + "원");
+    document.getElementById("kpiCum").innerHTML = esc(baseTxt) +
+      " <small>/ " + esc(shortWon(target)) + " 원</small>";
 
     var row = currentRow();
     var moEl = document.getElementById("kpiMonth");
@@ -1699,13 +1712,17 @@ window.SIDE_HUSTLES = [
       tiles.push({ lb:"쓰레드", v: esc(String(stT.big || "—")) + (tot ? " / " + tot[1] : ""),
         s: (typeof stT.progress === "number" ? String(stT.progress) + "%" : "") });
     }
-    /* 2027 목표(부수입 1억 원) — 2027-01-01까지 남은 날 */
+    /* 부수입 1억 원 목표 D-day — 2027-01-01까지 남은 날 */
     var dd27 = document.getElementById("kpi27Dday");
     if (dd27){
       var n27 = new Date(), t0 = new Date(n27.getFullYear(), n27.getMonth(), n27.getDate());
-      var days27 = Math.round((new Date(2027, 0, 1) - t0) / 86400000);
+      var start27 = new Date(2027, 0, 1);
+      var days27 = Math.round((start27 - t0) / 86400000);
       if (days27 > 0){ dd27.textContent = "D-" + days27; }
-      else { var lb27 = document.getElementById("kpi27DdayLb"); if (lb27) lb27.textContent = "2027 진행"; dd27.textContent = "시작됨"; }
+      else {
+        var lb27 = document.getElementById("kpi27DdayLb"); if (lb27) lb27.textContent = "2027 경과";
+        dd27.textContent = "D+" + Math.round((t0 - start27) / 86400000);
+      }
     }
     var box = document.getElementById("kpi3");
     box.innerHTML = "";
