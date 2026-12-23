@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=94;
+var VERSION=95;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1479,6 +1479,10 @@ var BASELINE={
     {id:'e199',date:'2026-12-22',type:'투표',name:'기획예산처 2026 국민의 선택 정책 MVP 국민투표 (정책 3개 선택)',prize:'기프티콘 2만원 (100명)',announce:'미공개',status:'응모 완료',url:'https://mpb.opentest.kr/'},
     {id:'e200',date:'2026-12-22',type:'설문',name:'국민체육진흥공단 경륜경정 2026 경륜·경정 브랜드 공감도 조사 이벤트',prize:'네이버페이 포인트 5천원 (200명)',announce:'2026-12-30',status:'응모 완료',url:'https://form.naver.com/response/JrXZLp8092S'},
     {id:'e201',date:'2026-12-22',type:'퀴즈',name:'제주관광공사 2026년 12월 제주 관광 데이터 한 판! (정답 자연경관 감상·가족/친지·일반 렌터카·3.75일·산/오름/올레길 트레킹)',prize:'네이버페이 포인트 1만원 (만점자 50명)',announce:'2026-12-28',status:'응모 완료',url:'https://form.naver.com/response/6HNYBNx9kx1'},
+    {id:'e202',date:'2026-12-23',type:'설문',name:'통영문화재단 제66회 통영한산대첩축제 개최시기 관련 시민 여론조사',prize:'모바일 커피쿠폰 (30명)',announce:'미공지',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform'},
+    {id:'e203',date:'2026-12-23',type:'설문',name:'한국지능정보사회진흥원(NIA) [원-윈도우] 홈페이지 만족도 설문조사',prize:'모바일 상품권 (100명)',announce:'미공개',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScRb7gTeoVK-5d10OwS96I7W-TPrBMXVC0_FqEi05XZP7iPaQ/viewform'},
+    {id:'e204',date:'2026-12-23',type:'설문',name:'법제처 2026년 알기 쉬운 입법예고 만족도 조사',prize:'커피 기프티콘 (10명)',announce:'미공지',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform'},
+    {id:'e205',date:'2026-12-23',type:'설문',name:'사립학교교직원연금공단(사학연금) 2026년 사학연금 홈페이지 설문 조사',prize:'CU 모바일상품권 5천원권 (100명)',announce:'2026-12-29',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ/viewform'},
   ]
 };
 
@@ -2706,6 +2710,13 @@ function migrate(s){
       if(e&&lost94[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v95: 2026-12-23 아침 부업 루틴 — 공공기관 설문 신규 응모 4건 추가(e202~e205). 상태 변경 없음(BASELINE 병합만).
+     · e202 통영문화재단 「제66회 통영한산대첩축제 개최시기 관련 시민 여론조사」(구글폼 17문항, 거주지 '기타' 선택 가능, 12-24 마감, 모바일 커피쿠폰 30명, 발표 미공지)
+     · e203 한국지능정보사회진흥원(NIA) 「[원-윈도우] 홈페이지 만족도 설문조사」(구글폼 7쪽, '처음 방문' 선택지 있음, 12-27 마감, 모바일 상품권 100명, 발표 미공개)
+     · e204 법제처 「2026년 알기 쉬운 입법예고 만족도 조사」(구글폼, 12-22~12-29, 커피 기프티콘 10명, 발표 미공지)
+     · e205 사립학교교직원연금공단 「2026년 사학연금 홈페이지 설문 조사」(구글폼 19쪽·이메일 필수, 12-15~12-26, CU 모바일상품권 5천원권 100명, 발표 12-29)
+     · 미채택: 핫둘핫둘서울 생활체육포털 만족도조사(구글폼 12-28 마감, 커피 50명) — 문항 대부분 응답 후 제출 단계에서 구글폼 '진행 상황 저장됨' 초안 충돌 팝업이 반복돼 미제출 · 서울을 선물하세요(휴대폰 본인인증) · 법제처 외 EBS 고객만족도(로그인) · 아트모아(로그인) · 공주시 다정공감(로그인) · 통영문화재단 제외 아님 · 양평·무안군(네이버 로그인) · 부산시보 숨은그림(사진 첨부) · 안산도시공사·한림대의료원·인천공항 ICN 퀴즈·김해공항·통영관광개발공사(인스타·유튜브 미션) · 국가철도공단 OX(자동입력방지 숫자) · KOSIS 등 기존 제외 유지.
+     총 205건 / 대기 97 / 당첨 3 / 미당첨 105. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
