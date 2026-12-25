@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=100;
+var VERSION=101;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1498,6 +1498,13 @@ var BASELINE={
     {id:'e218',date:'2026-12-25',type:'설문',name:'통일부 통일플러스센터 홈페이지 2026년도 만족도 설문조사',prize:'스타벅스 아메리카노 Tall 모바일 상품권 (50명)',announce:'2027-01-04',status:'응모 완료',url:'https://form.naver.com/response/59eD6Nhi0bG'},
     {id:'e219',date:'2026-12-25',type:'투표',name:'뉴스민 제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표',prize:'커피 쿠폰 (30명)·도서 2026 KINN 리포트 (10명)',announce:'2026-12-28',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform'},
     {id:'e220',date:'2026-12-25',type:'퀴즈',name:'상미당(SPC) 뉴스룸 가로세로 낱말 퍼즐 이벤트 (정답 알파쉽·푸드뱅크·베리밤파티·레드루돌프)',prize:'해피콘 1만원권 10명·해피콘 2만원권 5명·해피 폭탄 패키지 3명',announce:'미안내',status:'응모 완료',url:'https://www.smdnewsroom.co.kr/spc-event-2026-1210/'},
+    {id:'e221',date:'2026-12-26',type:'퀴즈',name:'국립생물자원관 2026 생물지기 겨울호 이모지 퀴즈 (정답 전나무)',prize:'컬쳐랜드 전국편의점금액권 2만원권 (15명)',announce:'2027-03-15',status:'응모 완료',url:'https://ehistory.cafe24.com/wp/bio202612/'},
+    {id:'e222',date:'2026-12-26',type:'설문',name:'프로그래머스 AI 캠퍼스 이벤트 프로그래머스와 역량(羊) 키우기',prize:'배달의민족 5만원권 3명·투썸 아메리카노 10명·취업 포트폴리오 가이드 100% 증정',announce:'미안내',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform'},
+    {id:'e223',date:'2026-12-26',type:'설문',name:'채널J 일본 여행 다이어리 새 에피소드 방영 기념 이벤트 (여행 취향 테스트)',prize:'일본 여행 다이어리 스페셜 기프트(출연자 친필 사인 포함) (5명)',announce:'2027-01-07',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSf3nDf6ACqm6jqu53Ks9aaWD7UXipdH8ZV5La5iOVnMpj0t8Q/viewform'},
+    {id:'e224',date:'2026-12-26',type:'퀴즈',name:'강동경희대학교병원 FOR YOU+ 겨울호 퀴즈 이벤트 (정답 심근경색·관상동맥우회술·부정맥)',prize:'커피 기프티콘 (10명)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/KhUm4JnbYck'},
+    {id:'e225',date:'2026-12-26',type:'설문',name:'한국지질자원연구원(KIGAM) e-소식지 지질자원사람 및 공식 SNS 채널 만족도조사',prize:'네이버페이 모바일 기프티콘 1만원권 (30명)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/FJ79E5yC8NY'},
+    {id:'e226',date:'2026-12-26',type:'설문',name:'광명시 2027년 광명시 시민과의 대화 사전 설문조사',prize:'커피 쿠폰 (50명)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/j36IRASjSb'},
+    {id:'e227',date:'2026-12-26',type:'설문',name:'국립박물관문화재단 2026년도 국립박물관문화재단 누리집 만족도 조사',prize:'커피 기프티콘 (인원 미공지)',announce:'2027-01-04',status:'응모 완료',url:'https://form.naver.com/response/A2bCh8gFUVm'},
   ]
 };
 
@@ -2796,6 +2803,17 @@ function migrate(s){
       if(e&&lost100[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
   }
+  /* v101: 2026-12-26 아침 부업 루틴 — 공공기관·기업 설문·퀴즈 신규 응모 7건 추가(e221~e227). 상태 변경 없음(BASELINE 병합만).
+     · e221 국립생물자원관 「2026 생물지기 겨울호 이모지 퀴즈」(정답 전나무, ehistory.cafe24.com 자체 폼·로그인 없음, 12-15~2027-02-26 마감, 컬쳐랜드 2만원권 15명, 발표 2027-03-15)
+     · e222 프로그래머스 「AI 캠퍼스 이벤트 — 프로그래머스와 역량(羊) 키우기」(구글폼 1분 설문, 2027-01-10 23:59 마감, 배민 5만원 3명·투썸 아메리카노 10명·포트폴리오 가이드 100%)
+     · e223 채널J 「일본 여행 다이어리 새 에피소드 방영 기념 이벤트」(구글폼 여행 취향 테스트, 2027-01-03 23:59 마감, 스페셜 기프트 5명, 발표 2027-01-07)
+     · e224 강동경희대학교병원 「FOR YOU+ 겨울호 퀴즈 이벤트」(네이버폼·정답 심근경색·관상동맥우회술·부정맥, 2027-01-31 23:30 마감, 커피 기프티콘 10명)
+     · e225 한국지질자원연구원(KIGAM) 「e-소식지 지질자원사람 및 공식 SNS 채널 만족도조사」(네이버폼 25문항·구독 채널 없어도 참여 가능, ~2027-01-08 마감, 네이버페이 1만원권 30명)
+     · e226 광명시 「2027년 광명시 시민과의 대화 사전 설문조사」(네이버폼·거주지 '그 외' 선택 가능, 2027-01-08 18:00 마감, 커피 쿠폰 50명)
+     · e227 국립박물관문화재단 「2026년도 국립박물관문화재단 누리집 만족도 조사」(네이버폼 2쪽·'첫 방문' 선택지 있음, 12-18~12-27 23:00 마감, 커피 기프티콘, 발표 2027-01-04)
+     · 미채택: 금강유역환경청 미세먼지 OX·한국전력기술 SNS 만족도·안산톡톡 12월호(네이버 로그인 필요) · 국립순천대 청년 문화공간·국가해양환경 온라인 교육센터·군산시 홍보채널(이용 경험 전제·비이용자 응답 불가) · 한국농어촌공사 웹진 퀴즈(구글폼 마감) · ACE ETF 초성 퀴즈(dPromotion 응모 페이지 미확인) · FIRA 콘텐츠 만족도(46문항 보류).
+     · 네이버 무료체험 5개 스토어 전부 '등록된 콘텐츠가 없습니다' → 신규 0건. 무신사 제외·스타일씨 보류 유지.
+     총 227건 / 대기 103 / 당첨 3 / 미당첨 121. */
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
