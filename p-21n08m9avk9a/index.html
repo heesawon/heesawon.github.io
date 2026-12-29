@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=107;
+var VERSION=108;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1531,6 +1531,7 @@ var BASELINE={
     {id:'e251',date:'2026-12-29',type:'설문',name:'인천광역시의회 「인천의정소식」 166호 독자 설문조사',prize:'커피 기프티콘 (추첨·다음 호 구독 후기 게재)',announce:'167호 발간 시',status:'응모 완료',url:'https://www.icouncil.go.kr/main/vote/voteApplyForm.do?vote_seq=100'},
     {id:'e252',date:'2026-12-29',type:'설문',name:'국립농업박물관 2026년 문화상품 공모전 선정작(5점) 선호도 조사',prize:'펜슬 파우치 (50명 추첨, 2027년 1월 중 발송)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/HGXHQpO0R8Z'},
     {id:'e253',date:'2026-12-29',type:'설문',name:'강동경희대학교병원 <FOR YOU+> 겨울호 독자 후기 이벤트',prize:'교보문고 기프트카드 2만원권 (3명 추첨)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/9UKdjnOpvcP'},
+    {id:'e254',date:'2026-12-30',type:'퀴즈',name:'한국투자신탁운용 ACE ETF 미국AI TOP6 Plus 초성 퀴즈 이벤트',prize:'투썸플레이스 애플망고주스R+아메리카노R (50명)·망고생 케이크 (50명) 추첨',announce:'2027-01-07',status:'응모 완료',url:'https://www.aceetf.co.kr/cs/notice/7544'},
   ]
 };
 
@@ -2934,6 +2935,14 @@ function migrate(s){
       if(!e)return;
       if(lost107[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
+  }
+  /* v108: 2026-12-30 아침 부업 루틴 — 공공기관·기업 퀴즈·설문·이벤트 신규 1건(e254) 응모 완료.
+     · e254 한국투자신탁운용 ACE ETF 「미국AI TOP6 Plus 초성 퀴즈 이벤트」(정답 앤트로픽 — MANGOS M=Meta·A=Anthropic·N=NVIDIA·G=Google·O=OpenAI·S=SpaceX 중 A, ACE ETF 공지사항 7544 본문 dPromotion 폼·로그인 없음, 12-08~12-31 마감, 투썸 애플망고주스R+아메리카노R 50명·망고생 케이크 50명 추첨, 발표 2027-01-07 ACE ETF 홈페이지)
+     · 미채택: 제주관광공사 연구조사 보고서 만족도(열람 경험 전제·미열람 시 설문 종료) · 자이 매거진 연말 우체통(뉴스레터·마케팅 수신 동의 필수) · 오토닉스 50년 이야기(광고성 메일 수신 동의 필수) · 평택시청년지원센터 북부지역 청년지원센터 설문(평택시 청년 대상·1명) · 수원시 AI 새빛봇 이벤트(새빛톡톡 회원 로그인·이용 후기) · 글로우픽 어워드(리뷰 1개 작성 조건) · 대한항공 리스본 이벤트 · 서울시 오늘밤 서울은 캠페인(스탬프·보드게임 3종) · 무비톡 콘텐츠 만족도(유튜브 계정·블로그) · 성남시 정책 월드컵 결승(인스타 스토리 투표 캡처) · 스타일씨 보류 유지 · 무신사 제외 · 그 외 SNS 댓글·팔로우·구독 이벤트 다수.
+     · 네이버 무료체험 5개 스토어 전부 '등록된 콘텐츠가 없습니다' → 신규 0건.
+     총 254건 / 대기 110 / 당첨 3 / 미당첨 141. */
+  if(v<108){
+    /* 상태 변경 없음 — 신규 1건은 위 BASELINE 병합으로 저장본에 들어온다. */
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
