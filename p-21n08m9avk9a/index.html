@@ -1133,7 +1133,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=113;
+var VERSION=114;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1542,6 +1542,13 @@ var BASELINE={
     {id:'e262',date:'2027-01-01',type:'투표',name:'이스타항공 「기내식 레시피 공모전 온라인 투표」',prize:'국내선 왕복 항공권 (1명)·신세계백화점 상품권 1만원권 (10명) 추첨',announce:'2027-01-12',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSeGG2B7ZvNbaS7dM_0uhv2DGoSuZlgpEEbY7ZkXA3a9770fNQ/viewform'},
     {id:'e263',date:'2027-01-01',type:'설문',name:'우체국물류지원단 「국민 눈높이 기준 예산 운용 적정성 평가 설문조사」',prize:'10,000원 상당 기프티콘 (30명 추첨)',announce:'미안내',status:'응모 완료',url:'https://form.naver.com/response/JYEFNB3PWv4'},
     {id:'e264',date:'2027-01-01',type:'이벤트',name:'사이버한국외국어대학교 × 중앙일보 「책 읽는 우리 12월 추천 도서 증정 이벤트」',prize:'12월 추천 도서 1권 (15종 중 선택·30명 추첨)',announce:'2027-01-13',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSdRShuYeGVkUa1QWH2MRagG5c1s_YVa4fkQR7cx2YQeHakkhA/viewform'},
+    {id:'e265',date:'2027-01-02',type:'설문',name:'스페이스애드 「직장인의 OTT/영화관 트렌드 서베이」',prize:'메가MGC커피 아메리카노(HOT) 기프티콘 1매 (100명 추첨)',announce:'2027-01-13',status:'응모 완료',url:'https://smore.im/form/t9C1jqycK8'},
+    {id:'e266',date:'2027-01-02',type:'퀴즈',name:'대구광역시 동구 「팔공메아리 2027년 1월호 퀴즈」 (정답 정미년)',prize:'소정의 선물 (정답자 추첨·품목·인원 미공개)',announce:'2027-01-25',status:'응모 완료',url:'https://dong.daegu.kr/portal/quiz/quizView.do?mid=0201041000'},
+    {id:'e267',date:'2027-01-02',type:'퀴즈',name:'대구광역시 북구 「행복나눔 2027년 1월호 부키의 돋보기 퀴즈」 (정답 팔달대교 일출·침산정·우리 북구 공공체육시설)',prize:'문화상품권 1만원 상당 (10명 추첨)',announce:'2027년 2월호 발행 시',status:'응모 완료',url:'https://form.naver.com/response/CGHggrazAZM'},
+    {id:'e268',date:'2027-01-02',type:'설문',name:'한국산업기술진흥원(KIAT) 「2026년 2차 i-Tube 홍보 콘텐츠 만족도 조사」',prize:'이삭토스트 기프티콘 (60명 추첨)',announce:'2027-01-08',status:'응모 완료',url:'https://docs.google.com/forms/d/e/1FAIpQLSdSkvKzwvrY3O0rTYwO4cr0GV595I_cgC6MEWEx0QG-C82gPg/viewform'},
+    {id:'e269',date:'2027-01-02',type:'이벤트',name:'서민금융진흥원 「신규 정책서민금융상품(가칭 민생지킴크레딧) 대국민 명칭 공모」 (제안 민생든든플러스)',prize:'우수제안 5명 10만원·참여상 100명 5천원 모바일 온누리상품권',announce:'2027-01 중',status:'응모 완료',url:'https://form.naver.com/response/3FwTbOpVay2'},
+    {id:'e270',date:'2027-01-02',type:'이벤트',name:'국립특수교육원 「특수교육 실태조사 데이터 활용 시스템 명칭 공모전」 (제안 특수교육 데이터 길잡이)',prize:'최우수 상품권 20만원·우수 상품권 5만원',announce:'2027-01-11',status:'응모 완료',url:'https://sv.nise.go.kr/AAABcA'},
+    {id:'e271',date:'2027-01-02',type:'설문',name:'국립특수교육원 「특수교육 실태조사 데이터 활용 시스템 이용자 만족도 조사」',prize:'모바일 교환권 1만원 (50명 추첨)',announce:'당첨 시 개별 안내',status:'응모 완료',url:'https://sv.nise.go.kr/AAABbq'},
   ]
 };
 
@@ -3029,6 +3036,18 @@ function migrate(s){
       if(!e)return;
       if(lost113[e.id]&&e.status==='응모 완료')e.status='미당첨';
     });
+  }
+  /* v114: 2027-01-02 아침 부업 루틴 — 신규 응모 7건 추가(e265~e271). 상태 변경(미당첨 등) 없음.
+     · e265 스페이스애드 「직장인의 OTT/영화관 트렌드 서베이」(1/5 마감, 39쪽·100명 메가MGC커피) — 스모어 폼 제출 완료.
+     · e266 대구 동구 「팔공메아리 2027년 1월호 퀴즈」(1/10 마감, 정답 정미년) — 동구청 퀴즈 폼 '정상적으로 응모 되었습니다'.
+     · e267 대구 북구 「행복나눔 1월호 부키의 돋보기 퀴즈」(1/10 마감, 정답 팔달대교 일출·침산정·우리 북구 공공체육시설) — 네이버폼 제출 완료.
+     · e268 KIAT 「2026년 2차 i-Tube 홍보 콘텐츠 만족도 조사」(1/6 마감, 60명 이삭토스트) — 구글폼 제출 완료.
+     · e269 서민금융진흥원 「신규 정책서민금융상품 명칭 공모」(1/8 16:00 마감, 제안 '민생든든플러스') — 네이버폼 제출 완료.
+     · e270 국립특수교육원 「특수교육 실태조사 데이터 활용 시스템 명칭 공모전」(1/4 마감, 제안 '특수교육 데이터 길잡이') — 제출 완료.
+     · e271 국립특수교육원 「데이터 활용 시스템 이용자 만족도 조사」(1/8 마감, 50명 1만원) — 제출 완료.
+     총 271건 / 대기 109 / 당첨 3 / 미당첨 159. */
+  if(v<114){
+    /* 상태 변경 없음 — 신규 7건은 위 BASELINE 병합으로 저장본에 들어온다. */
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
