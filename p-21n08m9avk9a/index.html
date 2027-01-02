@@ -539,6 +539,8 @@ main{
 .ev-line{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:var(--ink-2);line-height:1.45;font-weight:650;min-width:0}
 .ev-line>svg{flex:0 0 12px;margin-top:1px;color:var(--ink-3)}
 .ev-line>span{min-width:0;overflow-wrap:anywhere}
+.ev-memo{margin-top:7px;padding:5px 7px;background:var(--accent-soft);border-radius:4px;color:#8A2A12;font-weight:750}
+.ev-memo>svg{color:var(--accent)}
 .ev-link{display:inline-flex;align-items:center;gap:2px;margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--accent);padding:2px 0 2px 8px;letter-spacing:-.02em}
 
 /* ---------------- threads × coupang ---------------- */
@@ -1133,7 +1135,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=114;
+var VERSION=115;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1426,7 +1428,7 @@ var BASELINE={
     {id:'e146',date:'2026-12-13',type:'설문',name:'2026년 충남문화포털 이용자 만족도 조사 및 경품 이벤트',prize:'투썸플레이스 아이스 아메리카노 R (460명)',announce:'2026-12-15',status:'미당첨',url:'https://forms.gle/1GY2c93x1FhA7T7d6'},
     {id:'e147',date:'2026-12-13',type:'설문',name:'2026년 소방청 공식 SNS 채널 만족도 조사',prize:'메가커피·GS25·올리브영 상품권 (총 590명)',announce:'2026-12-21',status:'미당첨',url:'https://docs.google.com/forms/d/e/1FAIpQLSfd1C9H_M4OdW8VG-vbbU8x9KqAgVFf-rjcPQkXvwAv7NmZwg/viewform'},
     {id:'e148',date:'2026-12-13',type:'설문',name:'한국과학창의재단 사이언스올 이용 만족도 조사 EVENT (성인용)',prize:'네이버페이 2만원 (10명)·5천원 (200명)',announce:'2026-12-16',status:'미당첨',url:'https://docs.google.com/forms/d/e/1FAIpQLSfVcVA6Yd4877LqaArsSL-1pgCQaSXeMXyQk-kcSy-UgGfLXQ/viewform'},
-    {id:'e149',date:'2026-12-13',type:'체험단',name:'쥬스투클렌즈 무료체험 이벤트 (네이버)',prize:'수분/톤업 선크림 또는 PDRN 앰플/리버스크림 (총 300명)',announce:'2026-12-21 17:00',status:'당첨',url:'https://shopping.naver.com/window/beauty/store/100852765/news/5003181408'},
+    {id:'e149',date:'2026-12-13',type:'체험단',name:'쥬스투클렌즈 무료체험 이벤트 (네이버)',prize:'수분/톤업 선크림 또는 PDRN 앰플/리버스크림 (총 300명)',announce:'2026-12-21 17:00',status:'당첨',url:'https://shopping.naver.com/window/beauty/store/100852765/news/5003181408',memo:'블로그 후기 발행 완료 (2027-01-02, https://blog.naver.com/hepta27/224540587500)'},
     {id:'e150',date:'2026-12-14',type:'퀴즈',name:'국립경국대학교 의과대학 신설 기념 퀴즈 (정답 국립경국대학교)',prize:'아이패드 (인원 공지 이미지 표기)',announce:'공지 없음 · 경품 발송 최대 4주',status:'응모 완료',url:'https://onlinepage.co.kr/2026_gknu_medical/'},
     {id:'e151',date:'2026-12-14',type:'퀴즈',name:'한국쌀산업연합회 2026 쌀력고사 듣기평가 (4문항 100점)',prize:'네이버페이 포인트 5천원권 (1,000명)',announce:'2026-12-17 개별 발송',status:'미당첨',url:'https://vo.la/qCeD78L'},
     {id:'e152',date:'2026-12-14',type:'투표',name:'대전시설관리공단 2026 경영 우수사례(Best Practice) 온라인 시민 투표',prize:'모바일 기프티콘 (40명)',announce:'공지 없음',status:'응모 완료',url:'https://form.naver.com/response/5KJcWLUo9M2'},
@@ -3049,6 +3051,15 @@ function migrate(s){
   if(v<114){
     /* 상태 변경 없음 — 신규 7건은 위 BASELINE 병합으로 저장본에 들어온다. */
   }
+  /* v115: 2027-01-02 — 🎉 당첨 체험단 e149 쥬스투클렌즈 「로즈 PDRN 앰플」 블로그 후기 발행 완료 기록(상태 변경 없음).
+     · 사용자가 발행한 네이버 블로그 후기 URL https://blog.naver.com/hepta27/224540587500 를 e149 메모(memo)에 기록해 카드에 보이게 한다.
+     · 상태는 '당첨' 그대로 유지 — 집계 변동 없음(총 271건 / 대기 109 / 당첨 3 / 미당첨 159).
+     · 이미 다른 메모를 적어 둔 경우에는 덮어쓰지 않는다. */
+  if(v<115){
+    s.events.forEach(function(e){
+      if(e&&e.id==='e149'&&!e.memo)e.memo='블로그 후기 발행 완료 (2027-01-02, https://blog.naver.com/hepta27/224540587500)';
+    });
+  }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
   s.version=VERSION;
@@ -4296,6 +4307,7 @@ function viewEvents(){
         (e.url?'<a class="ev-link" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer" data-stop="1">바로가기'+
           '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>':'')+
       '</div>'+
+      (e.memo?'<div class="ev-line ev-memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg><span>'+esc(e.memo)+'</span></div>':'')+
       '<div class="seg c3" style="margin-top:11px">'+
         '<button class="'+((e.status!=='당첨'&&e.status!=='미당첨')?'on':'')+'" data-act="set-status" data-id="'+esc(e.id)+'" data-status="응모 완료">응모 완료</button>'+
         '<button class="'+(e.status==='당첨'?'on':'')+'" data-act="set-status" data-id="'+esc(e.id)+'" data-status="당첨">당첨</button>'+
@@ -4745,6 +4757,8 @@ function openEventSheet(id){
         }).join('')+'</select></div>'+
       '<div class="field"><label for="f-eurl">링크</label>'+
         '<input type="url" id="f-eurl" inputmode="url" placeholder="https://" value="'+esc(e?e.url:'')+'"></div>'+
+      '<div class="field"><label for="f-ememo">메모 (후기·리뷰)</label>'+
+        '<input type="text" id="f-ememo" placeholder="예: 블로그 후기 발행 완료 (날짜, URL)" value="'+esc((e&&e.memo)||'')+'" maxlength="200"></div>'+
     '</div>'+
     '<div class="flabel-block">상태</div>'+
     '<div class="seg c3" id="evSeg" style="margin-top:0;margin-bottom:16px">'+
@@ -4771,7 +4785,8 @@ function saveEvent(){
     prize:((($('#f-eprize')||{}).value)||'').trim(),
     announce:((($('#f-eann')||{}).value)||'').trim(),
     status:sheetCtx.status||'응모 완료',
-    url:((($('#f-eurl')||{}).value)||'').trim()
+    url:((($('#f-eurl')||{}).value)||'').trim(),
+    memo:((($('#f-ememo')||{}).value)||'').trim()
   };
   if(sheetCtx.id){
     state.events.forEach(function(x){if(x.id===sheetCtx.id){for(var k in obj)x[k]=obj[k];}});
