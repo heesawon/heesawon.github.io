@@ -1135,7 +1135,7 @@ body.sheet-open{overflow:hidden}
    상수 · 기본 데이터 (엑셀 1000만원_부업_관리표 + 아침 부업 루틴)
    ============================================================ */
 var KEY='bupsaeng1000.v1';
-var VERSION=115;
+var VERSION=116;
 var CHALLENGE_START='2026-11-19';
 var CHALLENGE_GOAL=10000000;
 var LV_NAMES=['루키','러너','하슬러','크루','캡틴','마스터','레전드'];
@@ -1551,6 +1551,9 @@ var BASELINE={
     {id:'e269',date:'2027-01-02',type:'이벤트',name:'서민금융진흥원 「신규 정책서민금융상품(가칭 민생지킴크레딧) 대국민 명칭 공모」 (제안 민생든든플러스)',prize:'우수제안 5명 10만원·참여상 100명 5천원 모바일 온누리상품권',announce:'2027-01 중',status:'응모 완료',url:'https://form.naver.com/response/3FwTbOpVay2'},
     {id:'e270',date:'2027-01-02',type:'이벤트',name:'국립특수교육원 「특수교육 실태조사 데이터 활용 시스템 명칭 공모전」 (제안 특수교육 데이터 길잡이)',prize:'최우수 상품권 20만원·우수 상품권 5만원',announce:'2027-01-11',status:'응모 완료',url:'https://sv.nise.go.kr/AAABcA'},
     {id:'e271',date:'2027-01-02',type:'설문',name:'국립특수교육원 「특수교육 실태조사 데이터 활용 시스템 이용자 만족도 조사」',prize:'모바일 교환권 1만원 (50명 추첨)',announce:'당첨 시 개별 안내',status:'응모 완료',url:'https://sv.nise.go.kr/AAABbq'},
+    {id:'e272',date:'2027-01-02',type:'체험단',name:'스타일씨 비블랑 아기 주방세제 500ml (181586)',prize:'비블랑 아기 주방세제 500ml 1개 (제공형 0원, 30명)',announce:'2027-01-08',status:'응모 완료',url:'https://www.stylec.co.kr/trials/181586',memo:'리뷰 01-08~01-19 · 1,200자+사진15+GIF1 · 미작성 비용 청구'},
+    {id:'e273',date:'2027-01-02',type:'체험단',name:'스타일씨 LKB 유산균 더 클래식 30일분 (182169)',prize:'LKB 유산균 더 클래식 30일분 1개 (제공형 0원, 50명)',announce:'2027-01-10',status:'응모 완료',url:'https://www.stylec.co.kr/trials/182169',memo:'리뷰 01-10~01-24 · 지각불허 · 1,200자+사진15+GIF1 · 건기식 광고법 주의'},
+    {id:'e274',date:'2027-01-02',type:'이벤트',name:'노스페이스 에디션 댓글 이벤트',prize:'1등 경량 아우터(1명)·2등 커피 3만원권(5명)',announce:'마감 01-03 · 추후 공지',status:'응모 완료',url:'https://blog.naver.com/editionblog/224529466461',memo:'사용자 직접 이웃·댓글 완료 (01-02)'},
   ]
 };
 
@@ -3059,6 +3062,19 @@ function migrate(s){
     s.events.forEach(function(e){
       if(e&&e.id==='e149'&&!e.memo)e.memo='블로그 후기 발행 완료 (2027-01-02, https://blog.naver.com/hepta27/224540587500)';
     });
+  }
+  /* v116: 2027-01-02 — 사용자가 오늘 완료한 3건 리스트업(스타일씨 체험단 2건 e272·e273 + 노스페이스 에디션 댓글 이벤트 1건 e274). 상태 변경 없음.
+     · e272 스타일씨 「비블랑 아기 주방세제 500ml」(181586): 제공형 0원·30명·발표 2027-01-08·리뷰 01-08~01-19 (1,200자+사진15+GIF1, 미작성 비용 청구).
+     · e273 스타일씨 「LKB 유산균 더 클래식 30일분」(182169): 제공형 0원·50명·발표 2027-01-10·리뷰 01-10~01-24 (지각불허, 건기식 광고법 주의).
+     · e274 노스페이스 에디션 댓글 이벤트: 1등 경량 아우터(1명)·2등 커피 3만원권(5명), 마감 01-03·발표 추후 공지 — 사용자가 직접 이웃·댓글 완료.
+     · 구분(type) '댓글'은 기존 BASELINE 규격(퀴즈·설문·체험단·이벤트·투표·예측)에 없어 '이벤트'로 통일.
+     · existingIds 체크로 없는 ID만 안전하게 추가한다(같은 ID가 이미 있으면 건드리지 않음).
+     총 274건 / 대기 112 / 당첨 3 / 미당첨 159. */
+  if(v<116){
+    var new116=deep(BASELINE.events).filter(function(e){return e&&(e.id==='e272'||e.id==='e273'||e.id==='e274');});
+    var existingIds116={};
+    s.events.forEach(function(e){if(e&&e.id)existingIds116[e.id]=1;});
+    new116.forEach(function(e){if(!existingIds116[e.id])s.events.push(deep(e));});
   }
   /* v16: 홈 단순화 · 상단 업데이트 버튼 — 저장 데이터 구조는 그대로 */
   s.categories=dropDeletedCats(s);
